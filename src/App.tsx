@@ -26,7 +26,7 @@ export function App() {
       if (event.type === 'ended') setPhase({ kind: 'welcome', notice: event.reason })
       else {
         setPhase(old => old.kind === 'active' ? { kind: 'active', session: event.session } : old)
-        if (event.reason === 'reset') setSlip({ id: Date.now(), text: 'The sample diary was reset. Everything you added was removed. The session end time did not change.' })
+        if (event.reason === 'reset') setSlip({ id: Date.now(), text: 'The diary was restored to its original pages. Everything you added was removed. The session end time did not change.' })
       }
     })
     return () => { live = false; stop() }

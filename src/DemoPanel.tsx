@@ -62,13 +62,13 @@ export function DemoPanel({ session, demo }: { session: Session, demo: DemoContr
       <p role="status">{left > 0 ? `${left} ${left === 1 ? 'minute' : 'minutes'} left` : 'Ending now'}. Started {clock(session.expires - demoLimits.sessionMs)}, ends {clock(session.expires)}.
         The 60 minutes begin when you enter the demo. A refresh, a second tab or a reset never restarts them.</p>
       <div className="demo-actions">
-        <button className="outlined" onClick={() => { setError(''); setAsking('reset') }}>Reset sample diary</button>
+        <button className="outlined" onClick={() => { setError(''); setAsking('reset') }}>Restore original diary</button>
         <button className="outlined" onClick={() => { setError(''); setAsking('end') }}>End session now</button>
       </div>
-      <p className="demo-fine">Reset restores the original sample days and removes everything you added or changed. It keeps the current end time.
+      <p className="demo-fine">Restoring brings back the original archive pages and removes everything you added or changed. It keeps the current end time.
         Ending erases this session’s data from this browser now.</p>
-      {asking === 'reset' && <ConfirmDialog title="Reset the sample diary?" confirm="Reset diary" cancel="Keep my changes" busy={busy} error={error}
-        description={`Everything you added, edited or deleted is replaced by the original sample days. The session end time stays ${clock(session.expires)}. This cannot be undone.`}
+      {asking === 'reset' && <ConfirmDialog title="Restore the original diary?" confirm="Reset diary" cancel="Keep my changes" busy={busy} error={error}
+        description={`Everything you added, edited or deleted is removed, and the diary returns to the pages it shipped with. The session end time stays ${clock(session.expires)}. This cannot be undone.`}
         onConfirm={() => { void confirm() }} onCancel={() => setAsking(undefined)}/>}
       {asking === 'end' && <ConfirmDialog title="End this session now?" confirm="Erase and end" cancel="Keep going" busy={busy} error={error}
         description="Your changes and uploads are erased from this browser and you return to the welcome page. You can start a fresh demo straight away."
@@ -85,6 +85,8 @@ export function DemoPanel({ session, demo }: { session: Session, demo: DemoContr
         when they close, and the demo is not meant for permanent memories. Please don’t add sensitive or irreplaceable content.</p>
       <p className="demo-fine">When the session ends the data is erased the next time this page runs, or immediately if it is open. Browsers cannot delete anything while closed, so the data can
         remain on disk until then. Clearing the site’s data in your browser settings removes it right away.</p>
+      <p className="demo-fine">The archive notebook is not part of your session. Its notes, photos and videos are public files of this demo, they stay in place when your session ends,
+        and only what you add or change is erased.</p>
     </section>
 
     <section className="settings-block demo-block" aria-labelledby="demo-ai">

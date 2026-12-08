@@ -1,61 +1,48 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { requiresLogin } from '../api'
-import { journalDay } from '../memories'
-import { listRange } from '../records'
+import { listDayCounts } from '../records'
 import type { Session } from '../session'
-import { monthRange } from './calendar'
+import { summarizeDays } from './archiveIndex'
 
-export type MonthState = { status: 'loading' | 'ready' | 'error', days: Record<string, number>, truncated: boolean }
+export type DayIndex = { status: 'loading' | 'ready' | 'error', days: Record<string, number> }
 
 /**
- * Month summaries derived from the existing range query. A month is read only when its folder is opened,
- * one calendar month at a time, and never fabricated: a day appears only when the journal holds entries for it.
+ * The archive index: how many memories each journal day holds, for the whole diary, read in one cheap request that
+ * touches no media. It is read when the diary opens and read again when the day's entries change (a capture, a delete),
+ * so the year, month and day indicators always follow the active session's records.
  */
 export function useArchive(session: Session, online: boolean, active: () => boolean, expire: () => void) {
-  const [months, setMonths] = useState<Record<string, MonthState>>({})
-  // Callers pass inline values. Reading them through a ref keeps load, ensure and refresh referentially stable,
-  // so effects that depend on them cannot re-trigger a read on every render.
+  const [index, setIndex] = useState<DayIndex>({ status: 'loading', days: {} })
+  // Callers pass inline values. Reading them through a ref keeps load and refresh referentially stable.
   const latest = useRef({ session, online, active, expire })
   latest.current = { session, online, active, expire }
-  const controllers = useRef(new Map<string, AbortController>())
-  const loaded = useRef(new Set<string>())
-  // A month that failed is retried only by an explicit retry or when the connection returns, never by a render.
-  const failed = useRef(new Set<string>())
+  const controller = useRef<AbortController>(undefined)
+  const loaded = useRef(false)
 
-  const load = useCallback((key: string) => {
+  const load = useCallback(() => {
     const { session, online, active, expire } = latest.current
     if (!online || !active()) return
-    controllers.current.get(key)?.abort()
-    failed.current.delete(key)
-    const controller = new AbortController()
-    controllers.current.set(key, controller)
-    setMonths(old => ({ ...old, [key]: { status: 'loading', days: old[key]?.days ?? {}, truncated: false } }))
-    const { from, to } = monthRange(key)
-    listRange(session.csrf, from, to, controller.signal).then(result => {
-      if (controller.signal.aborted || !active()) return
-      const days: Record<string, number> = {}
-      for (const record of result.items) {
-        const day = journalDay(record.captured_at, result.zone)
-        if (day >= from && day <= to) days[day] = (days[day] ?? 0) + 1
-      }
-      loaded.current.add(key)
-      setMonths(old => ({ ...old, [key]: { status: 'ready', days, truncated: result.truncated } }))
+    controller.current?.abort()
+    const mine = new AbortController()
+    controller.current = mine
+    // Keep showing the previous counts while a newer read is under way.
+    setIndex(old => old.status === 'ready' ? old : { status: 'loading', days: old.days })
+    listDayCounts(session.csrf, mine.signal).then(result => {
+      if (mine.signal.aborted || !latest.current.active()) return
+      loaded.current = true
+      setIndex({ status: 'ready', days: result.days })
     }).catch(cause => {
-      if (controller.signal.aborted || !latest.current.active()) return
-      controllers.current.delete(key)
-      failed.current.add(key)
+      if (mine.signal.aborted || !latest.current.active()) return
       if (requiresLogin(cause)) { expire(); return }
-      setMonths(old => ({ ...old, [key]: { status: 'error', days: old[key]?.days ?? {}, truncated: false } }))
+      setIndex(old => ({ status: 'error', days: old.days }))
     })
   }, [])
 
-  /** Read a month the first time it opens. */
-  const ensure = useCallback((key: string) => { if (!loaded.current.has(key) && !controllers.current.has(key) && !failed.current.has(key)) load(key) }, [load])
-  /** Re-read a month that was already opened, for example after a new capture arrived. */
-  const refresh = useCallback((key: string) => { if (loaded.current.has(key) || controllers.current.has(key)) load(key) }, [load])
-  useEffect(() => { if (online) failed.current.clear() }, [online])
-  useEffect(() => () => { for (const controller of controllers.current.values()) controller.abort() }, [])
+  /** Read again after the diary's entries changed. */
+  const refresh = useCallback(() => { if (loaded.current) load() }, [load])
+  useEffect(() => { if (online && !loaded.current) load() }, [online, load])
+  useEffect(() => () => controller.current?.abort(), [])
 
-  const retry = load
-  return { months, ensure, refresh, retry }
+  const summary = useMemo(() => summarizeDays(index.days), [index.days])
+  return { index, summary, refresh, retry: load }
 }

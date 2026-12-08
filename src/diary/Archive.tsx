@@ -1,15 +1,17 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { calendarDay } from '../navigation'
-import { dayOfMonth, dayNumber, monthColor, monthKey, MONTHS, shortDate, weekdayShort } from './calendar'
-import type { MonthState } from './useArchive'
+import { tallyText, yearSpan, type ArchiveSummary } from './archiveIndex'
+import { dayOfMonth, dayNumber, FOLDER_COLORS, monthColor, monthKey, MONTHS, shortDate, weekdayShort } from './calendar'
+import type { DayIndex } from './useArchive'
 
 type Props = {
   today: string
   selected?: string
   zone: string
-  months: Record<string, MonthState>
-  ensure: (key: string) => void
-  retry: (key: string) => void
+  /** One read of the whole diary: how many memories each day holds. Every indicator below is derived from it. */
+  index: DayIndex
+  summary: ArchiveSummary
+  retry: () => void
   online: boolean
   onPick: (day: string, origin: HTMLElement) => void
   /** Whether the diary is open to a day. Today and the selected day stay marked even when empty. */
@@ -19,21 +21,29 @@ type Props = {
   onClose?: () => void
 }
 
-const FIRST_YEAR = 2000
 /** Dots are a glance, not a ledger: more memories than this show a plus, and the label carries the exact count. */
 const MAX_DOTS = 5
+/** Year cards per row. Keep in step with .year-grid in style.css: arrow keys move by this much. */
+const YEAR_COLUMNS = 3
 const pad = (n: number) => String(n).padStart(2, '0')
+const count = (n: number, one: string, many = one + 's') => `${n} ${n === 1 ? one : many}`
+const longDay = (day: string) => `${weekdayShort(day)} ${dayOfMonth(day)} ${MONTHS[Number(day.slice(5, 7)) - 1]} ${day.slice(0, 4)}`
 
-export function Archive({ today, selected, months, ensure, retry, online, onPick, className, drawer, onClose }: Props) {
+export function Archive({ today, selected, index, summary, retry, online, onPick, className, drawer, onClose }: Props) {
   const open_ = (className ?? '').includes('open')
   const focusYear = Number((selected ?? today).slice(0, 4))
   const [year, setYear] = useState(focusYear)
+  const [yearsOpen, setYearsOpen] = useState(false)
   const [openKey, setOpenKey] = useState<string | undefined>(monthKey(selected ?? today))
   const lastSelected = useRef(selected)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const grid = useRef<HTMLUListElement>(null)
   const currentYear = Number(today.slice(0, 4))
   const currentMonth = Number(today.slice(5, 7))
+  // Counts are known once the index was read at least once. While it is read again they stay on screen.
+  const known = index.status === 'ready' || Object.keys(index.days).length > 0
 
-  // When the diary moves to a date from elsewhere, bring that date's folder into view.
+  // When the diary moves to a date from elsewhere (a Today, a direct jump), bring that date's folder into view.
   useEffect(() => {
     if (selected && selected !== lastSelected.current) {
       setYear(Number(selected.slice(0, 4)))
@@ -41,16 +51,50 @@ export function Archive({ today, selected, months, ensure, retry, online, onPick
     }
     lastSelected.current = selected
   }, [selected])
-  useEffect(() => { if (openKey && online) ensure(openKey) }, [openKey, online, ensure])
   useEffect(() => {
     if (!selected) return
     document.querySelector('.archive [data-selected="true"]')?.scrollIntoView({ block: 'nearest', behavior: 'auto' })
   }, [selected, openKey])
 
+  const span = useMemo(() => yearSpan(summary, currentYear, year), [summary, currentYear, year])
+  const firstYear = span[span.length - 1]
+  const lastYear = span[0]
+  const yearInfo = summary.years.get(year)
+
+  /** Shows a year's folders. The diary itself stays on its date: only the archive moves. */
   function changeYear(next: number) {
-    const target = Math.min(currentYear, Math.max(FIRST_YEAR, next))
+    const target = Math.min(lastYear, Math.max(firstYear, next))
     setYear(target)
-    setOpenKey(`${target}-${pad(target === currentYear ? currentMonth : 12)}`)
+    const latest = summary.years.get(target)?.latestMonth
+    setOpenKey(latest ?? `${target}-${pad(target === currentYear ? currentMonth : 12)}`)
+  }
+
+  function chooseYear(target: number) {
+    changeYear(target)
+    setYearsOpen(false)
+    trigger.current?.focus({ preventScroll: true })
+  }
+
+  // Opening the year index puts focus on the card of the year being viewed.
+  useEffect(() => {
+    if (!yearsOpen) return
+    const card = grid.current?.querySelector<HTMLElement>('.year-card[data-selected="true"]') ?? grid.current?.querySelector<HTMLElement>('.year-card')
+    card?.focus({ preventScroll: false })
+    card?.scrollIntoView({ block: 'nearest', behavior: 'auto' })
+  }, [yearsOpen])
+  // A drawer that closes takes the open index with it.
+  useEffect(() => { if (drawer && !open_) setYearsOpen(false) }, [drawer, open_])
+
+  function yearKeys(event: KeyboardEvent<HTMLElement>) {
+    if (event.key === 'Escape' && yearsOpen) { event.stopPropagation(); setYearsOpen(false); trigger.current?.focus({ preventScroll: true }); return }
+    const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: YEAR_COLUMNS, ArrowUp: -YEAR_COLUMNS }[event.key]
+    if (!step) return
+    const cards = [...(grid.current?.querySelectorAll<HTMLElement>('.year-card') ?? [])]
+    const at = cards.indexOf(document.activeElement as HTMLElement)
+    if (at < 0) return
+    const next = cards[Math.min(cards.length - 1, Math.max(0, at + step))]
+    event.preventDefault()
+    next.focus()
   }
 
   const keys = useMemo(() => {
@@ -58,11 +102,8 @@ export function Archive({ today, selected, months, ensure, retry, online, onPick
     return Array.from({ length: last }, (_, i) => `${year}-${pad(last - i)}`)
   }, [year, currentYear, currentMonth])
 
-  // The demo's journal is local, so every month of the visible year is summarised up front. That is what lets a closed
-  // folder show how many days it holds, and makes populated dates discoverable without opening each folder in turn.
-  useEffect(() => { if (online) keys.forEach(ensure) }, [keys, online, ensure])
-
-  const todayCount = months[monthKey(today)]?.days[today] ?? 0
+  const todayCount = summary.months.get(monthKey(today))?.days[today] ?? 0
+  const yearLabel = yearInfo ? tallyText(yearInfo.populated, yearInfo.memories) : 'no memories'
   return <nav className={'archive ' + (className ?? '')} aria-label="Journal archive" inert={drawer && !open_}>
     <header className="archive-head">
       <span className="archive-title">Archive</span>
@@ -78,22 +119,53 @@ export function Archive({ today, selected, months, ensure, retry, online, onPick
       <span><b>Today</b><small>{weekdayShort(today)}, {shortDate(today)}</small></span>
     </button>
 
-    <div className="years" role="group" aria-label="Year">
-      <button onClick={() => changeYear(year - 1)} disabled={year <= FIRST_YEAR} aria-label={`Previous year, ${year - 1}`}>‹</button>
-      <strong aria-live="polite">{year}</strong>
-      <button onClick={() => changeYear(year + 1)} disabled={year >= currentYear} aria-label={`Next year, ${year + 1}`}>›</button>
+    <div className="years" role="group" aria-label="Year" onKeyDown={event => { if (event.key === 'Escape' && yearsOpen) yearKeys(event) }}>
+      <button className="year-step" onClick={() => changeYear(year - 1)} disabled={year <= firstYear} aria-label={`Previous year, ${year - 1}`}>‹</button>
+      <button ref={trigger} className="year-trigger" aria-expanded={yearsOpen} aria-controls="year-index"
+        aria-label={`${year}, ${known ? yearLabel : 'loading'}. ${yearsOpen ? 'Close' : 'Open'} the year index`}
+        title="Through the years" onClick={() => setYearsOpen(open => !open)}>
+        <strong aria-live="polite">{year}</strong>
+        <svg viewBox="0 0 12 8" width="11" height="8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M1.5 1.5 6 6l4.500-4.500"/></svg>
+      </button>
+      <button className="year-step" onClick={() => changeYear(year + 1)} disabled={year >= lastYear} aria-label={`Next year, ${year + 1}`}>›</button>
     </div>
+
+    {yearsOpen && <section id="year-index" className="year-index" aria-label="Through the years" onKeyDown={yearKeys}>
+      <p className="year-index-title" aria-hidden="true">Through the years</p>
+      <ul className="year-grid" ref={grid}>
+        {span.map(y => {
+          const info = summary.years.get(y)
+          const label = `${y}${y === currentYear ? ', this year' : ''}, ${info ? tallyText(info.populated, info.memories) : known ? 'no memories' : 'loading'}`
+          return <li key={y}>
+            <button className="year-card" data-populated={info ? '' : undefined} data-current={y === currentYear || undefined}
+              data-selected={y === year} aria-current={y === year ? 'true' : undefined} aria-label={label} title={info ? `${count(info.populated, 'day')} · ${count(info.memories, 'memory', 'memories')}` : 'No memories'}
+              style={{ '--c': FOLDER_COLORS[y % FOLDER_COLORS.length] } as CSSProperties} onClick={() => chooseYear(y)}>
+              <b>{y}</b>
+              <span className="ticks" aria-hidden="true">{Array.from({ length: 12 }, (_, m) => <i key={m} data-on={info?.months[m] || undefined}/>)}</span>
+              <small aria-hidden="true">{info ? count(info.populated, 'day') : known ? '—' : ''}</small>
+            </button>
+          </li>
+        })}
+      </ul>
+    </section>}
+
+    {known && <p className="year-meta" data-empty={yearInfo ? undefined : ''}>
+      {yearInfo ? <>
+        <span title={tallyText(yearInfo.populated, yearInfo.memories)}>{count(yearInfo.populated, 'day')} · {count(yearInfo.memories, 'memory', 'memories')}</span>
+        <button className="link" onClick={event => onPick(yearInfo.first, event.currentTarget)} aria-label={`Open the first day with memories in ${year}, ${longDay(yearInfo.first)}`}>First</button>
+        <button className="link" onClick={event => onPick(yearInfo.last, event.currentTarget)} aria-label={`Open the latest day with memories in ${year}, ${longDay(yearInfo.last)}`}>Latest</button>
+      </> : <span>Nothing filed in {year}.</span>}
+    </p>}
 
     <ol className="files">
       {keys.map(key => {
         const open = openKey === key
-        const state = months[key]
-        const entries = Object.entries(state?.days ?? {})
-        const total = entries.reduce((sum, [, n]) => sum + n, 0)
-        const populated = entries.filter(([, n]) => n > 0).length
-        const tallyText = `${populated} ${populated === 1 ? 'day' : 'days'} with memories, ${total} ${total === 1 ? 'memory' : 'memories'}`
+        const month = summary.months.get(key)
+        const total = month?.memories ?? 0
+        const populated = month?.populated ?? 0
+        const tally = tallyText(populated, total)
         const sheetId = 'month-' + key
-        const days = new Set(Object.keys(state?.days ?? {}))
+        const days = new Set(Object.keys(month?.days ?? {}))
         if (open && key === monthKey(today)) days.add(today)
         if (open && selected && monthKey(selected) === key) days.add(selected)
         const list = [...days].sort((a, b) => dayNumber(b) - dayNumber(a))
@@ -102,24 +174,24 @@ export function Archive({ today, selected, months, ensure, retry, online, onPick
           <h2>
             <button className="folder-tab" aria-expanded={open} aria-controls={sheetId} onClick={() => setOpenKey(open ? undefined : key)}>
               <span className="month">{label}</span>
-              <span className="tally" aria-hidden="true" title={populated ? tallyText : undefined}>{state?.status === 'ready' && populated ? `${populated} ${populated === 1 ? 'day' : 'days'}` : ''}</span>
-              <span className="visually-hidden">{state?.status === 'ready' ? (populated ? `, ${tallyText}` : ', no memories') : ''}</span>
+              <span className="tally" aria-hidden="true" title={populated ? tally : undefined}>{known && populated ? `${populated} ${populated === 1 ? 'day' : 'days'}` : ''}</span>
+              <span className="visually-hidden">{known ? (populated ? `, ${tally}` : ', no memories') : ''}</span>
             </button>
           </h2>
           <div className="sheet" id={sheetId} role="region" aria-label={`${label} ${year}`} inert={!open}>
             <div className="sheet-inner">
-              {state?.status === 'loading' && !list.length && <p className="note" role="status">Opening the folder…</p>}
-              {state?.status === 'error' && <p className="note" role="alert">Could not read this month. <button className="link" onClick={() => retry(key)}>Try again</button></p>}
-              {state?.status === 'ready' && !list.length && <p className="note">No memories filed this month.</p>}
+              {index.status === 'loading' && !list.length && <p className="note" role="status">Opening the folder…</p>}
+              {index.status === 'error' && <p className="note" role="alert">Could not read the archive. <button className="link" onClick={retry}>Try again</button></p>}
+              {index.status === 'ready' && !list.length && <p className="note">No memories filed this month.</p>}
               <ul className="slips">
-                {list.map((day, index) => {
-                  const n = state?.days[day] ?? 0
+                {list.map((day, position) => {
+                  const n = month?.days[day] ?? 0
                   const isSelected = selected === day
-                  const count = `${n} ${n === 1 ? 'memory' : 'memories'}`
-                  return <li key={day} style={{ '--i': index } as CSSProperties}>
-                    <button className="slip" data-selected={isSelected} data-today={day === today || undefined} data-empty={n === 0 || undefined} data-populated={n > 0 || undefined} title={n ? count : 'No memories on this day'}
+                  const countText = `${n} ${n === 1 ? 'memory' : 'memories'}`
+                  return <li key={day} style={{ '--i': position } as CSSProperties}>
+                    <button className="slip" data-selected={isSelected} data-today={day === today || undefined} data-empty={n === 0 || undefined} data-populated={n > 0 || undefined} title={n ? countText : 'No memories on this day'}
                       aria-current={isSelected ? 'date' : undefined} onClick={event => onPick(day, event.currentTarget)}
-                      aria-label={`${weekdayShort(day)} ${dayOfMonth(day)} ${label}${day === today ? ', today' : ''}${n ? `, ${count}` : ', no memories'}`}>
+                      aria-label={`${weekdayShort(day)} ${dayOfMonth(day)} ${label}${day === today ? ', today' : ''}${n ? `, ${countText}` : ', no memories'}`}>
                       <span className="wd">{weekdayShort(day)}</span>
                       <span className="dn">{dayOfMonth(day)}</span>
                       <span className="dots" aria-hidden="true">{n === 0 ? <i/> : Array.from({ length: Math.min(n, MAX_DOTS) }, (_, i) => <i key={i}/>)}{n > MAX_DOTS && <b>+</b>}</span>
@@ -127,7 +199,6 @@ export function Archive({ today, selected, months, ensure, retry, online, onPick
                   </li>
                 })}
               </ul>
-              {state?.truncated && <p className="note">Showing the first part of a very full month.</p>}
             </div>
           </div>
         </li>

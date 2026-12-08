@@ -1,12 +1,12 @@
 import { HandRefresh } from '../Hand'
 import type { ReactNode } from 'react'
 import { itemId, journalContent, memoryOf, type TimelineItem } from '../day'
-import { assetLabels, dayLabel, localTime, methods, sources } from '../memories'
+import { assetLabels, dayLabel, isArchive, journalDay, localTime, methods, sources } from '../memories'
 import { entryLink, type JournalView } from '../navigation'
 import { PrivateMedia } from '../PrivateMedia'
 import { CopyText } from '../Timeline'
 import type { PlaybackAccess } from '../PrivateMedia'
-import { MONTHS, weekdayShort } from './calendar'
+import { MONTHS, shortDate, weekdayShort } from './calendar'
 import type { Mode } from './geometry'
 import { measureLines } from './measure'
 import type { Atom } from './pages'
@@ -14,13 +14,13 @@ import type { Atom } from './pages'
 export type Tone = 'ok' | 'wait' | 'warn'
 export type AssetView = { id: string, kind: 'image' | 'audio' | 'video', node: (stamp: string) => ReactNode }
 export type EntryView = {
-  id: string, time: string, href?: string, where: string, tone: Tone, status: string, tag?: string,
+  id: string, time: string, /** What a photo or clip caption says. A clock time for visitor entries, the date for archive entries. */ caption: string, href?: string, where: string, tone: Tone, status: string, tag?: string,
   text: string, note: string | null, assets: AssetView[], fresh?: boolean,
 }
 
 function EntryHead({ entry }: { entry: EntryView }) {
   return <div className="head">
-    {entry.href ? <a className="when" href={entry.href} aria-label={`Open entry from ${entry.time}`}>{entry.time}<i aria-hidden="true">↗</i></a>
+    {entry.href ? <a className="when" href={entry.href} aria-label={`Open entry: ${entry.time}`}>{entry.time}<i aria-hidden="true">↗</i></a>
       : <span className="when">{entry.time}</span>}
     <span className="where">{entry.where}</span>
     {entry.tag && <span className="tag">{entry.tag}</span>}
@@ -47,19 +47,19 @@ export function entryAtoms(entry: EntryView, mode: Mode): Atom[] {
     && measureLines('t-hand', text, narrow) <= soleLines
   if (beside && sole) {
     atoms.push({ key: id + ':row', lines: soleLines, render: () => <div className={'photo-row' + fresh} data-kind={sole.kind}>
-      <p className="t-hand narrow">{text}</p>{sole.node(entry.time)}</div> })
+      <p className="t-hand narrow">{text}</p>{sole.node(entry.caption)}</div> })
   } else {
     if (text) atoms.push({ key: id + ':text', text, cls: 't-hand', render: ({ chunk, part }) => <p className={'t-hand' + (part ? ' continued' : '') + fresh}>{chunk}</p> })
     if (mode === 'spread') {
       for (let i = 0; i < images.length; i += 2) {
         const pair = images.slice(i, i + 2)
-        atoms.push({ key: id + ':prints:' + pair[0].id, lines: 10, render: () => <div className={'prints' + (pair.length === 2 ? ' duo' : '') + fresh}>{pair.map(a => <div key={a.id}>{a.node(entry.time)}</div>)}</div> })
+        atoms.push({ key: id + ':prints:' + pair[0].id, lines: 10, render: () => <div className={'prints' + (pair.length === 2 ? ' duo' : '') + fresh}>{pair.map(a => <div key={a.id}>{a.node(entry.caption)}</div>)}</div> })
       }
     } else {
-      for (const a of images) atoms.push({ key: id + ':print:' + a.id, lines: lines.image, render: () => <div className={'prints' + fresh}>{a.node(entry.time)}</div> })
+      for (const a of images) atoms.push({ key: id + ':print:' + a.id, lines: lines.image, render: () => <div className={'prints' + fresh}>{a.node(entry.caption)}</div> })
     }
     for (const a of others) {
-      atoms.push({ key: id + ':' + a.kind + ':' + a.id, lines: lines[a.kind], render: () => <div className={'reel-slot ' + a.kind + fresh}>{a.node(entry.time)}</div> })
+      atoms.push({ key: id + ':' + a.kind + ':' + a.id, lines: lines[a.kind], render: () => <div className={'reel-slot ' + a.kind + fresh}>{a.node(entry.caption)}</div> })
     }
   }
   if (entry.note) {
@@ -75,14 +75,20 @@ export function toEntry(item: TimelineItem, view: JournalView, zone: string, acc
   const memory = memoryOf(item)
   const content = journalContent(item, view)
   const stamped = Number.isFinite(Date.parse(memory.captured_at))
-  const time = stamped ? localTime(memory.captured_at, zone) : '—'
+  // Archive entries keep only their date: the order inside a day is a filing order, so no clock time is shown for them.
+  const archive = isArchive(memory)
+  const kind = memory.assets[0]?.kind
+  const day = stamped ? journalDay(memory.captured_at, zone) : ''
+  const time = archive ? (kind ? { image: 'Photo', video: 'Clip', audio: 'Voice' }[kind] : 'Diary note') : stamped ? localTime(memory.captured_at, zone) : '—'
+  const caption = archive && day ? `${shortDate(day)}, ${day.slice(0, 4)}` : time
   const rev = content.revision
   const tag = rev ? (rev.kind === 'accepted' ? 'Sample AI proposal accepted' : 'Manual revision') + ' · v' + rev.result_version : undefined
   const assets: AssetView[] = item.record.assets.map(asset => ({ id: asset.id, kind: asset.kind, node: stamp => <ul className="media-ul" aria-label={assetLabels[asset.kind]}>
     <PrivateMedia memoryId={item.record.id} asset={asset} access={access} detail={false}
       skin={{ caption: asset.kind === 'image' ? stamp : asset.kind === 'audio' ? 'Voice memory' : `Clip · ${stamp}` }} stamp={stamp}/></ul> }))
   return {
-    id: itemId(item), time, href: entryLink(itemId(item), view), where: `${sources[memory.source]} · ${methods[memory.capture_method]}`, tone: 'ok', status: 'Saved in this demo', tag,
+    id: itemId(item), time, caption, href: entryLink(itemId(item), view), where: archive ? 'Personal archive' : `${sources[memory.source]} · ${methods[memory.capture_method]}`,
+    tone: 'ok', status: archive ? 'From the archive' : 'Saved in this demo', tag,
     text: content.text, note: content.note, assets, fresh: freshFrom !== undefined && stamped && Date.parse(memory.captured_at) >= freshFrom,
   }
 }

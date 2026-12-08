@@ -255,12 +255,11 @@ export function Workspace({ route, session, expire, demo, entering }: Props) {
   const lastSheet = useRef<'settings' | 'entry'>('settings')
   if (sheetKind) lastSheet.current = sheetKind
 
-  // Archive month data follows the diary: a month that was opened is read again when its entries change.
-  const refreshMonth = archive.refresh
-  const currentMonth = monthKey(today)
+  // The archive index follows the diary: it is read again whenever the entries on screen change (a capture, a delete).
+  const refreshIndex = archive.refresh
   const recordsStamp = journal.records?.length ?? -1
   const isLive = live !== undefined
-  useEffect(() => { if (day && isLive && journal.status === 'ready') refreshMonth(monthKey(day)) }, [recordsStamp, day, isLive, journal.status, refreshMonth])
+  useEffect(() => { if (day && isLive && journal.status === 'ready') refreshIndex() }, [recordsStamp, day, isLive, journal.status, refreshIndex])
 
   const delivery = () => 'Saved in this demo.'
   async function remove(id: string) {
@@ -270,6 +269,8 @@ export function Workspace({ route, session, expire, demo, entering }: Props) {
     setEntryError('')
     journal.removeRecord(id)
     refresh()
+    // The entry sheet is not a day route, so the effect above would only run once the sheet closes.
+    refreshIndex()
   }
 
   const cover = <nav className="cover-labels" aria-label="Introduction">
@@ -302,7 +303,7 @@ export function Workspace({ route, session, expire, demo, entering }: Props) {
     <button ref={toggle} className="archive-toggle" aria-expanded={archiveOpen} inert={drawerOpen} onClick={() => setArchiveOpen(value => !value)}>
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Archive</span></button>
     <Archive className={archiveOpen ? 'open' : ''} drawer={narrow} onClose={drawerClose} today={today} selected={target.kind === 'day' ? target.day : undefined} zone={zone}
-      months={archive.months} ensure={archive.ensure} retry={archive.retry} online={online} onPick={pick}/>
+      index={archive.index} summary={archive.summary} retry={archive.retry} online={online} onPick={pick}/>
     <button className="archive-scrim" data-open={drawerOpen || undefined} tabIndex={-1} aria-hidden="true" onClick={drawerClose}/>
 
     <section className="stage" aria-label="Diary desk" inert={drawerOpen}>

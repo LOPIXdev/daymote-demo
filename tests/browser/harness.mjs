@@ -14,8 +14,8 @@ export const media = name => fileURLToPath(new URL('../../public/demo-media/' + 
 export { assert }
 
 let server, browser
-export async function start() {
-  server = await preview({ root, build: { outDir: process.env.DAYMOTE_TEST_DIST ?? 'dist' }, logLevel: 'error', preview: { host: '127.0.0.1', port: PORT, strictPort: true } })
+export async function start({ base } = {}) {
+  server = await preview({ root, ...(base ? { base } : {}), build: { outDir: process.env.DAYMOTE_TEST_DIST ?? 'dist-fixture' }, logLevel: 'error', preview: { host: '127.0.0.1', port: PORT, strictPort: true } })
   browser = await chromium.launch({
     ...(process.env.DAYMOTE_TEST_BROWSER ? { executablePath: process.env.DAYMOTE_TEST_BROWSER } : { channel: 'chrome' }),
     args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required'],

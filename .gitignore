@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-fixture/
 test-results/
 build/
 coverage/
@@ -11,3 +12,9 @@ Thumbs.db
 # local secrets are never part of this repository
 .env
 .env.*
+
+# owner-supplied raw media and private working/reconciliation files are never published
+/temp/
+/.work/
+/tools/.private/
+/.claude/

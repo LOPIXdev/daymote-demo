@@ -43,18 +43,29 @@ Re-run `npm run media` to regenerate them (needs Python, Pillow, numpy and ffmpe
 They are the built-in sample diary, and they also appear on the "Sample diary" cover page. Because the generator is in the repository, they can be published
 under whatever licence the owner picks for the repository.
 
-## 3. Owner-supplied sample content
+## 3. Personal archive (owner-supplied)
+
+`public/demo-media/content/` holds the demo author's personal archive: 173 photos and 55 videos, 228 files, about 187 MiB, dated 2007 to 2026, converted by `npm run archive:import`
+(README, "Personal archive"). The files are the owner's own and are published with the site, so anyone can open or download them. Nothing was blurred, cropped or stripped;
+location metadata in the photos is preserved. **This repository does not claim that consent or licensing has been verified for the people shown.** Before the repository or site is
+made public, the owner confirms the rights and consent for each file. The source files stay in the ignored `temp/` folder, and a private reconciliation report stays in the
+ignored `.work/` folder; neither is published. About 190 MB of media is committed to Git, so confirm the repository size is acceptable for the host.
+
+### Older folder importer
 
 The importer (`npm run content:import`, see README) turns the owner's own prepared folder `C:\lopix\daymote-demo-content` into the sample diary.
 
-* **Current state:** that folder did **not exist** when this was prepared, so nothing was imported and the synthetic sample diary above remains active.
+* **Current state:** that folder did **not exist** when this was prepared and was not used. The older importer writes the same files as the archive importer, so running it replaces the archive.
 * **When content is imported:** every file copied into `public/demo-media/content/` is the owner's content, bundled and published with the site. Before publishing,
   the owner confirms that each file is fictional, that they hold the rights to publish it, and that it contains no real person, private place or private text.
   The importer records only the folder's name (not its path) in `src/demo/sampleContent.json`.
 * Imported files are not modified or transcoded by the tool; optimise them first (README explains how). The tool warns above 0.8 MiB per photo, 3 MiB per audio and 6 MiB per video,
   and refuses more than 25 MiB in total unless told otherwise.
 
-## 4. Built-in sample dataset
+## 4. Fixture dataset (tests, and sessions that started before the archive)
+
+The fictional dataset below is no longer what visitors open. The test build (`--mode fixture`) seeds it so the suite is independent of the archive, and a session that was already
+running on it keeps it until it ends or is reset.
 
 Eleven memories on five days, anchored to the visitor's current day when the session starts (so the archive always spans two calendar months): short and long text,
 two portrait and two landscape photos, a dictation, a playable audio memory, a playable video memory, notes, an accepted example revision (Refined) and a manual

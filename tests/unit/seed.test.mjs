@@ -10,7 +10,7 @@ const anchors = ['2026-12-08', '2027-01-01', '2027-03-31', '2028-02-29', '2026-0
 
 test('every sample record passes the interface validators, for any day of the year', () => {
   for (const anchor of anchors) {
-    const { memories, revisions } = seedRows(anchor)
+    const { memories, revisions } = seedRows(anchor, 'fixture')
     for (const row of memories) { assert.equal(row.visitor, false); memoryRecord(JSON.parse(JSON.stringify(row.record))) }
     for (const { revision: item } of revisions) revision(item)
     assert.equal(new Set(memories.map(row => row.id)).size, memories.length)
@@ -19,7 +19,7 @@ test('every sample record passes the interface validators, for any day of the ye
 
 test('the sample covers three to five days across at least two calendar months and none is in the future', () => {
   for (const anchor of anchors) {
-    const days = [...new Set(seedRows(anchor).memories.map(row => journalDay(row.record.captured_at, DEFAULT_JOURNAL_ZONE)))].sort()
+    const days = [...new Set(seedRows(anchor, 'fixture').memories.map(row => journalDay(row.record.captured_at, DEFAULT_JOURNAL_ZONE)))].sort()
     assert.ok(days.length >= 3 && days.length <= 5, anchor + ' ' + days.length)
     assert.ok(new Set(days.map(day => day.slice(0, 7))).size >= 2, anchor + ' ' + days)
     assert.ok(days.every(day => day <= anchor), anchor)
@@ -28,7 +28,7 @@ test('the sample covers three to five days across at least two calendar months a
 })
 
 test('the sample covers every media kind, both photo orientations, notes and a refined example', async () => {
-  const { memories } = seedRows('2026-12-08')
+  const { memories } = seedRows('2026-12-08', 'fixture')
   const kinds = new Set(memories.flatMap(row => row.record.assets.map(asset => asset.kind)))
   assert.deepEqual([...kinds].sort(), ['audio', 'image', 'video'])
   const manifest = (await import('../../src/demo/sampleMedia.json', { with: { type: 'json' } })).default
@@ -44,11 +44,11 @@ test('the sample covers every media kind, both photo orientations, notes and a r
 })
 
 test('the original dataset is immutable: originals are preserved beside refined revisions, and seeding never shares state', () => {
-  const first = seedRows('2026-12-08')
+  const first = seedRows('2026-12-08', 'fixture')
   const snapshot = JSON.stringify(first)
   first.memories[0].record.original_text = 'changed by a visitor'
   first.memories[0].record.assets.length = 0
-  assert.equal(JSON.stringify(seedRows('2026-12-08')), snapshot)
+  assert.equal(JSON.stringify(seedRows('2026-12-08', 'fixture')), snapshot)
   const refined = first.memories.find(row => row.record.current_revision?.kind === 'accepted').record
   assert.notEqual(refined.current_revision.text, refined.original_text)
   assert.equal(journalContent({ kind: 'synced', record: refined }, 'original').text, refined.original_text)
@@ -56,7 +56,7 @@ test('the original dataset is immutable: originals are preserved beside refined 
 })
 
 test('curated simulated suggestions exist only for the exact sample text', () => {
-  const { memories } = seedRows('2026-12-08')
+  const { memories } = seedRows('2026-12-08', 'fixture')
   const withProposal = memories.filter(row => hasCuratedProposal(row.id, row.record.current_revision?.text ?? originalOf(row.record)))
   assert.equal(withProposal.length, 2)
   const [{ id, record }] = withProposal
@@ -66,7 +66,7 @@ test('curated simulated suggestions exist only for the exact sample text', () =>
 })
 
 test('days list in chronological order and entries stay on their journal day', () => {
-  const { memories } = seedRows('2026-12-08')
+  const { memories } = seedRows('2026-12-08', 'fixture')
   const records = memories.map(row => row.record)
   const today = dayItems(records, '2026-12-08', DEFAULT_JOURNAL_ZONE)
   assert.equal(today.length, 3)

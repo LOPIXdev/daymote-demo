@@ -126,6 +126,22 @@ export async function listRange(csrf: string, from: string, to: string, signal?:
   return { zone: zone!, items, truncated: true }
 }
 
+/**
+ * Memory counts for every journal day that has any, in one request. The archive uses it for its year, month and day
+ * indicators. It carries no entry text and no media.
+ */
+export async function listDayCounts(csrf: string, signal?: AbortSignal): Promise<{ zone: string, days: Record<string, number> }> {
+  const data = await (await request('/memories/days', 'GET', csrf, undefined, signal)).json()
+  if (!data || typeof data.journal_zone !== 'string' || !data.days || typeof data.days !== 'object' || Array.isArray(data.days)) throw new Error('Invalid journal response')
+  journalDay(new Date(), data.journal_zone)
+  const days: Record<string, number> = {}
+  for (const [day, count] of Object.entries(data.days)) {
+    if (!/^\d{4}-\d\d-\d\d$/.test(day) || !Number.isSafeInteger(count) || (count as number) < 1) throw new Error('Invalid journal response')
+    days[day] = count as number
+  }
+  return { zone: data.journal_zone as string, days }
+}
+
 export async function readMemory(csrf: string, memoryId: string, signal: AbortSignal) {
   const response = await request(`/memories/${memoryId}`, 'GET', csrf, undefined, signal)
   const record = memoryRecord(await response.json())

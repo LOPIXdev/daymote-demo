@@ -38,14 +38,17 @@ src/
   demo/
     db.ts             IndexedDB (database "daymote-demo": meta, memories, revisions, blobs, refinements) and atomic transactions
     session.ts        the 60-minute session: boot, enter, reset, end, verify, watch, cross-tab messages
-    seed.ts           the immutable initial dataset (11 fictional memories on 5 days) and the two curated simulated proposals
+    seed.ts           the immutable initial dataset: the personal archive (src/demo/sampleContent.json) in the shipped build, the small
+                      fictional fixture in test builds (`--mode fixture`), plus the curated simulated proposals
     localApi.ts       routes for memories, revisions, refinements and AI status; limits; storage-failure handling
     media.ts          media staging (validation, limits, Blob storage), object-URL lifecycle, bundled sample URLs
     limits.ts         the demo limits in one place
-public/demo-media/    the bundled sample photos, audio and video (served statically, never copied into IndexedDB)
+public/demo-media/    the bundled sample media and, in content/, the personal archive (served statically, never copied into IndexedDB)
 tools/make-media.py   generates the built-in sample media from scratch
-tools/import-content.mjs  development-time importer for owner-prepared sample content (not part of the site)
-src/demo/sampleContent.json  the imported content (empty until the owner imports some)
+tools/import-archive.mjs  development-time importer for the personal archive (not part of the site); tools/archive/diary.json holds its diary text
+tools/import-content.mjs  older folder importer for prepared sample content (see the warning in "Sample content")
+src/demo/sampleContent.json  the archive manifest written by the importer (187 days, 237 memories)
+src/diary/archiveIndex.ts  the year/month index and the "Through the years" span, derived from one cheap day-count read
 public/licenses/      font and library licence notices, served with the site
 tests/unit, tests/browser
 ```
@@ -68,7 +71,12 @@ Key properties:
 * **Welcome and entry.** "Enter the demo", "60-minute temporary session", "No account needed. Your changes are temporary." A short
   page-opening transition leads into the closed diary. The welcome states that private workspace sign-in is unavailable in this
   public build; no credential field exists, and nothing is asked, checked or stored.
-* **Sample diary.** Five fictional days across two months (see [ASSETS.md](ASSETS.md) for the inventory): handwritten-style short
+* **Personal archive.** The notebook a visitor opens is the demo author's own: 187 days between 2007 and 2026, 237 memories (173 photos, 55 videos and 9 text-only
+  days), each with a short English diary note. It is bundled, immutable, never counted against the visitor's limits, and "Reset" restores it exactly. See
+  [Personal archive](#personal-archive).
+* **Through the years.** A year selector (the year header in the archive) opens an index of every year from the first memory to now, populated years with
+  month ticks and day counts, empty years quiet but reachable, with First and Latest links, previous and next steps, and full keyboard support.
+* **Fixture diary (tests only).** Five fictional days across two months (see [ASSETS.md](ASSETS.md) for the inventory): handwritten-style short
   memories, long journal passages, portrait and landscape photos, a playable audio memory, a playable video memory, notes, an
   accepted example revision (Refined), and a manual revision.
 * **Real capture.** Write text; dictate (browser keyboard dictation); import or take a photo; paste a screenshot; drag and drop a
@@ -159,8 +167,9 @@ Netlify, S3, any static server). Nothing is deployed by this repository's toolin
 npm run typecheck
 npm test                 # unit tests: pagination, media validation, simulated refinements, seed data
 npm run build
-npm run test:browser     # browser tests against the production build in headless Chrome (needs Chrome installed)
-npm run test:content     # imports a throwaway content folder, builds a temporary copy and tests it; restores the repository afterwards
+npm run test:browser     # builds the fixture diary (dist-fixture) and runs the browser suite in headless Chrome (needs Chrome installed)
+npm run test:archive     # browser tests against the real production build (dist): year selector, counts, lazy media, playback, path prefix, limits
+npm run test:content     # imports a throwaway content folder into a temporary copy of the project and tests that copy; the project itself is never modified
 ```
 
 The browser suite uses a fresh empty browser profile for every test, so no real diary content is involved. It covers entering the demo,
@@ -170,9 +179,40 @@ backend or external traffic, the archive indicators (populated, empty, today, se
 
 Set `DAYMOTE_TEST_BROWSER` to a Chromium executable if Chrome is not installed, and `ONLY=<regexp>` to run matching tests.
 
-## Sample content (owner-managed)
+## Personal archive
 
-The built-in sample diary is synthetic. To replace it with your own fictional content, prepare a folder **outside this repository**, by default `C:\lopix\daymote-demo-content`
+The shipped notebook is the demo author's personal archive, built from a flat folder of date-named photos and videos (`DD.MM.YYYY[-n].ext`) kept **outside Git**
+(`temp/` is ignored and is never modified). `tools/archive/diary.json` holds the diary text keyed by source file name.
+
+```powershell
+npm run archive:import -- --dry-run      # inventory, dates, sizes and the held files; writes nothing
+npm run archive:import                   # converts new or changed files, rewrites public\demo-media\content\ and src\demo\sampleContent.json
+npm run build
+```
+
+Options: `--source <folder>`, `--dry-run`; `tools/archive/date-overrides.json` (`{"dates":{"name":"YYYY-MM-DD"}}`) can pin a date. Needs **ffmpeg, ffprobe and ImageMagick** on the PATH (no
+Python). A private working ledger (`.work/`, ignored) makes re-runs fast.
+
+* **Dates come from the file names.** EXIF and creation dates are only weak evidence. A name that is not a real calendar date is held back, never "corrected".
+* **Conversions.** Photos become WebP up to 1600 px on the long side (EXIF, location and colour profile kept); videos become H.264/AAC MP4 up to 1280 px (HDR tone-mapped,
+  already compatible files only remuxed with fast start). Nothing is blurred, cropped or stripped. Apple timed-metadata data streams in MOV files are dropped by the remux.
+* **Budget.** At most 22 MiB per asset and 320 MiB in total (currently 228 files, about 187 MiB); each file is also checked against the app's own media contract.
+* **Lazy by design.** The first screen needs only the index (one read of day counts). A page requests only its own photos, a video is fetched when it is opened, and no archive
+  byte is ever copied into IndexedDB.
+* **Time is not invented.** Archive memories are filed under a day with no claimed clock time; a synthetic minute only keeps the order within a day.
+* **Migration.** The seed carries a version. A session that started on an older seed keeps it until it ends or is reset; a new session or a reset plants the archive.
+* **Public files.** Everything in `public/demo-media/content/` is published with the site, can be opened or downloaded by anyone and is not deleted when a session ends.
+  Only the visitor's own additions expire. Nothing in this repository states that consent or licensing for people in the photos has been verified; that is the owner's call.
+
+Test builds use `npm run build:fixture` (`dist-fixture`, the small fictional diary), so the browser suite never depends on the archive. `npm run test:archive` runs against the real
+build (`dist`).
+
+## Sample content (older folder importer)
+
+> **Warning.** `content:import` and `content:clear` write the same two places as the archive importer (`src/demo/sampleContent.json`, `public/demo-media/content/`). Running them
+> replaces or removes the archive. Re-run `npm run archive:import` to restore it.
+
+The fixture diary is synthetic. To replace the diary with your own fictional content, prepare a folder **outside this repository**, by default `C:\lopix\daymote-demo-content`
 (any other folder works with `--source`). The importer reads only that folder, never follows links out of it, never modifies it, and has no network access.
 It is a development tool: it is not part of the built site and adds no server or admin page.
 
@@ -214,7 +254,7 @@ overrides that).
 npm run content:import -- --dry-run      # validate and print the inventory; writes nothing
 npm run content:import                   # reads ..\daymote-demo-content, writes src\demo\sampleContent.json and public\demo-media\content\
 npm run build                            # the imported content is now the sample diary
-npm run content:clear                    # back to the synthetic sample diary
+npm run content:clear                    # removes the imported content (then run archive:import again for the archive)
 ```
 
 Use `-- --source <folder>` for another folder. The importer checks every file against the same media contract the app enforces (signature, format, size limits), reports all problems
@@ -237,5 +277,5 @@ product need the owner's rights confirmation before this repository is made publ
 ## Distinction from the private product
 
 Daymote itself is a private, self-hosted diary with a server, an account, synchronisation, private media storage, and an Android companion. None of that
-is in this repository or in the demo. The demo's "AI" is a simulation, its "saved" means "saved in this browser tab's storage", and its sample diary is fictional.
+is in this repository or in the demo. The demo's "AI" is a simulation and its "saved" means "saved in this browser tab's storage". The notebook it opens is the demo author's personal archive, published as public files.
 Private workspace access is not available here.

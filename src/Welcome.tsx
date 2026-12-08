@@ -42,8 +42,8 @@ export function Welcome({ notice, enter, entered }: { notice?: Notice, enter: ()
     <div className="login-cover" aria-hidden="true"><img src={art.cover} alt="" width="992" height="1411" decoding="async"/></div>
     <div className="login-tag">
       <p className="whisper">Come on in.</p>
-      <h2>A made-up diary you can really write in</h2>
-      <p className="lede">Add memories, photos, voice and video, then turn the pages. Public demo of Daymote, a private diary.</p>
+      <h2>A real diary you can add to</h2>
+      <p className="lede">Browse the demo author’s own notebook, from 2007 to today, then add memories, photos, voice and video of your own. Public demo of Daymote, a private diary.</p>
       {shown && <p role="status" className="demo-notice">{notices[shown]}</p>}
       <button type="button" className="demo-stub demo-enter" onClick={() => { void go() }} disabled={leaving}>
         <span className="demo-perf" aria-hidden="true"/>
@@ -59,6 +59,7 @@ export function Welcome({ notice, enter, entered }: { notice?: Notice, enter: ()
         <summary>Privacy in this demo</summary>
         <p>Everything you write or add stays in this browser’s own storage and nothing is uploaded. There is no server, account, analytics or tracking.
           The session is temporary and the browser may clear it sooner, so please don’t add sensitive or irreplaceable content.</p>
+        <p>The notebook you browse is different: its pages, photos and videos are public files of this demo. They are not private to your browser, anyone can open or download them, and they do not expire. Only what you add ends with the session.</p>
       </details>
     </div>
   </section>

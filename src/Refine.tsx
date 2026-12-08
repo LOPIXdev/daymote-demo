@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { currentNote, localTime, type MemoryRecord } from './memories'
+import { currentNote, isArchive, localTime, type MemoryRecord } from './memories'
 import { hasSampleProposal } from './demo/localApi'
 import { curatedCount } from './demo/seed'
 import { entryLink } from './navigation'
@@ -250,7 +250,7 @@ export function RefineDay({ records, zone, refinements, online, active }: {
               <label><input type="checkbox" disabled={!hasSampleProposal(record)} checked={selected.includes(record.id)} onChange={event => {
                 const checked = event.currentTarget.checked
                 setSelected(old => checked ? [...old, record.id].slice(0, MAX_DAY_BATCH) : old.filter(id => id !== record.id))
-              }}/><span><time dateTime={record.captured_at}>{localTime(record.captured_at, zone)}</time> {text.length > 90 ? text.slice(0, 90) + '…' : text}</span></label>
+              }}/><span>{isArchive(record) ? null : <><time dateTime={record.captured_at}>{localTime(record.captured_at, zone)}</time>{' '}</>}{text.length > 90 ? text.slice(0, 90) + '…' : text}</span></label>
               <span className="row-status" role="status">{rowStatus(record)}</span>
               {refinements.jobs.get(record.id)?.result?.state === 'proposed' && <button type="button" className="outlined"
                 onClick={() => setReview(record.id)}>Review</button>}

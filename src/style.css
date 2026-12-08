@@ -123,6 +123,41 @@ a.brand:focus-visible .brand-plate { border-radius: 8px; box-shadow: 0 0 0 3px #
 .years button { width: 28px; height: 28px; border: 0; background: none; color: var(--ink-soft); font: 700 22px/1 var(--hand); border-radius: 50%; }
 .years button:hover:not(:disabled) { background: rgb(255 255 255 / 55%); color: var(--ink); }
 .years button:disabled { opacity: .3; cursor: default; }
+/* the year heading is a button that opens the "through the years" index: a small paper card of year tabs */
+.years .year-trigger { display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: auto; min-width: 104px; height: 34px; padding: 0 12px 0 14px; border-radius: 9px 9px 3px 3px / 12px 12px 3px 3px; color: var(--ink);
+  background: linear-gradient(rgb(255 252 242 / 90%), rgb(255 246 226 / 72%)); box-shadow: 0 2px 0 rgb(120 80 40 / 24%), 1px 2px 5px rgb(80 40 15 / 16%); font: inherit; cursor: pointer; transition: box-shadow .2s, transform .2s; }
+.years .year-trigger:hover:not(:disabled) { background: #fffaf0; transform: translateY(-1px); box-shadow: 0 3px 0 rgb(120 80 40 / 26%), 2px 4px 8px rgb(80 40 15 / 20%); }
+.years .year-trigger strong { min-width: 3.4ch; font: 600 21px/1 var(--display); font-style: italic; }
+.years .year-trigger svg { flex: none; color: var(--ink-soft); transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
+.years .year-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+.years .year-trigger:focus-visible, .years .year-step:focus-visible, .year-card:focus-visible, .year-meta .link:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.year-index { flex: none; margin: -6px 12px 0 14px; padding: 9px 8px 10px; border-radius: 4px 12px 8px 8px; background: linear-gradient(rgb(255 252 242 / 92%), rgb(255 246 226 / 86%));
+  box-shadow: 3px 4px 10px rgb(80 40 15 / 20%), inset 0 0 0 1px rgb(120 80 40 / 10%); max-height: min(58vh, 460px); overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; animation: year-in .3s cubic-bezier(.25,.9,.3,1) both; }
+.year-index-title { margin: 0 0 7px 3px; font: 700 21px/1 var(--hand); color: var(--ink); }
+.year-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.year-card { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; width: 100%; min-height: 52px; padding: 7px 2px 5px; border: 1.5px dashed rgb(138 129 144 / 55%); border-radius: 3px 8px 3px 3px; background: rgb(255 255 255 / 30%);
+  color: var(--ink-faint); cursor: pointer; transition: transform .2s cubic-bezier(.3,1.4,.5,1), box-shadow .2s; }
+.year-card b { font: 700 17px/1 var(--hand); letter-spacing: 0; }
+.year-card small { font: 600 9.5px/1 var(--sans); letter-spacing: .03em; white-space: nowrap; }
+.year-card .ticks { display: flex; align-items: flex-end; gap: 1px; height: 8px; }
+.year-card .ticks i { width: 2.6px; height: 4px; border-radius: 1px; background: rgb(138 129 144 / 38%); }
+.year-card .ticks i[data-on] { height: 8px; background: var(--c); }
+.year-card[data-populated] { border: 0; color: var(--ink); background: linear-gradient(rgb(255 255 255 / 80%), rgb(255 250 235 / 94%)); box-shadow: inset 0 3px 0 var(--c), 1px 2px 4px rgb(80 40 15 / 20%); padding-top: 9px; }
+.year-card[data-populated] small { color: var(--ink-soft); }
+.year-card:hover { transform: translateY(-2px) rotate(-1.2deg); }
+.year-card[data-populated]:hover { box-shadow: inset 0 3px 0 var(--c), 3px 5px 9px rgb(80 40 15 / 26%); }
+.year-card[data-current]::after { content: ''; position: absolute; right: 4px; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 2px #fffaf0; }
+.year-card[data-selected="true"] { color: #fffaf0; border: 0; background: var(--c); box-shadow: inset 0 0 0 2px rgb(255 250 235 / 55%), 2px 4px 9px rgb(80 40 15 / 30%); text-shadow: 0 1px 0 rgb(60 20 10 / 28%); }
+.year-card[data-selected="true"] small { color: #fffaf0; }
+.year-card[data-selected="true"] .ticks i { background: rgb(255 250 235 / 38%); }
+.year-card[data-selected="true"] .ticks i[data-on] { background: #fffaf0; }
+.year-card[data-selected="true"]:focus-visible { outline-color: var(--ink); }
+.year-meta { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin: -6px 12px 0 22px; font: 600 12px/1.3 var(--sans); letter-spacing: .02em; color: var(--ink-soft); }
+.year-meta[data-empty] { font-weight: 500; color: var(--ink-faint); }
+.year-meta .link { padding: 4px 3px 4px; min-height: 28px; font: 700 19px/1 var(--hand); color: var(--berry); }
+.folder:not([data-populated]) .folder-tab { filter: saturate(.5) brightness(1.07); opacity: .84; }
+.folder:not([data-populated]) .folder-tab:hover { filter: saturate(.85) brightness(1.04); opacity: 1; }
+@keyframes year-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 .files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .folder { position: relative; margin-top: -9px; width: 100%; }
 .folder:first-child { margin-top: 0; }
@@ -338,7 +373,7 @@ a.brand:focus-visible .brand-plate { border-radius: 8px; box-shadow: 0 0 0 3px #
 .atom.flows { overflow: visible; }
 .say { color: var(--ink-soft); }
 .head { display: flex; align-items: baseline; gap: 10px; height: var(--L); font: 600 17px/var(--L) var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
-.head .when { position: relative; padding: 0 5px; color: var(--ink); font-weight: 700; text-decoration: none; background: linear-gradient(transparent 56%, rgb(244 176 58 / 55%) 56%, rgb(244 176 58 / 55%) 92%, transparent 92%); border-radius: 2px; }
+.head .when { position: relative; flex: none; white-space: nowrap; padding: 0 5px; color: var(--ink); font-weight: 700; text-decoration: none; background: linear-gradient(transparent 56%, rgb(244 176 58 / 55%) 56%, rgb(244 176 58 / 55%) 92%, transparent 92%); border-radius: 2px; }
 .head .when i { font-style: normal; margin-left: 3px; color: var(--berry); }
 .head .when::after { content: ''; position: absolute; inset: -6px -4px; }
 .head .where { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; letter-spacing: .06em; }
@@ -830,6 +865,12 @@ input, textarea { color: var(--ink); }
   .archive.open .folder { animation: tab-in .4s cubic-bezier(.2,.9,.3,1) backwards; animation-delay: calc(50ms + var(--n, 0) * 22ms); }
   .archive.open .today-tab { animation: tab-in .4s cubic-bezier(.2,.9,.3,1) backwards; }
   .archive :focus-visible { outline-offset: -3px; }
+  .years .year-step { width: 44px; height: 44px; }
+  .years .year-trigger { height: 44px; min-width: 120px; }
+  .year-card { min-height: 56px; }
+  .year-index { max-height: min(68vh, 540px); }
+  .year-meta .link { min-height: 44px; display: inline-flex; align-items: center; }
+  .slip { min-height: 40px; align-items: center; }
   .slip:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #fffaf0, inset 0 0 0 4px var(--ink); }
   .archive-toggle { display: flex; align-items: center; gap: 6px; position: fixed; z-index: 14; left: calc(env(safe-area-inset-left) + 76px); top: env(safe-area-inset-top); height: 44px; padding: 4px 14px 0 12px; border: 0; border-radius: 0 0 12px 12px;
     background: linear-gradient(180deg, rgb(0 0 0 / 14%), transparent 30%), linear-gradient(100deg, var(--coral), var(--berry)); color: #fffaf0; font: 700 23px/1 var(--hand); box-shadow: 0 4px 8px -2px rgb(60 30 10 / 38%), inset 0 -2px 0 rgb(0 0 0 / 14%); transition: transform .25s cubic-bezier(.3,1.5,.5,1), box-shadow .25s; }

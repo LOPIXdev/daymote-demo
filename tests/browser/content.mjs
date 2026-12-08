@@ -1,9 +1,9 @@
-// End-to-end check of the owner-content import. It never touches the owner's folder: it builds a throwaway folder from this
-// project's own generated sample media and placeholder sentences, imports it into the repository, builds a separate copy of
-// the site into a temporary folder, tests that, and finally restores the repository (the synthetic diary) in all cases.
+// End-to-end check of the folder-based content import (tools/import-content.mjs). It never touches the owner's media or the
+// repository's seed: it builds a throwaway folder from this project's own generated sample media and placeholder sentences,
+// imports it into a THROWAWAY COPY of the project, builds and tests that copy, and deletes it afterwards.
 //   node tests/browser/content.mjs
 import { spawnSync } from 'node:child_process'
-import { cp, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { cp, mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -11,9 +11,9 @@ import { assert, context, day, enter, enterButton, goDay, hasText, media, open, 
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const work = await mkdtemp(join(tmpdir(), 'daymote-content-e2e-'))
-const source = join(work, 'content'), dist = join(work, 'dist')
-const run = (args, label) => {
-  const result = spawnSync(process.execPath, args, { cwd: root, encoding: 'utf8' })
+const source = join(work, 'content'), project = join(work, 'project'), dist = join(project, 'dist')
+const run = (args, label, cwd = root) => {
+  const result = spawnSync(process.execPath, args, { cwd, encoding: 'utf8' })
   if (result.status !== 0) throw new Error(label + ' failed:\n' + result.stdout + result.stderr)
   return result.stdout
 }
@@ -44,10 +44,16 @@ const results = []
 const t = async (name, fn) => { try { await fn(); results.push(true); console.log('PASS  ' + name) } catch (error) { results.push(false); console.log('FAIL  ' + name + '\n      ' + String(error?.stack ?? error).split('\n').slice(0, 6).join('\n      ')) } }
 
 try {
-  const dry = run(['--experimental-strip-types', 'tools/import-content.mjs', '--source', source, '--dry-run'], 'dry run')
+  // A throwaway copy of the project (sources, config and public files without the archive; dependencies by junction).
+  await mkdir(project, { recursive: true })
+  for (const name of ['src', 'index.html', 'tsconfig.json', 'vite.config.ts', 'package.json']) await cp(join(root, name), join(project, name), { recursive: true })
+  await cp(join(root, 'public'), join(project, 'public'), { recursive: true, filter: path => !/demo-media[\/]content/.test(path) })
+  await symlink(join(root, 'node_modules'), join(project, 'node_modules'), 'junction')
+  const target = ['--manifest', join(project, 'src/demo/sampleContent.json'), '--media-dir', join(project, 'public/demo-media/content')]
+  const dry = run(['--experimental-strip-types', 'tools/import-content.mjs', '--source', source, '--dry-run', ...target], 'dry run')
   assert.match(dry, /Dry run: nothing was written/)
-  run(['--experimental-strip-types', 'tools/import-content.mjs', '--source', source], 'import')
-  run(['node_modules/vite/bin/vite.js', 'build', '--outDir', dist, '--emptyOutDir', '--logLevel', 'error'], 'build')
+  run(['--experimental-strip-types', 'tools/import-content.mjs', '--source', source, ...target], 'import')
+  run([join(root, 'node_modules/vite/bin/vite.js'), 'build', '--outDir', dist, '--emptyOutDir', '--logLevel', 'error'], 'build', project)
   process.env.DAYMOTE_TEST_DIST = dist
   await start()
 
@@ -119,6 +125,8 @@ try {
     await sheet.getByRole('button', { name: /Suggest edits with AI/ }).click()
     const dialog = page.getByRole('dialog')
     await dialog.getByRole('button', { name: 'Send text for a proposal' }).waitFor()
+    // The disclosure reads "Checking…" until the simulated AI status resolves, so wait for the final text before asserting it.
+    await waitFor(async () => /written in advance for one of the sample entries/.test(await dialog.innerText()), 'the simulated-AI disclosure')
     assert.match(await dialog.innerText(), /written in advance for one of the sample entries/)
     await dialog.getByRole('button', { name: 'Send text for a proposal' }).click()
     await dialog.getByText('A proposal is ready to review.').waitFor()
@@ -151,7 +159,7 @@ try {
     await page.getByRole('dialog').getByRole('button', { name: 'Delete permanently' }).click()
     await waitFor(async () => !(await readStore(page, 'memories')).some(r => r.id === sample.id), 'delete of a sample entry')
     await goHash(page, '#settings')
-    await page.getByRole('button', { name: 'Reset sample diary' }).click()
+    await page.getByRole('button', { name: 'Restore original diary' }).click()
     await page.getByRole('dialog').getByRole('button', { name: 'Reset diary' }).click()
     await waitFor(async () => (await readMeta(page)).epoch === before.epoch + 1, 'reset')
     await waitFor(async () => (await readStore(page, 'memories')).length === 11, 'sample to return')
@@ -183,8 +191,7 @@ try {
   })
 } finally {
   await stop().catch(() => undefined)
-  run(['--experimental-strip-types', 'tools/import-content.mjs', '--clear'], 'restore')
   await rm(work, { recursive: true, force: true })
 }
-console.log(`\n${results.filter(Boolean).length}/${results.length} passed (repository restored to the synthetic sample diary)`)
+console.log(`\n${results.filter(Boolean).length}/${results.length} passed (the project itself was never modified)`)
 process.exit(results.every(Boolean) ? 0 : 1)

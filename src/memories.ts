@@ -1,6 +1,11 @@
-export const sources = { web: 'Web', android: 'Android', wear: 'Wear OS', ios_shortcut: 'iOS Shortcut', windows: 'Windows' } as const
+export const sources = { web: 'Web', android: 'Android', wear: 'Wear OS', ios_shortcut: 'iOS Shortcut', windows: 'Windows', archive: 'Personal archive' } as const
 export const methods = { text: 'Text', dictation: 'Dictation', media_import: 'Media import', audio_recording: 'Audio recording' } as const
 export type Source = keyof typeof sources
+/**
+ * Records of the curated personal archive (the demo's bundled seed). They are filed under a date, but their position inside
+ * the day is only an ordering: no capture time is claimed, so the interface shows a label instead of a clock time.
+ */
+export const isArchive = (record: { source: string }) => record.source === 'archive'
 export type Method = keyof typeof methods
 
 /** Canonical POST /api/v1/memories payload for text and dictation. The draft identity never changes. */

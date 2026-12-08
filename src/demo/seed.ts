@@ -3,9 +3,14 @@ import media from './sampleMedia.json' with { type: 'json' }
 import importedContent from './sampleContent.json' with { type: 'json' }
 
 /**
- * The curated sample diary. It is plain data: nothing here is ever mutated. A session copies these rows into
- * IndexedDB when it starts (and again on reset), so visitor changes can never alter the original dataset.
- * Every memory is fictional. The sample media is created for this project, see ASSETS.md.
+ * The curated diary every session starts from. It is plain data: nothing here is ever mutated. A session copies these
+ * metadata rows into IndexedDB when it starts (and again on reset), so visitor changes can never alter the original
+ * dataset. The media they point to is never copied: it stays a lazy reference to a static file next to the app.
+ *
+ * Two datasets exist. The demo ships the owner's personal archive (src/demo/sampleContent.json, written by
+ * `npm run archive:import`). The automated tests build with `--mode fixture`, which swaps in the small fictional fixture
+ * diary below, so destructive tests never depend on the owner's content. The fixture's media is created for this
+ * project, see ASSETS.md.
  */
 export type MemoryRow = { id: string, visitor: boolean, record: MemoryRecord }
 export type SeedRows = { memories: MemoryRow[], revisions: { memoryId: string, revision: Revision }[] }
@@ -16,12 +21,17 @@ export const sampleMedia = media
  * Owner-prepared sample content, produced by `npm run content:import` (see README). It is empty in the repository until the
  * owner supplies content, and then the synthetic diary below is used. Every id and every file path in it is plain data.
  */
-export type ContentAsset = { id: string, file: string, filename: string, mime: string, size: number, kind: AssetMetadata['kind'], width?: number, height?: number }
+export type ContentAsset = { id: string, file: string, filename: string, mime: string, size: number, kind: AssetMetadata['kind'], width?: number, height?: number, duration?: number }
 export type ContentItem = { id: string, clock: string, text: string | null, note: string | null, asset: ContentAsset | null, refined: { id: string, text: string } | null, proposal: string | null }
 export type ContentDay = { when: { daysAgo: number } | { previousMonth: true } | { date: string }, label: string, items: ContentItem[] }
 export type ContentManifest = { version: 1, source: string | null, days: ContentDay[] }
 export const content = importedContent as ContentManifest
-export const usesImportedContent = content.days.some(day => day.items.length > 0)
+declare const __DEMO_FIXTURE__: boolean | undefined
+/** True in the test build (`vite build --mode fixture`): the fictional fixture diary is seeded instead of the archive. */
+export const fixtureMode = typeof __DEMO_FIXTURE__ !== 'undefined' && __DEMO_FIXTURE__ === true
+export const hasArchive = content.days.some(day => day.items.length > 0)
+export const usesImportedContent = hasArchive && !fixtureMode
+export type SeedSource = 'archive' | 'fixture'
 
 const syntheticFiles: Record<string, SampleKey> = {
   'dede0a01-0000-4000-8000-000000000001': 'photo-window',
@@ -31,10 +41,15 @@ const syntheticFiles: Record<string, SampleKey> = {
   'dede0a05-0000-4000-8000-000000000005': 'photo-sunset',
   'dede0a06-0000-4000-8000-000000000006': 'video-dusk',
 }
-/** Bundled files are served as static assets. They are never copied into IndexedDB or counted against the visitor's limits. */
-export const bundledFiles: Record<string, string> = usesImportedContent
-  ? Object.fromEntries(content.days.flatMap(day => day.items.flatMap(item => item.asset ? [[item.asset.id, item.asset.file] as const] : [])))
-  : Object.fromEntries(Object.entries(syntheticFiles).map(([assetId, key]) => [assetId, media[key].file]))
+/**
+ * Bundled files are served as static assets. They are never copied into IndexedDB or counted against the visitor's limits.
+ * The fixture's few files stay known in every build, so a session that started before the archive shipped keeps working
+ * until it expires or is reset (a reset plants the current dataset).
+ */
+export const bundledFiles: Record<string, string> = {
+  ...Object.fromEntries(Object.entries(syntheticFiles).map(([assetId, key]) => [assetId, media[key].file])),
+  ...Object.fromEntries(content.days.flatMap(day => day.items.flatMap(item => item.asset ? [[item.asset.id, item.asset.file] as const] : []))),
+}
 
 const asset = (id: string, kind: AssetMetadata['kind'], key: SampleKey, display_filename: string): AssetMetadata =>
   ({ id, kind, display_filename, mime_type: media[key].mime, size_bytes: media[key].size, state: 'ready' })
@@ -86,18 +101,19 @@ const syntheticCurated: Record<string, { source: string, text: string }> = {
   },
   [id(9)]: { source: platformText, text: platformTidy },
 }
-const curated: Record<string, { source: string, text: string }> = usesImportedContent
-  ? Object.fromEntries(content.days.flatMap(day => day.items.flatMap(item => item.proposal && item.text ? [[item.id, { source: item.text, text: item.proposal }] as const] : [])))
-  : syntheticCurated
-/** How many sample entries carry a curated simulated suggestion in this build. */
-export const curatedCount = Object.keys(curated).length
+const importedCurated: Record<string, { source: string, text: string }> =
+  Object.fromEntries(content.days.flatMap(day => day.items.flatMap(item => item.proposal && item.text ? [[item.id, { source: item.text, text: item.proposal }] as const] : [])))
+const curated: Record<string, { source: string, text: string }> = { ...syntheticCurated, ...importedCurated }
+/** How many entries of the active dataset carry a curated simulated suggestion in this build. */
+export const curatedCount = Object.keys(usesImportedContent ? importedCurated : syntheticCurated).length
 export const curatedProposal = (memoryId: string, sourceText: string) => {
   const entry = curated[memoryId]
   return entry && entry.source === sourceText ? entry.text : undefined
 }
 export const hasCuratedProposal = (memoryId: string, sourceText: string) => curatedProposal(memoryId, sourceText) !== undefined
 
-export const seedRows = (anchor: string): SeedRows => usesImportedContent ? contentRows(anchor) : syntheticRows(anchor)
+export const seedRows = (anchor: string, source: SeedSource = usesImportedContent ? 'archive' : 'fixture'): SeedRows =>
+  source === 'archive' ? contentRows(anchor) : syntheticRows(anchor)
 
 function syntheticRows(anchor: string): SeedRows {
   const first = anchor.slice(0, 8) + '01'
@@ -165,8 +181,9 @@ export function contentRows(anchor: string, manifest: ContentManifest = content)
         created_at: later(captured, 600), text: item.refined.text, note: null,
       } : null
       records.push({
-        id: item.id, captured_at: captured, received_at: later(captured, 4), capture_method: kind === 'audio' ? 'audio_recording' : kind ? 'media_import' : 'text', source: 'web',
-        capture_offset_minutes: 180, capture_zone: DEFAULT_JOURNAL_ZONE,
+        // Archive records carry only a date: the minute inside the day is a deterministic filing order, never a claimed capture time.
+        id: item.id, captured_at: captured, received_at: later(captured, 4), capture_method: kind === 'audio' ? 'audio_recording' : kind ? 'media_import' : 'text', source: 'archive',
+        capture_offset_minutes: null, capture_zone: null,
         original_text: item.text, original_transcript: null, transcript_segments: [], original_note: item.note,
         original_audio_asset_id: kind === 'audio' ? item.asset!.id : null, assets: assetMeta, state: 'ready',
         version: revision ? 1 : 0, current_revision: revision,

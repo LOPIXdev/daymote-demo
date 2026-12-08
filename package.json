@@ -9,12 +9,15 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:fixture": "tsc --noEmit && vite build --mode fixture",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/unit/*.test.mjs",
-    "test:browser": "node tests/browser/run.mjs",
+    "test:browser": "npm run build:fixture && node tests/browser/run.mjs",
+    "test:archive": "node tests/browser/archive.mjs",
     "test:content": "node tests/browser/content.mjs",
     "media": "python tools/make-media.py",
+    "archive:import": "node --experimental-strip-types tools/import-archive.mjs",
     "content:import": "node --experimental-strip-types tools/import-content.mjs",
     "content:clear": "node --experimental-strip-types tools/import-content.mjs --clear"
   },

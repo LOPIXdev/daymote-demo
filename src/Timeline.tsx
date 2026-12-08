@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
 import { errorMessage } from './api'
 import { ConfirmDialog } from './ConfirmDialog'
-import { dayLabel, journalDay, localTime, methods, sources } from './memories'
+import { dayLabel, isArchive, journalDay, localTime, methods, sources } from './memories'
 import { itemId, journalContent, memoryOf, type TimelineItem } from './day'
 import { Icon } from './Icon'
 import { PrivateMedia, type PlaybackAccess } from './PrivateMedia'
@@ -22,6 +22,11 @@ export function CopyText({ text, label = 'Copy' }: { text: string, label?: strin
 function Metadata({ item, zone, includeDay = false }: { item: TimelineItem, zone: string, includeDay?: boolean }) {
   const memory = memoryOf(item)
   const hasCaptureTime = Number.isFinite(Date.parse(memory.captured_at))
+  if (isArchive(memory)) return <div className="metadata">
+    <time dateTime={journalDay(memory.captured_at, zone)}>{dayLabel(journalDay(memory.captured_at, zone))}</time>
+    <span>Personal archive</span>
+    <span className="status"><Icon name="check"/>From the archive</span>
+  </div>
   return <div className="metadata">
     {hasCaptureTime ? <time dateTime={memory.captured_at}>{includeDay && `${dayLabel(journalDay(memory.captured_at, zone))} · `}
       {localTime(memory.captured_at, zone)}</time> : <span>Capture time unavailable</span>}
@@ -80,14 +85,16 @@ export function EntryDetail({ item, zone, access, view, canDelete, refresh, remo
   }
   return <article className="panel entry detail" data-id={itemId(item)}>
     <Metadata item={item} zone={zone}/>
-    <dl className="entry-times">
+    {isArchive(item.record) ? <dl className="entry-times">
+      <dt>Filed under</dt><dd><time dateTime={journalDay(item.record.captured_at, zone)}>{dayLabel(journalDay(item.record.captured_at, zone))}</time></dd>
+    </dl> : <dl className="entry-times">
       <dt>Captured</dt><dd>{Number.isFinite(Date.parse(memoryOf(item).captured_at)) ? <time dateTime={memoryOf(item).captured_at}>
         {dayLabel(journalDay(memoryOf(item).captured_at, zone))} · {localTime(memoryOf(item).captured_at, zone)} · {zone}
       </time> : 'Capture time unavailable'}</dd>
       <><dt>Saved</dt><dd><time dateTime={item.record.received_at}>
         {dayLabel(journalDay(item.record.received_at, zone))} · {localTime(item.record.received_at, zone)}
       </time></dd></>
-    </dl>
+    </dl>}
     <h2 className="entry-heading">{view === 'refined' && revision ? 'Refined' : 'Original'}</h2>
     <EntryContent item={item} access={access} detail view={view}/>
     <RevisionEditor record={item.record} visible={view === 'refined'} csrf={access.csrf} canSave={canDelete}

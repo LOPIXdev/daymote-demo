@@ -75,6 +75,19 @@ function listMemories(params: URLSearchParams): Promise<Result> {
   })
 }
 
+/**
+ * How many memories each journal day holds, for the whole diary, in one read. The archive builds its year, month and day
+ * indicators from this, so no media is touched and no day has to be opened. Seed and visitor records are counted alike.
+ */
+const dayCounts = () => guard(['memories'], 'readonly', async tx => {
+  const days: Record<string, number> = {}
+  for (const row of await allRows(tx)) {
+    const found = journalDay(row.record.captured_at, DEFAULT_JOURNAL_ZONE)
+    days[found] = (days[found] ?? 0) + 1
+  }
+  return ok({ journal_zone: DEFAULT_JOURNAL_ZONE, days })
+})
+
 async function createMemory(body: Json): Promise<Result> {
   const item = body as unknown as MemoryCreate
   const method = item.capture_method
@@ -229,6 +242,7 @@ async function route(path: string, method: string, body: unknown): Promise<Resul
   }
   if (parts[0] !== 'memories') return fail(404, 'not_found')
   const [, id, sub, subId, action] = parts
+  if (id === 'days' && !sub && method === 'GET') return dayCounts()
   if (!id) {
     if (method === 'GET') return listMemories(url.searchParams)
     if (method === 'POST') return createMemory(json)

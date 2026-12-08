@@ -67,7 +67,7 @@ export function howToAtoms(mode: Mode): Atom[] {
     ...step(mode, 'how:media', <Doodle name="prints"/>, 'Add a photo or a video', 'Choose a file, use the camera, paste a screenshot or drop a file on the desk. Photos become prints, clips become film frames.'),
     ...step(mode, 'how:days', <Doodle name="tabs"/>, 'Visit another day', 'Open a month folder on the left edge and pick a day, or jump to any date. Turn pages with the corners or the arrow keys.'),
     ...step(mode, 'how:refined', <Doodle name="ribbons"/>, 'Original or refined', 'The two ribbons on the right edge flip between your own words and refined versions. Refining is always your call, and the original stays.'),
-    ...step(mode, 'how:offline', <Doodle name="wait"/>, 'Saved in this demo', 'Everything you add stays in this browser for up to 60 minutes. Open Settings to reset the sample diary. Please do not add sensitive or irreplaceable content.'),
+    ...step(mode, 'how:offline', <Doodle name="wait"/>, 'Saved in this demo', 'Everything you add stays in this browser for up to 60 minutes. Open Demo settings to restore the original diary. Please do not add sensitive or irreplaceable content.'),
     textAtom('how:end', 'Now go and have a day.', 't-title', { gap: 0 }),
   ]
 }

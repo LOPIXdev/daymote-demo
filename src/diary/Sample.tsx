@@ -24,17 +24,17 @@ const clip = (id: string): AssetView => ({ id, kind: 'video', node: stamp => <ul
     aria-label="Sample clip, a synthetic demonstration video"/></FilmFrame></li></ul> })
 
 const sampleEntries: EntryView[] = [
-  { id: 'sample-1', time: '07:42', where: 'Sample · Text', tone: 'ok', status: 'Sample', assets: [photo('sample-morning', sampleUrl('photo-window'), 'Synthetic illustration of a coffee cup on a window sill in morning light')],
+  { id: 'sample-1', time: '07:42', caption: '07:42', where: 'Sample · Text', tone: 'ok', status: 'Sample', assets: [photo('sample-morning', sampleUrl('photo-window'), 'Synthetic illustration of a coffee cup on a window sill in morning light')],
     text: 'Woke before the alarm. Coffee on the window sill, the whole street smells of toast. A small, good morning.', note: null },
-  { id: 'sample-2', time: '09:15', where: 'Sample · Audio recording', tone: 'ok', status: 'Sample', assets: [voice('sample-hum')],
+  { id: 'sample-2', time: '09:15', caption: '09:15', where: 'Sample · Audio recording', tone: 'ok', status: 'Sample', assets: [voice('sample-hum')],
     text: 'Thinking out loud on the walk to the tram.', note: null },
-  { id: 'sample-3', time: '12:30', where: 'Sample · Photo', tone: 'ok', status: 'Sample', assets: [photo('sample-flowers', sampleUrl('photo-sketch'), 'Synthetic illustration of a pencil sketch of shop awnings')],
+  { id: 'sample-3', time: '12:30', caption: '12:30', where: 'Sample · Photo', tone: 'ok', status: 'Sample', assets: [photo('sample-flowers', sampleUrl('photo-sketch'), 'Synthetic illustration of a pencil sketch of shop awnings')],
     text: 'Spent the afternoon sketching shop awnings for a little zine. The florist’s took three tries. I do not mind at all, the whole desk looks like a painting now.', note: null },
-  { id: 'sample-4', time: '17:55', where: 'Sample · Video', tone: 'ok', status: 'Sample', assets: [clip('sample-dusk')],
+  { id: 'sample-4', time: '17:55', caption: '17:55', where: 'Sample · Video', tone: 'ok', status: 'Sample', assets: [clip('sample-dusk')],
     text: 'Dusk from the roof. Five seconds is all I needed.', note: null },
-  { id: 'sample-5', time: '18:20', where: 'Sample · Photo', tone: 'ok', status: 'Sample', assets: [photo('sample-sunset', sampleUrl('photo-sunset'), 'Synthetic illustration of a sunset over rooftops')],
+  { id: 'sample-5', time: '18:20', caption: '18:20', where: 'Sample · Photo', tone: 'ok', status: 'Sample', assets: [photo('sample-sunset', sampleUrl('photo-sunset'), 'Synthetic illustration of a sunset over rooftops')],
     text: '', note: 'The city did its orange thing again.' },
-  { id: 'sample-6', time: '22:05', where: 'Sample · Text', tone: 'ok', status: 'Sample', assets: [],
+  { id: 'sample-6', time: '22:05', caption: '22:05', where: 'Sample · Text', tone: 'ok', status: 'Sample', assets: [],
     text: 'Tired in the good way. Cooked something simple, called nobody, read three pages and fell asleep over the fourth. Tomorrow I want to walk to the river, with or without a plan. Either feels fine.',
     note: 'Remember to ring grandma on Sunday.' },
 ]
