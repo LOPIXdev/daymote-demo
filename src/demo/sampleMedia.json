@@ -1,0 +1,44 @@
+{
+  "photo-window": {
+    "file": "photo-window.webp",
+    "mime": "image/webp",
+    "size": 148218,
+    "w": 900,
+    "h": 1125
+  },
+  "photo-river": {
+    "file": "photo-river.webp",
+    "mime": "image/webp",
+    "size": 161820,
+    "w": 1280,
+    "h": 853
+  },
+  "audio-melody": {
+    "file": "melody.mp3",
+    "mime": "audio/mpeg",
+    "size": 176804,
+    "w": 0,
+    "h": 0
+  },
+  "photo-sketch": {
+    "file": "photo-sketch.webp",
+    "mime": "image/webp",
+    "size": 114634,
+    "w": 900,
+    "h": 1125
+  },
+  "photo-sunset": {
+    "file": "photo-sunset.webp",
+    "mime": "image/webp",
+    "size": 111858,
+    "w": 1280,
+    "h": 853
+  },
+  "video-dusk": {
+    "file": "clip-dusk.mp4",
+    "mime": "video/mp4",
+    "size": 90268,
+    "w": 640,
+    "h": 360
+  }
+}

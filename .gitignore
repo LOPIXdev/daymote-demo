@@ -1,0 +1,13 @@
+node_modules/
+dist/
+test-results/
+build/
+coverage/
+*.log
+*.tsbuildinfo
+.vite/
+.DS_Store
+Thumbs.db
+# local secrets are never part of this repository
+.env
+.env.*
