@@ -1,72 +1,88 @@
 # Assets, provenance and licensing
 
-Status: **not yet cleared for public release.** Items marked "owner to confirm" must be settled before the repository or the hosted demo
-is made public. Nothing here has been deployed.
+Status: **not yet cleared for public release.** Items in section 1 need the owner's explicit approval before the repository or a hosted copy is
+made public. Nothing here has been deployed, and no repository-wide code licence has been chosen: that is the owner's decision.
 
-## 1. Sample media (original to this project, safe to publish)
+## 1. Assets that need the owner's publication approval
 
-All six bundled sample files in `public/demo-media/` are **drawn or synthesized by [`tools/make-media.py`](tools/make-media.py)** from scratch with fixed
-seeds. No photograph, recording, stock asset, font or third-party file is used or processed. They are fictional, show ordinary-life themes, and contain no
-real person, place name, face, voice or text from the owner's diary.
+None of these files carries authorship or licence evidence inside this repository (they were inherited from the private Daymote client, which is
+the owner's own project). The demo does not invent that evidence. Please confirm, for each row, that you hold the rights to publish it, or replace it.
+The code only refers to the file names, so a replacement of the same size drops in.
 
-| File | What it is | Format | Notes |
-|---|---|---|---|
-| `photo-window.webp` | Drawn morning window with a coffee cup (900x1125) | WebP, portrait | Today's first memory |
-| `photo-sketch.webp` | Drawn awning sketch on a desk (900x1125) | WebP, portrait | The zine day (3 days ago) |
-| `photo-river.webp` | Drawn riverside walk with trees (1280x853) | WebP, landscape | Yesterday's walk |
-| `photo-sunset.webp` | Drawn rooftop sunset over a skyline | WebP, landscape | The oldest sample day |
-| `melody.mp3` | Synthesized tone melody | MP3 | Played by the audio memory; labeled as a synthetic demonstration sound |
-| `clip-dusk.mp4` | Animated dusk scene with a soft synthesized pad (6 s, 640x360) | H.264/AAC MP4 | Played by the video memory; labeled as a synthetic demonstration video |
+| File | Size | Pixels | Role | Where it shows |
+|---|---|---|---|---|
+| `src/diary/art/cover.webp` | 439 KiB | 992x1411 | Leather notebook cover | Welcome and closed diary |
+| `src/diary/art/emblem.webp` | 60 KiB | 772x780 | Daymote emblem sticker | Cover, welcome, intro page |
+| `src/diary/art/brandmark.webp` | 60 KiB | 1000x271 | "DayMote" wordmark | Top-left on every screen |
+| `src/diary/art/endpaper.webp` | 134 KiB | 1048x1417 | Inside-cover endpaper | Open notebook |
+| `src/diary/art/spread-left.webp` | 109 KiB | 738x1025 | Left page | Open notebook |
+| `src/diary/art/spread-right.webp` | 102 KiB | 738x1025 | Right page | Open notebook |
+| `src/diary/art/paper.webp` | 89 KiB | 1024x1536 | Paper surface | Pages, sheets |
+| `src/diary/art/paper-texture.webp` | 67 KiB | 768x512 | Paper grain | Dialogs, sheets |
+| `public/icon-192.png` | 10 KiB | 192x192 | Browser tab icon (linked in `index.html`) | Tab |
+| `public/apple-touch-icon.png` | 9 KiB | 180x180 | Home-screen icon (linked in `index.html`) | iOS |
+| `public/icon-512.png` | 39 KiB | 512x512 | Large icon (not linked by the page) | Not shown; remove if unwanted |
 
-Because the generator is part of the repository and deterministic, rights in these files rest with the repository owner; publish them under the same
-terms as the code. (The repository has no licence file yet; the owner has to choose one.)
+Branding that stays as it is: the name "Daymote" and the emblem. Decide whether the public demo should carry them; the demo keeps them as asked.
 
-## 2. Sample dataset inventory (all text is fictional)
+## 2. Sample media created for this project
 
-Eleven memories on five days, anchored to the visitor's current day when the session starts (so the archive always spans two calendar months):
+The six files in `public/demo-media/` are **drawn or synthesized by [`tools/make-media.py`](tools/make-media.py)** with fixed seeds. No photograph,
+recording, stock asset or third-party file is used. They are fictional, show ordinary-life themes, and contain no real person, face, voice or place.
+Re-run `npm run media` to regenerate them (needs Python, Pillow, numpy and ffmpeg).
 
-| Day (relative) | Memories | Content |
+| File | What it is | Format |
 |---|---|---|
-| Today | 3 | Short morning note with a drawn photo; a long journal passage about a quiet morning with a note; a short dictation |
-| Yesterday | 3 | Walk with a landscape photo; a playable audio memory; a short café text with a manual revision (Refined) |
-| 3 days ago | 2 | A long zine-making passage with a portrait photo, a note and an **accepted sample AI revision** (Refined); a short text |
-| Previous month (4 days before the 1st) | 1 | A long passage about a remembered conversation, with a note (one of the two curated simulated-AI texts) |
-| Previous month (11 days before the 1st) | 2 | A landscape rooftop photo; a playable six-second video |
+| `photo-window.webp` | Morning window with a coffee cup, 900x1125 | WebP portrait |
+| `photo-sketch.webp` | Awning sketch on a desk, 900x1125 | WebP portrait |
+| `photo-river.webp` | Riverside walk, 1280x853 | WebP landscape |
+| `photo-sunset.webp` | Rooftop skyline at dusk | WebP landscape |
+| `melody.mp3` | Synthesized tone melody (17 s) | MP3 |
+| `clip-dusk.mp4` | Animated dusk scene with a synthesized pad (6 s, 640x360) | H.264/AAC MP4 |
 
-The initial dataset is immutable (`src/demo/seed.ts`); reset recreates it exactly. Memory ids are deterministic (`dede00NN-…`).
+They are the built-in sample diary, and they also appear on the "Sample diary" cover page. Because the generator is in the repository, they can be published
+under whatever licence the owner picks for the repository.
 
-## 3. Fonts (local, SIL Open Font License 1.1, safe to publish)
+## 3. Owner-supplied sample content
 
-`Caveat`, `Fraunces` and `DM Sans` are bundled as local woff2 files in `src/diary/fonts/` (no CDN). All three are released under the SIL OFL 1.1; the licence text
-should be shipped next to the font files when the repository is published. **Action:** add the three OFL licence texts (copyright holders:
-Caveat — The Caveat Project Authors; Fraunces — The Fraunces Project Authors; DM Sans — The DM Sans Project Authors).
+The importer (`npm run content:import`, see README) turns the owner's own prepared folder `C:\lopix\daymote-demo-content` into the sample diary.
 
-## 4. Inherited notebook artwork and brand (owner to confirm)
+* **Current state:** that folder did **not exist** when this was prepared, so nothing was imported and the synthetic sample diary above remains active.
+* **When content is imported:** every file copied into `public/demo-media/content/` is the owner's content, bundled and published with the site. Before publishing,
+  the owner confirms that each file is fictional, that they hold the rights to publish it, and that it contains no real person, private place or private text.
+  The importer records only the folder's name (not its path) in `src/demo/sampleContent.json`.
+* Imported files are not modified or transcoded by the tool; optimise them first (README explains how). The tool warns above 0.8 MiB per photo, 3 MiB per audio and 6 MiB per video,
+  and refuses more than 25 MiB in total unless told otherwise.
 
-These files come from the private Daymote client (UX.1/UX.2). They were supplied to that project as finished art, and the demo has no evidence in this
-repository of who drew them or under what terms. **They must not be published until the owner confirms they hold the rights to distribute them publicly.**
+## 4. Built-in sample dataset
 
-| Files | Used for |
-|---|---|
-| `src/diary/art/cover.webp`, `endpaper.webp`, `spread-left.webp`, `spread-right.webp`, `paper.webp`, `paper-texture.webp` | The leather cover, endpapers, page spread and paper texture |
-| `src/diary/art/brandmark.webp`, `emblem.webp` | The Daymote brandmark and emblem sticker |
-| `public/icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Placeholder app icons (not referenced by the page, since there is no manifest) |
+Eleven memories on five days, anchored to the visitor's current day when the session starts (so the archive always spans two calendar months): short and long text,
+two portrait and two landscape photos, a dictation, a playable audio memory, a playable video memory, notes, an accepted example revision (Refined) and a manual
+revision. The dataset is immutable (`src/demo/seed.ts`), and reset recreates it exactly. Memory ids are deterministic. Two entries carry curated simulated AI proposals.
 
-Options if the rights cannot be confirmed: replace the artwork with newly generated or licensed art of the same dimensions (the code only references the file
-names), or remove the icons that are unused.
+## 5. Fonts and other third-party notices (shipped in the site)
 
-The name and logo "Daymote" are the owner's. If the owner wants the name to stay private or separate from the demo, rename it before publishing.
+The licence texts are copied unchanged from the upstream packages into `public/licenses/`, so they are served with the site, and the demo settings link to them.
 
-## 5. Code and dependencies
+| Component | Version | Licence | Copyright holder (from the upstream licence file) | File |
+|---|---|---|---|---|
+| Caveat (variable, latin and latin-ext) | `@fontsource-variable/caveat` 5.3.1 | SIL OFL 1.1 | The Caveat Project Authors | `public/licenses/OFL-Caveat.txt` |
+| Fraunces (variable, normal and italic, latin and latin-ext) | `@fontsource-variable/fraunces` 5.3.1 | SIL OFL 1.1 | The Fraunces Project Authors | `public/licenses/OFL-Fraunces.txt` |
+| DM Sans (variable, latin and latin-ext) | `@fontsource-variable/dm-sans` 5.3.1 | SIL OFL 1.1 | The DM Sans Project Authors | `public/licenses/OFL-DM-Sans.txt` |
+| React and React DOM | 19.3.1 | MIT | Meta Platforms, Inc. and affiliates | `public/licenses/MIT-React.txt` |
 
-* Application code is copied from the private Daymote client plus demo-specific code written for this project; the owner chooses the licence.
-* Runtime dependencies are `react` and `react-dom` (MIT). Build and test tools (`vite`, `typescript`, `@vitejs/plugin-react`, `playwright-core`, `@types/*`) are MIT or Apache-2.0
-  and are not shipped in `dist/`.
-* No analytics, tracking, advertising, or third-party scripts are included.
+Provenance check: all eight font files in `src/diary/fonts/` are **byte-for-byte identical** to the corresponding files in those Fontsource packages (compared by `cmp`
+on the packages downloaded from the npm registry), so the fonts are unmodified. Build and test tools (`vite`, `typescript`, `@vitejs/plugin-react`, `playwright-core`, `@types/*`) are
+not shipped in `dist/`.
 
-## 6. Publication blockers (summary)
+## 6. Code licence
 
-1. Owner confirms the rights to the inherited artwork and brand files listed in section 4, or replaces them.
-2. Owner picks a licence for the code and media and adds a `LICENSE` file; the three OFL font licence texts are added next to the font files.
-3. Owner decides whether the name "Daymote" and the emblem should appear in a public demo.
-4. A last look by the owner that no sample text or image is anything other than fictional.
+No `LICENSE` file has been added: choosing one is the owner's decision. The application code is copied from the private Daymote client plus demo-specific code and tools written for this
+project.
+
+## 7. Publication blockers
+
+1. The owner confirms, or replaces, every asset in section 1 (artwork, brandmark, emblem, icons).
+2. The owner picks a licence for the code and the generated media and adds a `LICENSE` file.
+3. Owner-supplied sample content, once imported, is reviewed and approved as in section 3 (nothing is imported yet).
+4. The owner decides whether the name "Daymote" and the emblem appear in a public demo.

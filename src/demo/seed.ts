@@ -1,5 +1,6 @@
 import { DEFAULT_JOURNAL_ZONE, shiftDay, type AssetMetadata, type MemoryRecord, type Revision } from '../memories.ts'
 import media from './sampleMedia.json' with { type: 'json' }
+import importedContent from './sampleContent.json' with { type: 'json' }
 
 /**
  * The curated sample diary. It is plain data: nothing here is ever mutated. A session copies these rows into
@@ -11,8 +12,18 @@ export type SeedRows = { memories: MemoryRow[], revisions: { memoryId: string, r
 export type SampleKey = keyof typeof media
 export const sampleMedia = media
 
-/** Bundled files are served as static assets. They are never copied into IndexedDB or counted against the visitor's limits. */
-export const bundledAssetIds: Record<string, SampleKey> = {
+/**
+ * Owner-prepared sample content, produced by `npm run content:import` (see README). It is empty in the repository until the
+ * owner supplies content, and then the synthetic diary below is used. Every id and every file path in it is plain data.
+ */
+export type ContentAsset = { id: string, file: string, filename: string, mime: string, size: number, kind: AssetMetadata['kind'], width?: number, height?: number }
+export type ContentItem = { id: string, clock: string, text: string | null, note: string | null, asset: ContentAsset | null, refined: { id: string, text: string } | null, proposal: string | null }
+export type ContentDay = { when: { daysAgo: number } | { previousMonth: true } | { date: string }, label: string, items: ContentItem[] }
+export type ContentManifest = { version: 1, source: string | null, days: ContentDay[] }
+export const content = importedContent as ContentManifest
+export const usesImportedContent = content.days.some(day => day.items.length > 0)
+
+const syntheticFiles: Record<string, SampleKey> = {
   'dede0a01-0000-4000-8000-000000000001': 'photo-window',
   'dede0a02-0000-4000-8000-000000000002': 'photo-river',
   'dede0a03-0000-4000-8000-000000000003': 'audio-melody',
@@ -20,6 +31,10 @@ export const bundledAssetIds: Record<string, SampleKey> = {
   'dede0a05-0000-4000-8000-000000000005': 'photo-sunset',
   'dede0a06-0000-4000-8000-000000000006': 'video-dusk',
 }
+/** Bundled files are served as static assets. They are never copied into IndexedDB or counted against the visitor's limits. */
+export const bundledFiles: Record<string, string> = usesImportedContent
+  ? Object.fromEntries(content.days.flatMap(day => day.items.flatMap(item => item.asset ? [[item.asset.id, item.asset.file] as const] : [])))
+  : Object.fromEntries(Object.entries(syntheticFiles).map(([assetId, key]) => [assetId, media[key].file]))
 
 const asset = (id: string, kind: AssetMetadata['kind'], key: SampleKey, display_filename: string): AssetMetadata =>
   ({ id, kind, display_filename, mime_type: media[key].mime, size_bytes: media[key].size, state: 'ready' })
@@ -64,20 +79,27 @@ const platformText = 'Remembered what Mina said on the platform last week, right
 const platformTidy = 'Mina said something on the platform last week, just as the train pulled in: “You don’t have to finish a thought before you start living inside the next one.” I laughed, and then kept thinking about it for three stops.\n\nI am only writing it down now because I wanted to be sure I had it right. I am not sure I do, but the feeling is accurate: lighter, as if someone had opened a window in a room I did not know was stuffy.\n\nI should tell her it landed.'
 
 /** Curated, clearly simulated suggestions. Used only when the entry text is exactly the sample text below. */
-const curated: Record<string, { source: string, text: string }> = {
+const syntheticCurated: Record<string, { source: string, text: string }> = {
   [id(2)]: {
     source: morningPassage,
     text: 'I keep thinking about how mornings used to be a race. Today I let the cat sit on my notebook and wrote down what I could hear instead: the radiator ticking, a bicycle bell two streets over, the neighbour’s radio finding a station. It is strange what turns into a memory. I think I will remember this one mostly because nothing happened in it.',
   },
   [id(9)]: { source: platformText, text: platformTidy },
 }
+const curated: Record<string, { source: string, text: string }> = usesImportedContent
+  ? Object.fromEntries(content.days.flatMap(day => day.items.flatMap(item => item.proposal && item.text ? [[item.id, { source: item.text, text: item.proposal }] as const] : [])))
+  : syntheticCurated
+/** How many sample entries carry a curated simulated suggestion in this build. */
+export const curatedCount = Object.keys(curated).length
 export const curatedProposal = (memoryId: string, sourceText: string) => {
   const entry = curated[memoryId]
   return entry && entry.source === sourceText ? entry.text : undefined
 }
 export const hasCuratedProposal = (memoryId: string, sourceText: string) => curatedProposal(memoryId, sourceText) !== undefined
 
-export function seedRows(anchor: string): SeedRows {
+export const seedRows = (anchor: string): SeedRows => usesImportedContent ? contentRows(anchor) : syntheticRows(anchor)
+
+function syntheticRows(anchor: string): SeedRows {
   const first = anchor.slice(0, 8) + '01'
   const d1 = shiftDay(anchor, -1)
   const d3 = shiftDay(anchor, -3)
@@ -115,5 +137,42 @@ export function seedRows(anchor: string): SeedRows {
       assets: [asset('dede0a06-0000-4000-8000-000000000006', 'video', 'video-dusk', 'dusk.mp4')] }),
   ]
   const revisions = records.flatMap(record => record.current_revision ? [{ memoryId: record.id, revision: record.current_revision }] : [])
+  return { memories: records.map(record => ({ id: record.id, visitor: false, record })), revisions }
+}
+
+// ----- owner-prepared content ------------------------------------------------------------------------------------
+
+/** Relative folders are resolved against the day the session starts, and keep that date for the whole session. */
+export function resolveContentDay(when: ContentDay['when'], anchor: string) {
+  if ('daysAgo' in when) return shiftDay(anchor, -when.daysAgo)
+  if ('previousMonth' in when) return shiftDay(anchor.slice(0, 8) + '01', -1).slice(0, 8) + '15'
+  return when.date
+}
+
+export function contentRows(anchor: string, manifest: ContentManifest = content): SeedRows {
+  const records: MemoryRecord[] = []
+  const revisions: SeedRows['revisions'] = []
+  for (const group of manifest.days) {
+    const day = resolveContentDay(group.when, anchor)
+    if (day > anchor) continue // a fixed date later than the session day would be unreachable in the archive
+    for (const item of group.items) {
+      const captured = at(day, item.clock)
+      const kind = item.asset?.kind
+      const assetMeta: AssetMetadata[] = item.asset
+        ? [{ id: item.asset.id, kind: item.asset.kind, display_filename: item.asset.filename, mime_type: item.asset.mime, size_bytes: item.asset.size, state: 'ready' }] : []
+      const revision: Revision | null = item.refined ? {
+        id: item.refined.id, kind: 'accepted', provenance: 'owner_acceptance', input_version: 0, source_revision_id: null, result_version: 1,
+        created_at: later(captured, 600), text: item.refined.text, note: null,
+      } : null
+      records.push({
+        id: item.id, captured_at: captured, received_at: later(captured, 4), capture_method: kind === 'audio' ? 'audio_recording' : kind ? 'media_import' : 'text', source: 'web',
+        capture_offset_minutes: 180, capture_zone: DEFAULT_JOURNAL_ZONE,
+        original_text: item.text, original_transcript: null, transcript_segments: [], original_note: item.note,
+        original_audio_asset_id: kind === 'audio' ? item.asset!.id : null, assets: assetMeta, state: 'ready',
+        version: revision ? 1 : 0, current_revision: revision,
+      })
+      if (revision) revisions.push({ memoryId: item.id, revision })
+    }
+  }
   return { memories: records.map(record => ({ id: record.id, visitor: false, record })), revisions }
 }

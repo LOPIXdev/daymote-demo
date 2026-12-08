@@ -6,7 +6,7 @@ import { SessionGone, isQuotaError, request, transact } from './db.ts'
 import { demoLimits, mib } from './limits.ts'
 import { normalizeStamp, nowStamp } from './localApi.ts'
 import { assertCurrent } from './session.ts'
-import { bundledAssetIds, sampleMedia, type MemoryRow, type SampleKey } from './seed.ts'
+import { bundledFiles, sampleMedia, type MemoryRow, type SampleKey } from './seed.ts'
 
 export type MediaInput = { id: string, kind: MediaKind, filename: string, mime: string, blob: Blob }
 export type MediaDraft = { id: string, captured_at: string, capture_method: 'media_import' | 'audio_recording', original_audio_asset_id?: string, original_note?: string }
@@ -14,8 +14,8 @@ export type MediaDraft = { id: string, captured_at: string, capture_method: 'med
 const base = () => import.meta.env.BASE_URL.replace(/\/?$/, '/')
 /** URL of a bundled sample file. Relative to the deployment base, so the build works under any path. */
 export const bundledUrl = (assetId: string) => {
-  const key = bundledAssetIds[assetId]
-  return key ? `${base()}demo-media/${sampleMedia[key].file}` : undefined
+  const file = bundledFiles[assetId]
+  return file ? `${base()}demo-media/${file}` : undefined
 }
 
 export const sampleUrl = (key: SampleKey) => `${base()}demo-media/${sampleMedia[key].file}`

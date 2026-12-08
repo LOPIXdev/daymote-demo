@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { currentNote, localTime, type MemoryRecord } from './memories'
 import { hasSampleProposal } from './demo/localApi'
+import { curatedCount } from './demo/seed'
 import { entryLink } from './navigation'
 import {
   MAX_DAY_BATCH, eligibility, outcomeMessage, planDay, problemMessages, refinementSource, type Proposal,
@@ -31,7 +32,7 @@ function Disclosure({ refinements, full }: { refinements: Refinements, full: boo
     : <p role="status">Checking whether AI suggestions are available…</p>
   if (!ai.status.enabled) return <p role="status">{problemMessages.disabled}</p>
   return full ? <p className="ai-notice"><strong>Simulated.</strong> This public demo never contacts an AI service and needs no key. The suggestions here are
-    curated samples, written in advance for two of the sample entries, to show how proposals work. Text you write yourself is never sent anywhere
+    curated samples, {curatedCount ? `written in advance for ${curatedCount === 1 ? 'one' : curatedCount === 2 ? 'two' : curatedCount} of the sample entries, to show how proposals work.` : 'and this build has none.'} Text you write yourself is never sent anywhere
     and gets no canned answer. You review each proposal. Nothing changes unless you accept it, and the original always stays unchanged.</p>
     : <p className="ai-notice"><strong>Simulated:</strong> curated samples only. No AI is called and nothing leaves this browser.</p>
 }

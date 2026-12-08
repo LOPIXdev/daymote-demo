@@ -20,6 +20,8 @@ type Props = {
 }
 
 const FIRST_YEAR = 2000
+/** Dots are a glance, not a ledger: more memories than this show a plus, and the label carries the exact count. */
+const MAX_DOTS = 5
 const pad = (n: number) => String(n).padStart(2, '0')
 
 export function Archive({ today, selected, months, ensure, retry, online, onPick, className, drawer, onClose }: Props) {
@@ -56,6 +58,11 @@ export function Archive({ today, selected, months, ensure, retry, online, onPick
     return Array.from({ length: last }, (_, i) => `${year}-${pad(last - i)}`)
   }, [year, currentYear, currentMonth])
 
+  // The demo's journal is local, so every month of the visible year is summarised up front. That is what lets a closed
+  // folder show how many days it holds, and makes populated dates discoverable without opening each folder in turn.
+  useEffect(() => { if (online) keys.forEach(ensure) }, [keys, online, ensure])
+
+  const todayCount = months[monthKey(today)]?.days[today] ?? 0
   return <nav className={'archive ' + (className ?? '')} aria-label="Journal archive" inert={drawer && !open_}>
     <header className="archive-head">
       <span className="archive-title">Archive</span>
@@ -64,7 +71,9 @@ export function Archive({ today, selected, months, ensure, retry, online, onPick
       </button>
     </header>
     <button className="today-tab" data-selected={selected === today || undefined} onClick={event => onPick(today, event.currentTarget)}
-      aria-current={selected === today ? 'date' : undefined}>
+      aria-current={selected === today ? 'date' : undefined}
+      aria-label={`Today, ${weekdayShort(today)} ${shortDate(today)}${todayCount ? `, ${todayCount} ${todayCount === 1 ? 'memory' : 'memories'}` : ', no memories yet'}`}
+      title={todayCount ? `${todayCount} ${todayCount === 1 ? 'memory' : 'memories'} today` : 'No memories yet today'}>
       <span className="today-sun" aria-hidden="true"/>
       <span><b>Today</b><small>{weekdayShort(today)}, {shortDate(today)}</small></span>
     </button>
@@ -81,18 +90,20 @@ export function Archive({ today, selected, months, ensure, retry, online, onPick
         const state = months[key]
         const entries = Object.entries(state?.days ?? {})
         const total = entries.reduce((sum, [, n]) => sum + n, 0)
+        const populated = entries.filter(([, n]) => n > 0).length
+        const tallyText = `${populated} ${populated === 1 ? 'day' : 'days'} with memories, ${total} ${total === 1 ? 'memory' : 'memories'}`
         const sheetId = 'month-' + key
         const days = new Set(Object.keys(state?.days ?? {}))
         if (open && key === monthKey(today)) days.add(today)
         if (open && selected && monthKey(selected) === key) days.add(selected)
         const list = [...days].sort((a, b) => dayNumber(b) - dayNumber(a))
         const label = MONTHS[Number(key.slice(5, 7)) - 1]
-        return <li key={key} className="folder" data-open={open || undefined} style={{ '--c': monthColor(key), '--n': keys.indexOf(key) } as CSSProperties}>
+        return <li key={key} className="folder" data-open={open || undefined} data-populated={populated > 0 || undefined} style={{ '--c': monthColor(key), '--n': keys.indexOf(key) } as CSSProperties}>
           <h2>
             <button className="folder-tab" aria-expanded={open} aria-controls={sheetId} onClick={() => setOpenKey(open ? undefined : key)}>
               <span className="month">{label}</span>
-              <span className="tally" aria-hidden="true">{state?.status === 'ready' ? (total || '·') : state?.status === 'loading' ? '…' : ''}</span>
-              <span className="visually-hidden">{state?.status === 'ready' ? `, ${total} ${total === 1 ? 'memory' : 'memories'}` : ''}</span>
+              <span className="tally" aria-hidden="true" title={populated ? tallyText : undefined}>{state?.status === 'ready' && populated ? `${populated} ${populated === 1 ? 'day' : 'days'}` : ''}</span>
+              <span className="visually-hidden">{state?.status === 'ready' ? (populated ? `, ${tallyText}` : ', no memories') : ''}</span>
             </button>
           </h2>
           <div className="sheet" id={sheetId} role="region" aria-label={`${label} ${year}`} inert={!open}>
@@ -104,13 +115,14 @@ export function Archive({ today, selected, months, ensure, retry, online, onPick
                 {list.map((day, index) => {
                   const n = state?.days[day] ?? 0
                   const isSelected = selected === day
+                  const count = `${n} ${n === 1 ? 'memory' : 'memories'}`
                   return <li key={day} style={{ '--i': index } as CSSProperties}>
-                    <button className="slip" data-selected={isSelected} data-today={day === today || undefined} data-empty={n === 0 || undefined}
+                    <button className="slip" data-selected={isSelected} data-today={day === today || undefined} data-empty={n === 0 || undefined} data-populated={n > 0 || undefined} title={n ? count : 'No memories on this day'}
                       aria-current={isSelected ? 'date' : undefined} onClick={event => onPick(day, event.currentTarget)}
-                      aria-label={`${weekdayShort(day)} ${dayOfMonth(day)} ${label}${day === today ? ', today' : ''}${n ? `, ${n} ${n === 1 ? 'memory' : 'memories'}` : ''}`}>
+                      aria-label={`${weekdayShort(day)} ${dayOfMonth(day)} ${label}${day === today ? ', today' : ''}${n ? `, ${count}` : ', no memories'}`}>
                       <span className="wd">{weekdayShort(day)}</span>
                       <span className="dn">{dayOfMonth(day)}</span>
-                      <span className="dots" aria-hidden="true">{Array.from({ length: Math.min(n, 5) }, (_, i) => <i key={i}/>)}</span>
+                      <span className="dots" aria-hidden="true">{n === 0 ? <i/> : Array.from({ length: Math.min(n, MAX_DOTS) }, (_, i) => <i key={i}/>)}{n > MAX_DOTS && <b>+</b>}</span>
                     </button>
                   </li>
                 })}

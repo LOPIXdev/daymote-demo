@@ -128,17 +128,17 @@ a.brand:focus-visible .brand-plate { border-radius: 8px; box-shadow: 0 0 0 3px #
 .folder:first-child { margin-top: 0; }
 .folder h2 { margin: 0; font: inherit; }
 .folder-tab {
-  position: relative; display: flex; align-items: center; justify-content: space-between; width: 178px; height: 50px; margin-left: -24px; padding: 4px 16px 0 48px; border: 0; color: #fffaf0;
+  position: relative; display: flex; align-items: center; justify-content: space-between; width: 196px; height: 50px; margin-left: -24px; padding: 4px 14px 0 48px; border: 0; color: #fffaf0;
   background: linear-gradient(180deg, rgb(255 255 255 / 26%), transparent 38%, rgb(60 20 10 / 14%)), var(--c);
   border-radius: 0 13px 0 0 / 0 14px 0 0; box-shadow: 0 -2px 4px rgb(80 40 15 / 20%), inset 0 1px 0 rgb(255 255 255 / 45%);
   font: 700 12.5px/1 var(--sans); letter-spacing: .15em; text-transform: uppercase; text-shadow: 0 1px 0 rgb(60 20 10 / 30%);
   transition: width .34s cubic-bezier(.3,1.4,.5,1), box-shadow .3s, filter .3s;
 }
 .folder-tab::before { content: ''; position: absolute; right: 0; top: 0; width: 22px; height: 100%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 12%)); border-radius: inherit; pointer-events: none; }
-.folder-tab:hover { width: 196px; box-shadow: 4px 5px 12px rgb(80 40 15 / 32%), inset 0 1px 0 rgb(255 255 255 / 45%); filter: saturate(1.1) brightness(1.03); z-index: 2; }
-.folder[data-open] .folder-tab { width: 192px; }
-.folder[data-open] .folder-tab:hover { width: 204px; }
-.tally { min-width: 20px; padding: 2px 6px; border-radius: 10px; background: rgb(255 255 255 / 24%); text-align: center; font: 700 11px/1.2 var(--sans); letter-spacing: 0; text-shadow: none; }
+.folder-tab:hover { width: 210px; box-shadow: 4px 5px 12px rgb(80 40 15 / 32%), inset 0 1px 0 rgb(255 255 255 / 45%); filter: saturate(1.1) brightness(1.03); z-index: 2; }
+.folder[data-open] .folder-tab { width: 206px; }
+.folder[data-open] .folder-tab:hover { width: 216px; }
+.tally { min-width: 20px; padding: 2px 7px; white-space: nowrap; word-spacing: .22em; border-radius: 10px; background: rgb(255 255 255 / 24%); text-align: center; font: 700 10px/1.2 var(--sans); letter-spacing: 0; text-shadow: none; }
 .tally:empty { display: none; }
 .sheet { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .46s cubic-bezier(.3,.9,.3,1); }
 .folder[data-open] .sheet { grid-template-rows: 1fr; }
@@ -155,7 +155,14 @@ a.brand:focus-visible .brand-plate { border-radius: 8px; box-shadow: 0 0 0 3px #
 .slip .wd { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
 .slip .dn { font: 700 22px/1 var(--hand); color: var(--ink); }
 .slip .dots { display: flex; gap: 3px; justify-content: flex-end; }
-.slip .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--c); }
+.slip .dots { align-items: center; }
+.slip .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+.slip .dots b { font: 700 11px/1 var(--sans); color: var(--ink-soft); margin-left: 1px; }
+.slip[data-selected="true"] .dots b { color: #fffaf0; }
+/* An empty date (shown only for today or a picked day) carries a hollow ring instead of filled dots: nothing filed here. */
+.slip[data-empty] .dots i { background: transparent; border: 1.5px solid var(--ink-faint); width: 8px; height: 8px; box-sizing: border-box; }
+.slip[data-empty][data-selected="true"] .dots i { background: transparent; border-color: #fffaf0; }
+.folder[data-populated]:not([data-open]) .folder-tab { box-shadow: 0 -2px 4px rgb(80 40 15 / 20%), inset 0 1px 0 rgb(255 255 255 / 45%), inset 4px 0 0 rgb(255 255 255 / 42%); }
 .slip:hover { transform: translateX(8px) rotate(-1.4deg); box-shadow: 3px 4px 8px rgb(60 30 10 / 28%); }
 .slip[data-selected="true"] { background: var(--c); transform: translateX(12px); color: #fffaf0; box-shadow: 3px 4px 10px rgb(60 30 10 / 32%); }
 .slip[data-selected="true"] .dn, .slip[data-selected="true"] .wd { color: #fffaf0; }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { bundledAssetIds, curatedProposal, hasCuratedProposal, seedRows } from '../../src/demo/seed.ts'
+import { bundledFiles, curatedProposal, hasCuratedProposal, seedRows } from '../../src/demo/seed.ts'
 import { normalizeStamp } from '../../src/demo/localApi.ts'
 import { memoryRecord, revision } from '../../src/records.ts'
 import { dayItems, journalContent } from '../../src/day.ts'
@@ -38,7 +38,7 @@ test('the sample covers every media kind, both photo orientations, notes and a r
   const refined = memories.filter(row => row.record.current_revision)
   assert.ok(refined.some(row => row.record.current_revision.kind === 'accepted'))
   assert.ok(refined.some(row => row.record.current_revision.kind === 'manual'))
-  for (const row of memories) for (const asset of row.record.assets) assert.ok(bundledAssetIds[asset.id], 'bundled: ' + asset.id)
+  for (const row of memories) for (const asset of row.record.assets) assert.ok(bundledFiles[asset.id], 'bundled: ' + asset.id)
   const audio = memories.find(row => row.record.capture_method === 'audio_recording').record
   assert.equal(audio.original_audio_asset_id, audio.assets[0].id)
 })

@@ -13,7 +13,10 @@
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/unit/*.test.mjs",
     "test:browser": "node tests/browser/run.mjs",
-    "media": "python tools/make-media.py"
+    "test:content": "node tests/browser/content.mjs",
+    "media": "python tools/make-media.py",
+    "content:import": "node --experimental-strip-types tools/import-content.mjs",
+    "content:clear": "node --experimental-strip-types tools/import-content.mjs --clear"
   },
   "dependencies": {
     "react": "19.3.1",

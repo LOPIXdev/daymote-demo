@@ -699,6 +699,179 @@ try {
     }
   })
 
+  // ----- archive indicators -------------------------------------------------------------------------------------------
+  const folder = (page, name) => page.locator('.archive .folder').filter({ has: page.locator('.month', { hasText: new RegExp('^' + name + '$', 'i') }) })
+  const tally = (page, name) => folder(page, name).locator('.tally').first().innerText().then(s => s.toLowerCase()).catch(() => '')
+  const slip = (page, dayNumber) => page.locator('.archive .slip').filter({ has: page.locator('.dn', { hasText: new RegExp('^' + dayNumber + '$') }) }).first()
+  const dots = async slipLocator => ({ filled: await slipLocator.locator('.dots i').count(), plus: await slipLocator.locator('.dots b').count() })
+  const monthName = d => new Date(d + 'T00:00:00Z').toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' })
+
+  await t('archive indicators: populated, empty, today and selected dates, monthly day counts, exact labels', async () => {
+    const ctx = await context({ reducedMotion: 'no-preference' })
+    const page = await freshDiary(ctx)
+    const anchor = (await readMeta(page)).anchorDay
+    const rows = await readStore(page, 'memories')
+    const perDay = {}
+    for (const row of rows) perDay[dayOf(row)] = (perDay[dayOf(row)] ?? 0) + 1
+    await goHash(page, '#today')
+    await page.waitForTimeout(900)
+    // every month with sample memories shows its populated-day count without being opened
+    const byMonth = {}
+    for (const [d, n] of Object.entries(perDay)) { const m = d.slice(0, 7); byMonth[m] ??= { days: 0, memories: 0, name: monthName(d) }; byMonth[m].days++; byMonth[m].memories += n }
+    for (const info of Object.values(byMonth)) {
+      await waitFor(async () => (await tally(page, info.name)) !== '', info.name + ' tally')
+      assert.equal(await tally(page, info.name), `${info.days} ${info.days === 1 ? 'day' : 'days'}`)
+      const hidden = await folder(page, info.name).locator('.folder-tab .visually-hidden').innerText()
+      assert.match(hidden, new RegExp(`${info.days} ${info.days === 1 ? 'day' : 'days'} with memories, ${info.memories} ${info.memories === 1 ? 'memory' : 'memories'}`, 'i'))
+      assert.ok(await folder(page, info.name).getAttribute('data-populated') !== null)
+    }
+    // months without memories carry no count
+    const emptyMonth = ['January', 'February', 'March'].find(name => !Object.values(byMonth).some(m => m.name === name))
+    assert.equal(await tally(page, emptyMonth), '')
+    assert.equal(await folder(page, emptyMonth).getAttribute('data-populated'), null)
+    // populated slips: dots match the count, the accessible label and tooltip carry the exact number
+    for (const [d, n] of Object.entries(perDay)) {
+      if (d.slice(0, 7) !== anchor.slice(0, 7)) continue
+      const s = slip(page, Number(d.slice(8)))
+      assert.equal(await s.getAttribute('data-populated'), 'true')
+      assert.match(await s.getAttribute('aria-label'), new RegExp(`, ${n} ${n === 1 ? 'memory' : 'memories'}$`))
+      assert.equal(await s.getAttribute('title'), `${n} ${n === 1 ? 'memory' : 'memories'}`)
+      assert.deepEqual(await dots(s), { filled: Math.min(n, 5), plus: 0 })
+    }
+    // today and selected are distinct from plain populated days
+    const todaySlip = slip(page, Number(anchor.slice(8)))
+    assert.equal(await todaySlip.getAttribute('data-today'), 'true'); assert.equal(await todaySlip.getAttribute('aria-current'), 'date')
+    assert.match(await page.locator('.today-tab').getAttribute('aria-label'), /^Today, .*, 3 memories$/)
+    const plain = Object.keys(perDay).filter(d => d.slice(0, 7) === anchor.slice(0, 7) && d !== anchor)[0]
+    assert.equal(await slip(page, Number(plain.slice(8))).getAttribute('data-today'), null)
+    assert.equal(await slip(page, Number(plain.slice(8))).getAttribute('aria-current'), null)
+    // an empty date: reachable by the date picker, shown selected with a hollow ring and no memory count
+    const empty = [1, 2, 4, 5, 6].map(n => day(n, anchor)).find(d => d.slice(0, 7) === anchor.slice(0, 7) && !perDay[d])
+    if (empty) {
+      await page.locator('input[aria-label="Journal day"]').fill(empty)
+      await waitText(page, 'Nothing captured on this day')
+      const e = slip(page, Number(empty.slice(8)))
+      assert.equal(await e.getAttribute('data-empty'), 'true'); assert.equal(await e.getAttribute('data-selected'), 'true')
+      assert.match(await e.getAttribute('aria-label'), /, no memories$/)
+      assert.equal(await e.locator('.dots i').evaluate(i => getComputedStyle(i).backgroundColor), 'rgba(0, 0, 0, 0)')
+      await page.waitForTimeout(1800)
+      await shot(page, '23-archive-empty-day-selected')
+    }
+    await goHash(page, '#today')
+    await page.waitForTimeout(2200)
+    await shot(page, '24-archive-indicators-desktop')
+    await ctx.close()
+  })
+
+  await t('archive indicators follow the dataset: add, delete, reset and a new session', async () => {
+    const ctx = await context()
+    const page = await freshDiary(ctx)
+    const anchor = (await readMeta(page)).anchorDay
+    const month = monthName(anchor)
+    const todayN = Number(anchor.slice(8))
+    const thisMonthDays = async () => Number(/(\d+)/.exec(await tally(page, month))?.[1] ?? 0)
+    await goHash(page, '#today')
+    await waitFor(async () => (await slip(page, todayN).count()) > 0, "today's slip")
+    const baseDays = await thisMonthDays()
+    assert.deepEqual(await dots(slip(page, todayN)), { filled: 3, plus: 0 })
+    // adding a memory updates today's dots and label at once
+    await saveText(page, 'INDICATOR-ONE'); await toToday(page)
+    await waitFor(async () => (await dots(slip(page, todayN))).filled === 4, 'four dots after adding')
+    assert.match(await slip(page, todayN).getAttribute('aria-label'), /, 4 memories$/)
+    assert.match(await page.locator('.today-tab').getAttribute('aria-label'), /4 memories$/)
+    // more than five: five dots and a plus, exact count in the label
+    for (const n of [2, 3, 4]) { await saveText(page, 'INDICATOR-' + n); await toToday(page); await page.waitForTimeout(250) }
+    await waitFor(async () => (await slip(page, todayN).getAttribute('aria-label')).endsWith(', 7 memories'), 'seven memories')
+    assert.deepEqual(await dots(slip(page, todayN)), { filled: 5, plus: 1 }, 'decorative dots are capped')
+    // deleting updates them again
+    const mine = (await readStore(page, 'memories')).filter(r => r.visitor).map(r => r.id)
+    for (const id of mine.slice(0, 2)) {
+      await goHash(page, '#entry/' + id)
+      await page.getByRole('button', { name: 'Delete entry' }).click()
+      await page.getByRole('dialog').getByRole('button', { name: 'Delete permanently' }).click()
+      await waitFor(async () => !(await readStore(page, 'memories')).some(r => r.id === id), 'delete')
+    }
+    await goHash(page, '#today')
+    await waitFor(async () => (await slip(page, todayN).getAttribute('aria-label')).endsWith(', 5 memories'), 'five memories after deleting two')
+    assert.deepEqual(await dots(slip(page, todayN)), { filled: 5, plus: 0 })
+    // removing the only memory of an older sample day removes the day from the folder count
+    const rows = await readStore(page, 'memories')
+    const counts = {}
+    for (const r of rows.filter(r => !r.visitor)) counts[dayOf(r)] = (counts[dayOf(r)] ?? 0) + 1
+    const previousMonthKey = Object.keys(counts).sort()[0].slice(0, 7)
+    const single = Object.entries(counts).find(([d, n]) => n === 1 && d.slice(0, 7) !== anchor.slice(0, 7))
+    if (single) {
+      const m = monthName(single[0])
+      const before = Number(/(\d+)/.exec(await tally(page, m))?.[1])
+      const id = rows.find(r => !r.visitor && dayOf(r) === single[0]).id
+      await goHash(page, '#entry/' + id)
+      await page.getByRole('button', { name: 'Delete entry' }).click()
+      await page.getByRole('dialog').getByRole('button', { name: 'Delete permanently' }).click()
+      await waitFor(async () => !(await readStore(page, 'memories')).some(r => r.id === id), 'delete sample')
+      await goHash(page, '#archive/' + single[0])
+      await waitFor(async () => Number(/(\d+)/.exec(await tally(page, m))?.[1] ?? 0) === before - 1 || (await tally(page, m)) === '', 'month day count to drop')
+    }
+    // reset restores the original indicators
+    await goHash(page, '#settings')
+    await page.getByRole('button', { name: 'Reset sample diary' }).click()
+    await page.getByRole('dialog').getByRole('button', { name: 'Reset diary' }).click()
+    await waitFor(async () => (await readMeta(page)).epoch === 2, 'reset')
+    await page.locator('.book').waitFor()
+    await goHash(page, '#today')
+    await waitFor(async () => (await slip(page, todayN).count()) > 0 && (await dots(slip(page, todayN))).filled === 3, 'three dots after reset')
+    assert.equal(await thisMonthDays(), baseDays)
+    if (single) await waitFor(async () => Number(/(\d+)/.exec(await tally(page, monthName(single[0])))?.[1] ?? 0) >= 1, 'previous-month day back after reset')
+    // a new session after expiry starts from the original indicators too
+    await saveText(page, 'BEFORE-EXPIRY'); await toToday(page)
+    await waitFor(async () => (await dots(slip(page, todayN))).filled === 4, 'four dots')
+    await patchMeta(page, { expiresAt: Date.now() - 1000 })
+    await page.reload()
+    await enterButton(page).waitFor()
+    await enter(page); await openBook(page)
+    await goHash(page, '#today')
+    await waitFor(async () => (await slip(page, todayN).count()) > 0 && (await dots(slip(page, todayN))).filled === 3, 'original dots in the new session')
+    await ctx.close()
+  })
+
+  await t('archive indicators stay readable on phones: dots, counts and tooltips in the drawer', async () => {
+    for (const width of [320, 390]) {
+      const ctx = await context({ viewport: { width, height: width === 320 ? 640 : 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' })
+      const page = await open(ctx)
+      await enterButton(page).tap()
+      await page.locator('.book[data-state="closed"]').waitFor()
+      await page.waitForTimeout(900)
+      await page.locator('.archive-toggle').tap()
+      await page.waitForTimeout(900)
+      const anchor = (await readMeta(page)).anchorDay
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, 'no horizontal overflow')
+      const s = slip(page, Number(anchor.slice(8)))
+      assert.ok(await s.isVisible())
+      const box = await s.locator('.dots').boundingBox(); const slipBox = await s.boundingBox()
+      assert.ok(box.x >= slipBox.x && box.x + box.width <= slipBox.x + slipBox.width + 1, 'the dots stay inside their slip')
+      assert.ok((await s.locator('.dots i').first().boundingBox()).width >= 6, 'dots are big enough to see')
+      const first = await folder(page, 'November').locator('.folder-tab').boundingBox()
+      const label = await folder(page, 'November').locator('.tally').boundingBox()
+      assert.ok(label && label.x + label.width <= first.x + first.width, 'the folder count fits in its tab')
+      if (width === 390) await shot(page, '25-archive-indicators-mobile')
+      await ctx.close()
+    }
+  })
+
+  await t('licence notices ship with the site and are linked from the demo settings', async () => {
+    const ctx = await context()
+    const page = await freshDiary(ctx)
+    await goHash(page, '#settings')
+    const panel = page.locator('.loose-sheet[data-kind="settings"]')
+    await panel.getByText('Credits').waitFor()
+    for (const [name, holder] of [['Caveat', 'The Caveat Project Authors'], ['Fraunces', 'The Fraunces Project Authors'], ['DM Sans', 'The DM Sans Project Authors']]) {
+      const href = await panel.getByRole('link', { name, exact: true }).getAttribute('href')
+      const text = await page.evaluate(async url => (await fetch(url)).text(), new URL(href, page.url().split('#')[0]).href)
+      assert.match(text, /SIL OPEN FONT LICENSE Version 1\.1/i); assert.ok(text.includes(holder), name)
+    }
+    assert.ok((await page.evaluate(async () => (await fetch('licenses/README.txt')).text())).includes('Fontsource'))
+    await ctx.close()
+  })
+
   await t('private-product wording is gone: no Sync, queue, server, sign-out or owner credential language', async () => {
     const ctx = await context()
     const page = await freshDiary(ctx)

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ConfirmDialog } from './ConfirmDialog'
 import { Icon } from './Icon'
 import { demoLimits, mib, WARN_MS } from './demo/limits'
+import { curatedCount } from './demo/seed'
 import { sessionUsage } from './demo/session'
 import type { Session } from './session'
 
@@ -88,14 +89,22 @@ export function DemoPanel({ session, demo }: { session: Session, demo: DemoContr
 
     <section className="settings-block demo-block" aria-labelledby="demo-ai">
       <h3 id="demo-ai">About the AI suggestions</h3>
-      <p>They are <b>simulated</b>. No AI service is called and no key is needed. Two sample entries carry curated suggestions so you can try the whole
-        review-and-accept flow. Text you write yourself gets no canned answer: edit it by hand under Refined Journal.</p>
+      <p>They are <b>simulated</b>. No AI service is called and no key is needed. {curatedCount === 1 ? 'One sample entry carries a curated suggestion' : curatedCount ? `${curatedCount} sample entries carry curated suggestions` : 'No sample entry carries a curated suggestion in this build'}{curatedCount ? ' so you can try the whole review-and-accept flow.' : '.'} Text you write yourself gets no canned answer: edit it by hand under Refined Journal.</p>
     </section>
 
     <section className="settings-block demo-block" aria-labelledby="demo-private">
       <h3 id="demo-private">The private product</h3>
       <p>Daymote itself is a private diary with a server, accounts and synchronization. That workspace is not part of this public build: no credential is requested,
         checked or stored here.</p>
+    </section>
+
+    <section className="settings-block demo-block" aria-labelledby="demo-credits">
+      <h3 id="demo-credits">Credits</h3>
+      <p className="demo-fine">Fonts Caveat, Fraunces and DM Sans are used under the SIL Open Font License 1.1:
+        {' '}<a href="licenses/OFL-Caveat.txt" target="_blank" rel="noopener">Caveat</a>,
+        {' '}<a href="licenses/OFL-Fraunces.txt" target="_blank" rel="noopener">Fraunces</a>,
+        {' '}<a href="licenses/OFL-DM-Sans.txt" target="_blank" rel="noopener">DM Sans</a>.
+        {' '}<a href="licenses/README.txt" target="_blank" rel="noopener">All notices</a>.</p>
     </section>
   </>
 }

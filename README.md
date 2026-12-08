@@ -43,7 +43,10 @@ src/
     media.ts          media staging (validation, limits, Blob storage), object-URL lifecycle, bundled sample URLs
     limits.ts         the demo limits in one place
 public/demo-media/    the bundled sample photos, audio and video (served statically, never copied into IndexedDB)
-tools/make-media.py   generates every bundled sample asset from scratch
+tools/make-media.py   generates the built-in sample media from scratch
+tools/import-content.mjs  development-time importer for owner-prepared sample content (not part of the site)
+src/demo/sampleContent.json  the imported content (empty until the owner imports some)
+public/licenses/      font and library licence notices, served with the site
 tests/unit, tests/browser
 ```
 
@@ -77,6 +80,18 @@ Key properties:
   and only when the entry text is exactly the curated sample text. Any other text, including everything a visitor writes, gets an
   honest "no curated suggestion for this text" message and a disabled Send button. Manual editing is always available.
 * **Honest wording.** Saved items say "Saved in this demo". There is no Sync, queue, server or sign-out language.
+
+## The archive
+
+The left-side archive keeps its folder design. It now shows what the journal actually holds:
+
+* **Populated days** carry coloured dots in their folder colour (one per memory, at most five, and a small "+" beyond that). The slip's tooltip and accessible name give the exact count ("3 memories").
+* **Empty dates** (Today or a picked day with nothing on it) show a hollow ring and "no memories". Any date is still reachable with *Jump to a date*.
+* **Today** keeps its orange marker, and the **selected** day is the filled slip.
+* **Monthly folders** show how many days hold memories ("3 days"), with the memory total in the accessible name. Every month of the visible year is summarised up front, so
+  populated months are discoverable without opening each folder; a month with nothing shows no count.
+
+The numbers are read from the active IndexedDB dataset, never from the initial sample, and are re-read after a memory is added or deleted, after a reset and in a new session after expiry.
 
 ## Session and reset behavior
 
@@ -145,14 +160,69 @@ npm run typecheck
 npm test                 # unit tests: pagination, media validation, simulated refinements, seed data
 npm run build
 npm run test:browser     # browser tests against the production build in headless Chrome (needs Chrome installed)
+npm run test:content     # imports a throwaway content folder, builds a temporary copy and tests it; restores the repository afterwards
 ```
 
 The browser suite uses a fresh empty browser profile for every test, so no real diary content is involved. It covers entering the demo,
 the sample content, real text and media capture (picker, paste, drop, microphone), playback, edit and delete, persistence after refresh, expiry
 without waiting 60 minutes (patched timestamps and a fast-forwarded clock), reset, multi-tab reset and expiry safety, storage-quota failure, the limits, no
-backend or external traffic, desktop and phone layouts and automatic pagination. Screenshots are written to `test-results/screenshots/`.
+backend or external traffic, the archive indicators (populated, empty, today, selected, monthly counts, updates after add, delete, reset and a new session), the licence links, desktop and phone layouts and automatic pagination. `test:content` covers the importer end to end: ordering, relative dates, captions, playback of imported audio and video, simulated proposals, reset and phone layout. Screenshots are written to `test-results/screenshots/`.
 
 Set `DAYMOTE_TEST_BROWSER` to a Chromium executable if Chrome is not installed, and `ONLY=<regexp>` to run matching tests.
+
+## Sample content (owner-managed)
+
+The built-in sample diary is synthetic. To replace it with your own fictional content, prepare a folder **outside this repository**, by default `C:\lopix\daymote-demo-content`
+(any other folder works with `--source`). The importer reads only that folder, never follows links out of it, never modifies it, and has no network access.
+It is a development tool: it is not part of the built site and adds no server or admin page.
+
+### Folder layout
+
+```
+daymote-demo-content\
+  today\             memories dated the day the visitor's session starts
+  yesterday\
+  3-days-ago\        any N: 2-days-ago, 7-days-ago, 30-days-ago ...
+  7-days-ago\
+  previous-month\    the 15th of the previous calendar month
+  2026-05-02\        an explicit fixed date (must be in the past)
+```
+
+Inside each folder, a number prefix decides the order (`01` before `02`), and each number must be used once per folder:
+
+| File | Becomes |
+|---|---|
+| `01-morning.txt` | a text memory (UTF-8, up to 10,000 characters) |
+| `02-coffee.jpg` / `.png` / `.webp` | a photo memory (up to 15 MiB) |
+| `03-thoughts.mp3` / `.m4a` / `.aac` / `.ogg` / `.wav` | an audio memory (up to 25 MiB) |
+| `04-evening.mp4` / `.webm` | a video memory (up to 25 MiB) |
+| `02-coffee.note.txt` | the optional **note** (caption) of the memory with the same number and name. It is not a separate memory |
+| `01-morning.refined.txt` | optional: a pre-accepted "Refined" version of a text memory (shown under Refined Journal, original kept) |
+| `01-morning.proposal.txt` | optional: a curated **simulated** AI proposal for a text memory, offered when the visitor asks for suggestions on exactly that text |
+
+Use `.refined.txt` or `.proposal.txt`, not both, on one memory. Other files are listed as warnings and ignored. Times of day are assigned from the numbers (today's memories sit in the
+early morning, other days run from 08:00), so the order is always the numeric order. Relative folders are resolved when a new demo session starts and keep those dates for the whole session.
+A fixed ISO date keeps that date in every session.
+
+Keep the files small, since they ship with every visit: photos around 100 to 400 KiB (for example 1200 px on the long side, WebP or JPEG quality 80), audio as 96 to 128 kbit/s MP3 or M4A,
+video as 640 to 960 px wide H.264/AAC MP4 of a few seconds. The importer warns above 0.8 MiB per photo, 3 MiB per audio and 6 MiB per video, and stops above 25 MiB in total (`--allow-large`
+overrides that).
+
+### Import
+
+```powershell
+npm run content:import -- --dry-run      # validate and print the inventory; writes nothing
+npm run content:import                   # reads ..\daymote-demo-content, writes src\demo\sampleContent.json and public\demo-media\content\
+npm run build                            # the imported content is now the sample diary
+npm run content:clear                    # back to the synthetic sample diary
+```
+
+Use `-- --source <folder>` for another folder. The importer checks every file against the same media contract the app enforces (signature, format, size limits), reports all problems
+together and writes nothing unless everything is valid. Ids are derived from the folder and file names, so they are stable between runs. If the content folder is missing or
+not valid, the synthetic sample diary stays as it is. Re-import after any change to the folder: the tool replaces `public/demo-media/content/` completely.
+
+When imported content is active, the old curated AI examples are not used: only your `.proposal.txt` files offer a simulated proposal, and every other entry says honestly that it has none.
+The visitor's own memories, edits and deletions are written to IndexedDB only; the bundled data and files are never modified, and *Reset* restores them exactly.
 
 ## Regenerating the sample media
 
@@ -161,8 +231,8 @@ from scratch with fixed seeds, and rewrites `src/demo/sampleMedia.json`.
 
 ## Media attribution and licensing
 
-See [ASSETS.md](ASSETS.md). In short: sample media is original to this project, fonts are SIL OFL, and **the notebook artwork and the brandmark inherited from the private
-product need the owner's rights confirmation before this repository is made public.**
+See [ASSETS.md](ASSETS.md). In short: the built-in sample media is original to this project, the fonts are SIL OFL with their upstream licence files in `public/licenses/`, and **the notebook artwork, brandmark, emblem and icons inherited from the private
+product need the owner's rights confirmation before this repository is made public.** No code licence has been chosen.
 
 ## Distinction from the private product
 
