@@ -30,8 +30,11 @@ const RECIPE = 'r3'
 export const archiveBudget = {
   /** Cloudflare Pages: 25 MiB per asset. Stricter here, so every file stays comfortable to stream. */
   perAsset: 22 * MiB,
-  /** Whole bundled archive. Visitors only download what they open, so this is a hosting/repository budget, not a page weight. */
-  total: 320 * MiB,
+  /**
+   * Whole bundled archive. Visitors only download what they open, so this is a hosting/repository budget, not a page weight.
+   * Raised from 320 to 640 MiB in DEMO.5 for the travel collection (about 176 MiB more). The visitor quotas are not related and did not change.
+   */
+  total: 640 * MiB,
   image: { longEdge: 1600, webpQuality: 80, keepJpegUnder: 900 * 1024 },
   video: { longEdge: 1280, crf: 26, keepUnder: 6 * MiB, audioKbps: 96 },
 }
@@ -88,7 +91,7 @@ const rotationOf = stream => {
 }
 
 // ----- conversions ------------------------------------------------------------------------------------------------------
-async function convertImage(source, info, out) {
+export async function convertImage(source, info, out) {
   const { longEdge, webpQuality, keepJpegUnder } = archiveBudget.image
   const tall = Math.max(info.width, info.height)
   // A small, upright JPEG/PNG is used as it is: bytes, EXIF, GPS and colour profile untouched.
@@ -107,7 +110,7 @@ async function convertImage(source, info, out) {
 
 const hdr = stream => ['arib-std-b67', 'smpte2084'].includes(stream.color_transfer)
 
-async function convertVideo(source, info, out) {
+export async function convertVideo(source, info, out) {
   const { longEdge, crf, keepUnder, audioKbps } = archiveBudget.video
   const file = out + '.mp4'
   const v = info.video

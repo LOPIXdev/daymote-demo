@@ -1,0 +1,155 @@
+{
+ "about": "DEMO.4 day places, taken only from what an archive day's own diary text names. Used once by tools/import-travel.mjs for the days outside the DEMO.5 travel files.",
+ "places": {
+  "2021-10-03": {
+   "cc": "TR",
+   "city": "İzmir"
+  },
+  "2021-10-10": {
+   "cc": "TR",
+   "city": "İzmir"
+  },
+  "2021-11-02": {
+   "cc": "TR",
+   "city": "İzmir"
+  },
+  "2021-12-17": {
+   "cc": "TR",
+   "city": "İzmir"
+  },
+  "2022-03-26": {
+   "cc": "TR",
+   "city": "Şirince"
+  },
+  "2022-09-12": {
+   "cc": "TR",
+   "city": "Istanbul"
+  },
+  "2022-09-18": {
+   "cc": "TR",
+   "city": "Istanbul"
+  },
+  "2022-09-29": {
+   "cc": "TR",
+   "city": "Istanbul"
+  },
+  "2023-07-10": {
+   "cc": "NL",
+   "city": "Amsterdam"
+  },
+  "2023-07-14": {
+   "cc": "NL",
+   "city": "Amsterdam"
+  },
+  "2023-07-15": {
+   "cc": "NL",
+   "city": "Amsterdam"
+  },
+  "2023-07-17": {
+   "cc": "NL"
+  },
+  "2023-07-18": {
+   "cc": "NL",
+   "city": "Amsterdam"
+  },
+  "2023-07-19": {
+   "cc": "NL",
+   "city": "Amsterdam"
+  },
+  "2023-07-20": {
+   "cc": "NL",
+   "city": "Amsterdam"
+  },
+  "2023-07-30": {
+   "cc": "DE",
+   "city": "Cologne"
+  },
+  "2023-07-31": {
+   "cc": "DE",
+   "city": "Cologne"
+  },
+  "2023-08-02": {
+   "cc": "TR",
+   "city": "Istanbul"
+  },
+  "2024-02-16": {
+   "cc": "TR",
+   "city": "Istanbul"
+  },
+  "2024-02-22": {
+   "cc": "TR",
+   "city": "Istanbul"
+  },
+  "2024-04-10": {
+   "cc": "TR",
+   "city": "Istanbul"
+  },
+  "2024-05-02": {
+   "cc": "TR",
+   "city": "Istanbul"
+  },
+  "2024-05-10": {
+   "cc": "TR",
+   "city": "Istanbul"
+  },
+  "2024-09-19": {
+   "cc": "IT",
+   "city": "Naples"
+  },
+  "2024-09-21": {
+   "cc": "IT"
+  },
+  "2024-09-24": {
+   "cc": "IT",
+   "city": "Rome"
+  },
+  "2024-09-26": {
+   "cc": "IT",
+   "city": "Rome"
+  },
+  "2024-09-27": {
+   "cc": "IT",
+   "city": "Naples"
+  },
+  "2024-11-02": {
+   "cc": "TR",
+   "city": "Istanbul"
+  },
+  "2025-09-10": {
+   "cc": "DE",
+   "city": "Berlin"
+  },
+  "2025-09-12": {
+   "cc": "FR",
+   "city": "Paris"
+  },
+  "2025-12-27": {
+   "cc": "TR",
+   "city": "Istanbul"
+  },
+  "2026-02-07": {
+   "cc": "DK"
+  },
+  "2026-02-15": {
+   "cc": "CH"
+  },
+  "2026-02-16": {
+   "cc": "CH"
+  },
+  "2026-06-16": {
+   "cc": "RS"
+  },
+  "2026-06-17": {
+   "cc": "RS"
+  },
+  "2026-06-19": {
+   "cc": "RS"
+  },
+  "2026-06-20": {
+   "cc": "RS"
+  },
+  "2026-06-25": {
+   "cc": "XK"
+  }
+ }
+}

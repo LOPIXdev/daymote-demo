@@ -1,4 +1,4 @@
-import { DEFAULT_JOURNAL_ZONE, shiftDay, type AssetMetadata, type MemoryRecord, type Revision } from '../memories.ts'
+import { DEFAULT_JOURNAL_ZONE, shiftDay, type AssetMetadata, type MemoryRecord, type Place, type Revision } from '../memories.ts'
 import media from './sampleMedia.json' with { type: 'json' }
 import importedContent from './sampleContent.json' with { type: 'json' }
 
@@ -22,7 +22,7 @@ export const sampleMedia = media
  * owner supplies content, and then the synthetic diary below is used. Every id and every file path in it is plain data.
  */
 export type ContentAsset = { id: string, file: string, filename: string, mime: string, size: number, kind: AssetMetadata['kind'], width?: number, height?: number, duration?: number }
-export type ContentItem = { id: string, clock: string, text: string | null, note: string | null, asset: ContentAsset | null, refined: { id: string, text: string } | null, proposal: string | null }
+export type ContentItem = { id: string, clock: string, text: string | null, note: string | null, asset: ContentAsset | null, refined: { id: string, text: string } | null, proposal: string | null, place?: Place }
 export type ContentDay = { when: { daysAgo: number } | { previousMonth: true } | { date: string }, label: string, items: ContentItem[] }
 export type ContentManifest = { version: 1, source: string | null, days: ContentDay[] }
 export const content = importedContent as ContentManifest
@@ -186,7 +186,7 @@ export function contentRows(anchor: string, manifest: ContentManifest = content)
         capture_offset_minutes: null, capture_zone: null,
         original_text: item.text, original_transcript: null, transcript_segments: [], original_note: item.note,
         original_audio_asset_id: kind === 'audio' ? item.asset!.id : null, assets: assetMeta, state: 'ready',
-        version: revision ? 1 : 0, current_revision: revision,
+        version: revision ? 1 : 0, current_revision: revision, ...(item.place ? { place: item.place } : {}),
       })
       if (revision) revisions.push({ memoryId: item.id, revision })
     }

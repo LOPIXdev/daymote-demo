@@ -14,12 +14,18 @@ const root = new URL('../../', import.meta.url)
 const pub = fileURLToPath(new URL('public/', root))
 const NEW_DAYS = ['2026-11-29', '2026-12-09']
 
-test('the 187 previously approved days are byte-for-byte unchanged by the additions', () => {
-  const before = content.days.filter(day => !NEW_DAYS.includes(day.when.date))
-  assert.equal(before.length, 187)
-  assert.equal(before.reduce((n, day) => n + day.items.length, 0), 237)
-  // sha256 of JSON.stringify(days) of src/demo/sampleContent.json at DEMO.3 (commit 538fc0b): ids, text, media and order.
-  assert.equal(createHash('sha256').update(JSON.stringify(before)).digest('hex'), '82358d3aac8eea6fca58fb88295171036944c93c0d395e49bf484e8daefe92cd')
+const reconciliation = JSON.parse(await readFile(new URL('tools/archive/reconciliation.json', root), 'utf8'))
+const travelIds = new Set([...reconciliation.added.map(row => row.id), ...reconciliation.passages.map(row => row.id)])
+
+test('the 242 earlier memories keep their ids, text, notes, refined versions and media kinds after the travel files were added (DEMO.5)', () => {
+  const earlier = content.days.flatMap(day => day.items).filter(item => !travelIds.has(item.id))
+  assert.equal(earlier.length, 242)
+  assert.equal(reconciliation.counts.sourceFiles, 189)
+  assert.equal(reconciliation.added.length + reconciliation.merged.length, 189, 'every supplied file is either a new memory or the original of an earlier one')
+  // sha256 of the sorted ids, texts, notes, refined text, proposals and media identity of the 242 memories of DEMO.4 (commit 1853c65).
+  const record = earlier.map(item => ({ id: item.id, text: item.text, note: item.note, refined: item.refined, proposal: item.proposal,
+    asset: item.asset ? { id: item.asset.id, kind: item.asset.kind, mime: item.asset.mime } : null })).sort((x, y) => x.id < y.id ? -1 : 1)
+  assert.equal(createHash('sha256').update(JSON.stringify(record)).digest('hex'), 'f89abf6b606b93cae3883868a577716602c1c428fea2380521da0142ace8ec99')
 })
 
 test('the two new dated memories: dates, order, text, media and deterministic ids', () => {
@@ -55,7 +61,7 @@ test('new memories appear in the archive index and in fresh sessions (and so in 
   assert.equal(summary.months.get('2026-11').days['2026-11-29'], 2)
   assert.equal(summary.months.get('2026-12').days['2026-12-09'], 3)
   assert.equal(summary.years.get(2026).last, '2026-12-09')
-  assert.equal(rows.length, 237 + 5)
+  assert.equal(rows.length, 242 + reconciliation.added.length + reconciliation.passages.length)
   assert.ok(bundledFiles[content.days.at(-1).items[1].asset.id])
   // the audio memory is filed as a voice recording so it renders as a cassette
   const audio = rows.find(row => row.id === content.days.at(-1).items[1].id).record
@@ -84,21 +90,23 @@ test('every file in public/ is under the Cloudflare Pages 25 MiB limit; the musi
   assert.ok(music > 10 * 1024 * 1024 && music < 20 * 1024 * 1024, 'music is ' + music)
 })
 
-test('day locations come only from the diary text: known places are shown, unknown days show none, visitor days keep the time zone', async () => {
+test('day locations come from each memory’s own place: mixed days name both, unknown days show none, visitor days keep the time zone', async () => {
   const { dayPlace } = await import('../../src/diary/places.ts')
-  const { default: places } = await import('../../src/demo/places.json', { with: { type: 'json' } })
-  const archiveDates = new Set(content.days.map(day => day.when.date))
-  for (const date of Object.keys(places.places)) assert.ok(archiveDates.has(date), 'a place for a day that is not in the archive: ' + date)
+  const { countries } = await import('../../src/places.ts')
   const rows = contentRows('2026-12-09').memories.map(row => row.record)
   const on = date => rows.filter(record => journalDay(record.captured_at, DEFAULT_JOURNAL_ZONE) === date)
-  assert.equal(dayPlace('2026-06-19', on('2026-06-19'), 'Europe/Istanbul'), 'Serbia')
-  assert.equal(dayPlace('2023-07-18', on('2023-07-18'), 'Europe/Istanbul'), 'Amsterdam, Netherlands')
-  assert.equal(dayPlace('2025-09-12', on('2025-09-12'), 'Europe/Istanbul'), 'Paris, France')
-  assert.equal(dayPlace('2017-01-17', on('2017-01-17'), 'Europe/Istanbul'), undefined, 'no place named: no claim')
+  assert.equal(dayPlace('2026-07-16', on('2026-07-16'), 'Europe/Istanbul'), 'Belgrade, Serbia')
+  assert.equal(dayPlace('2026-07-21', on('2026-07-21'), 'Europe/Istanbul'), 'Pristina, Kosovo')
+  assert.equal(dayPlace('2025-09-14', on('2025-09-14'), 'Europe/Istanbul'), 'Paris, France')
+  assert.equal(dayPlace('2024-09-22', on('2024-09-22'), 'Europe/Istanbul'), 'Naples → Rome, Italy', 'one country, two cities')
+  assert.equal(dayPlace('2026-02-10', on('2026-02-10'), 'Europe/Istanbul'), 'Copenhagen, Denmark → Zurich, Switzerland', 'two countries on one day')
+  assert.equal(dayPlace('2017-01-17', on('2017-01-17'), 'Europe/Istanbul'), undefined, 'no place known: no claim')
   assert.equal(dayPlace('2027-01-01', [], 'Europe/Istanbul'), 'Europe/Istanbul', 'an empty date keeps the zone')
-  // no day claims Istanbul unless its own text says so
-  for (const [date, place] of Object.entries(places.places)) if (/Istanbul/.test(place)) {
-    const text = on(date).map(r => r.original_text ?? '').join(' ')
-    assert.match(text, /Istanbul|Ortaköy|Bosphorus|Taksim|Galata|sister|museum/i, date)
-  }
+  // every place names a country of the passport, and only archive memories have one: nothing is ever invented for the rest
+  const codes = new Set(countries.map(country => country.cc))
+  const placed = rows.filter(record => record.place)
+  assert.ok(placed.length > 250)
+  for (const record of placed) assert.ok(codes.has(record.place.cc), record.id + ' ' + record.place.cc)
+  assert.deepEqual([...new Set(placed.map(record => record.place.cc))].sort(), [...codes].sort(), 'every stamp has memories in a fresh session')
+  assert.ok(rows.some(record => !record.place), 'memories whose place is unknown stay without one')
 })

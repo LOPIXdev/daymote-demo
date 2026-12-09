@@ -1,0 +1,125 @@
+{
+ "about": "Provenance of the twelve country stamps. The images are third-party sticker artwork supplied by the owner; their licence for public redistribution has NOT been confirmed (see ASSETS.md).",
+ "stamps": [
+  {
+   "cc": "NL",
+   "slug": "netherlands",
+   "source": "953566921128369948.png",
+   "reads": "NETHERLANDS * AMSTERDAM",
+   "note": "file has a numeric name",
+   "output": "public/stamps/netherlands.webp",
+   "size": 34944,
+   "dimensions": "360 360"
+  },
+  {
+   "cc": "AT",
+   "slug": "austria",
+   "source": "Austria Vienna Seal Sticker Round Flag for Laptop Book Fridge Guitar Motorcycle Helmet Toolbox Door PC Boat - Etsy.png",
+   "reads": "AUSTRIA * VIENNA",
+   "note": null,
+   "output": "public/stamps/austria.webp",
+   "size": 27356,
+   "dimensions": "360 360"
+  },
+  {
+   "cc": "CZ",
+   "slug": "czechia",
+   "source": "Czech Republic Prague Seal Sticker Round Flag for Laptop Book Fridge Guitar Motorcycle Helmet ToolBox Door PC Boat.png",
+   "reads": "CZECH REPUBLIC * PRAGUE",
+   "note": null,
+   "output": "public/stamps/czechia.webp",
+   "size": 25240,
+   "dimensions": "360 360"
+  },
+  {
+   "cc": "DK",
+   "slug": "denmark",
+   "source": "Denmark Seal Round Flag - Digital File Download - svg, png, eps, jpg.png",
+   "reads": "DENMARK",
+   "note": null,
+   "output": "public/stamps/denmark.webp",
+   "size": 25656,
+   "dimensions": "360 360"
+  },
+  {
+   "cc": "FR",
+   "slug": "france",
+   "source": "France Paris Seal Sticker Round Flag for Laptop Book Fridge Guitar Motorcycle Helmet Toolbox Door PC Boat - Etsy.png",
+   "reads": "FRANCE * PARIS",
+   "note": null,
+   "output": "public/stamps/france.webp",
+   "size": 30154,
+   "dimensions": "360 360"
+  },
+  {
+   "cc": "DE",
+   "slug": "germany",
+   "source": "Ireland Seal Sticker Round Flag for Laptop Book Fridge Guitar Motorcycle Helmet Toolbox Door PC Boat - Etsy.png",
+   "reads": "GERMANY",
+   "note": "file is named \"Ireland\" but shows the German stamp",
+   "output": "public/stamps/germany.webp",
+   "size": 22976,
+   "dimensions": "360 360"
+  },
+  {
+   "cc": "IT",
+   "slug": "italy",
+   "source": "Italy Seal Sticker Round Flag for Laptop Book Fridge Guitar Motorcycle Helmet Toolbox Door PC Boat - Etsy Ireland.png",
+   "reads": "ITALY * ITALIA",
+   "note": "file name ends in \"Ireland\" but shows the Italian stamp",
+   "output": "public/stamps/italy.webp",
+   "size": 24322,
+   "dimensions": "360 360"
+  },
+  {
+   "cc": "XK",
+   "slug": "kosovo",
+   "source": "Prizren Kosovo Flag Seal Sticker Round Flag for Laptop Book Fridge Guitar Motorcycle Helmet ToolBox Door PC Boat.png",
+   "reads": "PRIZREN / KOSOVO",
+   "note": "the stamp is lettered Prizren; it stands for Kosovo",
+   "output": "public/stamps/kosovo.webp",
+   "size": 32666,
+   "dimensions": "360 360"
+  },
+  {
+   "cc": "RS",
+   "slug": "serbia",
+   "source": "Serbia Belgrade Seal Sticker Round Flag for Laptop Book Fridge Guitar Motorcycle Helmet ToolBox Door PC Boat.png",
+   "reads": "SERBIA * BELGRADE",
+   "note": null,
+   "output": "public/stamps/serbia.webp",
+   "size": 30582,
+   "dimensions": "360 360"
+  },
+  {
+   "cc": "AL",
+   "slug": "albania",
+   "source": "Tirana Albania Seal Sticker Round Flag for Laptop Book Fridge Guitar Motorcycle Helmet ToolBox Door PC Boat.png",
+   "reads": "TIRANA / ALBANIA",
+   "note": null,
+   "output": "public/stamps/albania.webp",
+   "size": 32250,
+   "dimensions": "360 360"
+  },
+  {
+   "cc": "TR",
+   "slug": "turkiye",
+   "source": "Turkey Seal Sticker Round Flag for Laptop Book Fridge Guitar Motorcycle Helmet Toolbox Door PC Boat - Etsy.png",
+   "reads": "TURKEY",
+   "note": "the stamp says Turkey; the interface calls the country Türkiye",
+   "output": "public/stamps/turkiye.webp",
+   "size": 22734,
+   "dimensions": "360 360"
+  },
+  {
+   "cc": "CH",
+   "slug": "switzerland",
+   "source": "Zürich Switzerland Seal Sticker Round Flag for Laptop Book Fridge Guitar Motorcycle Helmet ToolBox Door PC Boat.png",
+   "reads": "ZÜRICH / SWITZERLAND",
+   "note": null,
+   "output": "public/stamps/switzerland.webp",
+   "size": 27340,
+   "dimensions": "360 360"
+  }
+ ]
+}

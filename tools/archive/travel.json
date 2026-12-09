@@ -1,0 +1,3593 @@
+{
+ "version": 1,
+ "about": "The travel collection of DEMO.5. One row per supplied file, with the place and day decided from the evidence (basis), plus the diary text written for it. Dates are local to where the picture was taken.",
+ "new": [
+  {
+   "src": "amsterdam-koln/IMG_0026.MOV",
+   "n": 1,
+   "kind": "video",
+   "date": "2023-07-28",
+   "time": "15:54",
+   "dateBasis": "quicktime",
+   "cc": "NL",
+   "city": "Amsterdam",
+   "placeBasis": "gps",
+   "taken": "2023-07-28T15:54:12+02:00",
+   "offset": "+02:00",
+   "gps": [
+    52.3786,
+    4.906
+   ]
+  },
+  {
+   "src": "amsterdam-koln/IMG_0027.jpeg",
+   "n": 2,
+   "kind": "photo",
+   "date": "2023-07-28",
+   "time": "15:55",
+   "dateBasis": "exif",
+   "cc": "NL",
+   "city": "Amsterdam",
+   "placeBasis": "gps",
+   "taken": "2023-07-28T15:55:24+02:00",
+   "offset": "+02:00",
+   "gps": [
+    52.37876,
+    4.90614
+   ],
+   "caption": "The ferry’s view, handlebars included."
+  },
+  {
+   "src": "amsterdam-koln/IMG_0029.jpeg",
+   "n": 3,
+   "kind": "photo",
+   "date": "2023-07-28",
+   "time": "17:13",
+   "dateBasis": "exif",
+   "cc": "NL",
+   "city": "Amsterdam",
+   "placeBasis": "gps",
+   "taken": "2023-07-28T17:13:20+02:00",
+   "offset": "+02:00",
+   "gps": [
+    52.38962,
+    4.91259
+   ],
+   "caption": "Pocadio. The sign alone earned a photo."
+  },
+  {
+   "src": "amsterdam-koln/111920EA-C955-4FB2-830F-1EA6035D5687.mov",
+   "n": 4,
+   "kind": "video",
+   "date": "2023-07-29",
+   "time": "17:42",
+   "dateBasis": "quicktime",
+   "cc": "NL",
+   "city": "Amsterdam",
+   "placeBasis": "neighbors",
+   "taken": "2023-07-29T17:42:36+03:00",
+   "offset": "+03:00",
+   "caption": "Riding around on my own for a while."
+  },
+  {
+   "src": "amsterdam-koln/IMG_0056.jpeg",
+   "n": 5,
+   "kind": "photo",
+   "date": "2023-07-29",
+   "time": "18:36",
+   "dateBasis": "exif",
+   "cc": "NL",
+   "city": "Amsterdam",
+   "placeBasis": "gps",
+   "taken": "2023-07-29T18:36:50+02:00",
+   "offset": "+02:00",
+   "gps": [
+    52.36517,
+    4.90545
+   ],
+   "caption": "Amsterdam postcard: a bridge, a few bikes and a lot of flowers."
+  },
+  {
+   "src": "amsterdam-koln/IMG_0062.MOV",
+   "n": 6,
+   "kind": "video",
+   "date": "2023-07-29",
+   "time": "20:15",
+   "dateBasis": "quicktime",
+   "cc": "NL",
+   "city": "Amsterdam",
+   "placeBasis": "gps",
+   "taken": "2023-07-29T20:15:37+02:00",
+   "offset": "+02:00",
+   "gps": [
+    52.3586,
+    4.8736
+   ],
+   "caption": "The real locals of this park."
+  },
+  {
+   "src": "amsterdam-koln/IMG_0076.PNG",
+   "n": 7,
+   "kind": "photo",
+   "date": "2023-07-30",
+   "time": "01:03",
+   "dateBasis": "exif",
+   "cc": "NL",
+   "city": "Amsterdam",
+   "placeBasis": "neighbors",
+   "taken": "2023-07-30T01:03:15",
+   "caption": "Midnight selfie, slightly blurred and entirely accurate."
+  },
+  {
+   "src": "amsterdam-koln/IMG_0108.MOV",
+   "n": 8,
+   "kind": "video",
+   "date": "2023-07-31",
+   "time": "17:49",
+   "dateBasis": "quicktime",
+   "cc": "DE",
+   "city": "Cologne",
+   "placeBasis": "gps",
+   "taken": "2023-07-31T17:49:03+02:00",
+   "offset": "+02:00",
+   "gps": [
+    50.9379,
+    6.9709
+   ]
+  },
+  {
+   "src": "amsterdam-koln/IMG_0113.jpeg",
+   "n": 9,
+   "kind": "photo",
+   "date": "2023-07-31",
+   "time": "18:05",
+   "dateBasis": "exif",
+   "cc": "DE",
+   "city": "Cologne",
+   "placeBasis": "gps",
+   "taken": "2023-07-31T18:05:41+02:00",
+   "offset": "+02:00",
+   "gps": [
+    50.93662,
+    6.96717
+   ]
+  },
+  {
+   "src": "amsterdam-koln/IMG_0118.MOV",
+   "n": 10,
+   "kind": "video",
+   "date": "2023-07-31",
+   "time": "18:27",
+   "dateBasis": "quicktime",
+   "cc": "DE",
+   "city": "Cologne",
+   "placeBasis": "gps",
+   "taken": "2023-07-31T18:27:42+02:00",
+   "offset": "+02:00",
+   "gps": [
+    50.9365,
+    6.9563
+   ],
+   "caption": "A street drummer with a bright red djembe."
+  },
+  {
+   "src": "amsterdam-koln/IMG_0137.MOV",
+   "n": 11,
+   "kind": "video",
+   "date": "2023-08-01",
+   "time": "00:34",
+   "dateBasis": "quicktime",
+   "cc": "DE",
+   "city": "Cologne",
+   "placeBasis": "gps",
+   "taken": "2023-08-01T00:34:11+02:00",
+   "offset": "+02:00",
+   "gps": [
+    50.8796,
+    7.1233
+   ],
+   "caption": "A very blurry video, flags included, long after midnight."
+  },
+  {
+   "src": "amsterdam-koln/IMG_0138.MOV",
+   "n": 12,
+   "kind": "video",
+   "date": "2023-08-01",
+   "time": "00:41",
+   "dateBasis": "quicktime",
+   "cc": "DE",
+   "city": "Cologne",
+   "placeBasis": "gps",
+   "taken": "2023-08-01T00:41:24+02:00",
+   "offset": "+02:00",
+   "gps": [
+    50.8805,
+    7.1197
+   ],
+   "caption": "A big clock with tiny mechanical figures. I had to stop for this one."
+  },
+  {
+   "src": "amsterdam-koln/IMG_0071.JPG",
+   "n": 13,
+   "kind": "photo",
+   "date": "2023-07-29",
+   "time": "21:47",
+   "dateBasis": "modified",
+   "cc": "NL",
+   "city": "Amsterdam",
+   "placeBasis": "neighbors",
+   "caption": "A cold drink in the park to end the day."
+  },
+  {
+   "src": "amsterdam-koln/Snapchat-1411754772.JPEG",
+   "n": 14,
+   "kind": "photo",
+   "date": "2023-07-30",
+   "time": "01:04",
+   "dateBasis": "modified",
+   "cc": "NL",
+   "city": "Amsterdam",
+   "placeBasis": "neighbors",
+   "caption": "Mirror, outfit, questionable lighting."
+  },
+  {
+   "src": "amsterdam-koln/d5089f97fd5545dfb13e36925e20ce57.MOV",
+   "n": 15,
+   "kind": "video",
+   "date": "2023-07-31",
+   "time": "19:44",
+   "dateBasis": "modified",
+   "cc": "DE",
+   "city": "Cologne",
+   "placeBasis": "visual",
+   "caption": "You really can’t escape that cathedral."
+  },
+  {
+   "src": "belgrade-pristina_15-23july2026/BC767BB1-19F9-4B48-B3FF-874ADBED2A91.MP4",
+   "n": 16,
+   "kind": "video",
+   "date": "2026-07-16",
+   "time": "18:17",
+   "dateBasis": "quicktime",
+   "cc": "RS",
+   "city": "Belgrade",
+   "placeBasis": "visual",
+   "taken": "2026-07-16T18:17:42+02:00",
+   "offset": "+02:00"
+  },
+  {
+   "src": "belgrade-pristina_15-23july2026/IMG_5587.jpeg",
+   "n": 17,
+   "kind": "photo",
+   "date": "2026-07-19",
+   "time": "01:30",
+   "dateBasis": "exif",
+   "cc": "RS",
+   "city": "Belgrade",
+   "placeBasis": "gps",
+   "taken": "2026-07-19T01:30:03+02:00",
+   "offset": "+02:00",
+   "gps": [
+    44.79109,
+    20.51275
+   ],
+   "caption": "Past one in the morning and still out."
+  },
+  {
+   "src": "belgrade-pristina_15-23july2026/A30B360B-A0DF-4B6E-A496-3B83B09D0578.JPG",
+   "n": 18,
+   "kind": "photo",
+   "date": "2026-07-21",
+   "time": "20:00",
+   "dateBasis": "exif",
+   "cc": "XK",
+   "city": "Pristina",
+   "placeBasis": "neighbors",
+   "taken": "2026-07-21T20:00:32+02:00",
+   "offset": "+02:00",
+   "caption": "A tray of burger and fries, and one very red can."
+  },
+  {
+   "src": "belgrade-pristina_15-23july2026/1883EB1E-AE95-4386-8A1F-F263406DA8E7.JPG",
+   "n": 19,
+   "kind": "photo",
+   "date": "2026-07-23",
+   "time": "03:57",
+   "dateBasis": "exif",
+   "cc": "TR",
+   "city": null,
+   "placeBasis": "offset",
+   "taken": "2026-07-23T03:57:54+03:00",
+   "offset": "+03:00",
+   "caption": "Souvenirs from the two stops: one Belgrade magnet, one Kosovo magnet."
+  },
+  {
+   "src": "belgrade-pristina_15-23july2026/IMG_5537.JPG",
+   "n": 20,
+   "kind": "photo",
+   "date": "2026-07-16",
+   "time": "19:53",
+   "dateBasis": "modified",
+   "cc": "RS",
+   "city": "Belgrade",
+   "placeBasis": "gps",
+   "gps": [
+    44.80292,
+    20.46512
+   ]
+  },
+  {
+   "src": "belgrade-pristina_15-23july2026/IMG_5539.JPG",
+   "n": 21,
+   "kind": "photo",
+   "date": "2026-07-16",
+   "time": "20:06",
+   "dateBasis": "modified",
+   "cc": "RS",
+   "city": "Belgrade",
+   "placeBasis": "visual",
+   "caption": "The beer list: all I can read is the prices."
+  },
+  {
+   "src": "belgrade-pristina_15-23july2026/5889E8A3-CC61-40AF-8A52-24E551248427.JPG",
+   "n": 22,
+   "kind": "photo",
+   "date": "2026-07-16",
+   "time": "22:30",
+   "dateBasis": "inferred",
+   "cc": "RS",
+   "city": "Belgrade",
+   "placeBasis": "neighbors"
+  },
+  {
+   "src": "belgrade-pristina_15-23july2026/7DADD6CA-4978-4351-830E-A1D6853D5041.JPG",
+   "n": 23,
+   "kind": "photo",
+   "date": "2026-07-16",
+   "time": "22:40",
+   "dateBasis": "inferred",
+   "cc": "RS",
+   "city": "Belgrade",
+   "placeBasis": "neighbors"
+  },
+  {
+   "src": "belgrade-pristina_15-23july2026/B8E33C20-10F4-4B51-9A92-6CE65293DD72.JPG",
+   "n": 24,
+   "kind": "photo",
+   "date": "2026-07-16",
+   "time": "22:50",
+   "dateBasis": "inferred",
+   "cc": "RS",
+   "city": "Belgrade",
+   "placeBasis": "neighbors"
+  },
+  {
+   "src": "belgrade-pristina_15-23july2026/IMG_5554.JPG",
+   "n": 25,
+   "kind": "photo",
+   "date": "2026-07-17",
+   "time": "20:31",
+   "dateBasis": "modified",
+   "cc": "RS",
+   "city": "Belgrade",
+   "placeBasis": "gps",
+   "gps": [
+    44.82857,
+    20.47218
+   ],
+   "caption": "The silos by the river are covered in murals. There were loungers underneath, of course."
+  },
+  {
+   "src": "belgrade-pristina_15-23july2026/BED71B40-6C02-4453-AFBE-BE1D00CB3895.MP4",
+   "n": 26,
+   "kind": "video",
+   "date": "2026-07-19",
+   "time": "00:20",
+   "dateBasis": "modified",
+   "cc": "RS",
+   "city": "Belgrade",
+   "placeBasis": "neighbors",
+   "caption": "Red lights and smoke somewhere in Belgrade."
+  },
+  {
+   "src": "belgrade-pristina_15-23july2026/0F377AF4-F3AF-4979-9B98-BE8977C093E5.MP4",
+   "n": 27,
+   "kind": "video",
+   "date": "2026-07-20",
+   "time": "14:41",
+   "dateBasis": "modified",
+   "cc": "RS",
+   "city": "Belgrade",
+   "placeBasis": "gps",
+   "gps": [
+    44.8218,
+    20.4487
+   ],
+   "caption": "The river from the water’s edge, upside down in my camera roll."
+  },
+  {
+   "src": "belgrade-pristina_15-23july2026/971851A7-4348-4350-91B2-4EA62A774E43.MP4",
+   "n": 28,
+   "kind": "video",
+   "date": "2026-07-20",
+   "time": "14:50",
+   "dateBasis": "modified",
+   "cc": "RS",
+   "city": "Belgrade",
+   "placeBasis": "visual",
+   "caption": "The Victor monument, standing on top of the fortress."
+  },
+  {
+   "src": "belgrade-pristina_15-23july2026/C636967E-1D16-47F0-B850-688078BED3D7.MP4",
+   "n": 29,
+   "kind": "video",
+   "date": "2026-07-20",
+   "time": "15:08",
+   "dateBasis": "modified",
+   "cc": "RS",
+   "city": "Belgrade",
+   "placeBasis": "gps",
+   "gps": [
+    44.8246,
+    20.4499
+   ],
+   "caption": "Where the rivers meet, seen from the fortress."
+  },
+  {
+   "src": "belgrade-pristina_15-23july2026/IMG_5648.JPG",
+   "n": 30,
+   "kind": "photo",
+   "date": "2026-07-20",
+   "time": "15:14",
+   "dateBasis": "modified",
+   "cc": "RS",
+   "city": "Belgrade",
+   "placeBasis": "gps",
+   "gps": [
+    44.82525,
+    20.45171
+   ]
+  },
+  {
+   "src": "belgrade-pristina_15-23july2026/IMG_5658.JPG",
+   "n": 31,
+   "kind": "photo",
+   "date": "2026-07-21",
+   "time": "20:25",
+   "dateBasis": "modified",
+   "cc": "XK",
+   "city": "Pristina",
+   "placeBasis": "gps",
+   "gps": [
+    42.6554,
+    21.15948
+   ],
+   "caption": "The cathedral lit up as the evening came in."
+  },
+  {
+   "src": "belgrade-pristina_15-23july2026/IMG_5662.JPG",
+   "n": 32,
+   "kind": "photo",
+   "date": "2026-07-21",
+   "time": "21:00",
+   "dateBasis": "modified",
+   "cc": "XK",
+   "city": "Pristina",
+   "placeBasis": "gps",
+   "gps": [
+    42.66338,
+    21.16368
+   ]
+  },
+  {
+   "src": "berlin-prague-paris/74C5BC2D-6CF6-489D-A699-37008AE5EAE7.MP4",
+   "n": 33,
+   "kind": "video",
+   "date": "2025-09-09",
+   "time": "16:17",
+   "dateBasis": "quicktime",
+   "cc": "CZ",
+   "city": "Prague",
+   "placeBasis": "neighbors",
+   "taken": "2025-09-09T16:17:49+02:00",
+   "offset": "+02:00"
+  },
+  {
+   "src": "berlin-prague-paris/AA0699AE-354E-42C6-834E-A8B8A00A3151.JPG",
+   "n": 34,
+   "kind": "photo",
+   "date": "2025-09-09",
+   "time": "17:34",
+   "dateBasis": "exif",
+   "cc": "CZ",
+   "city": "Prague",
+   "placeBasis": "neighbors",
+   "taken": "2025-09-09T17:34:44+02:00",
+   "offset": "+02:00",
+   "caption": "First thing I bought: a Prague magnet for the fridge collection."
+  },
+  {
+   "src": "berlin-prague-paris/IMG_3301.jpeg",
+   "n": 35,
+   "kind": "photo",
+   "date": "2025-09-11",
+   "time": "18:56",
+   "dateBasis": "exif",
+   "cc": "DE",
+   "city": "Berlin",
+   "placeBasis": "gps",
+   "taken": "2025-09-11T18:56:36+02:00",
+   "offset": "+02:00",
+   "gps": [
+    52.49663,
+    13.41923
+   ],
+   "caption": "A small still life with three cans on the cobblestones."
+  },
+  {
+   "src": "berlin-prague-paris/IMG_3335.jpeg",
+   "n": 36,
+   "kind": "photo",
+   "date": "2025-09-12",
+   "time": "18:11",
+   "dateBasis": "exif",
+   "cc": "DE",
+   "city": "Berlin",
+   "placeBasis": "gps",
+   "taken": "2025-09-12T18:11:58+02:00",
+   "offset": "+02:00",
+   "gps": [
+    52.49353,
+    13.3881
+   ],
+   "caption": "The kebab shop where I waited for the famous döner."
+  },
+  {
+   "src": "berlin-prague-paris/28300226-887C-46B5-AFA8-39B2D105BCF3.JPG",
+   "n": 37,
+   "kind": "photo",
+   "date": "2025-09-13",
+   "time": "19:09",
+   "dateBasis": "exif",
+   "cc": "DE",
+   "city": "Berlin",
+   "placeBasis": "neighbors",
+   "taken": "2025-09-13T19:09:12+02:00",
+   "offset": "+02:00",
+   "caption": "The Germany magnet, with the Brandenburg Gate and a cuckoo clock."
+  },
+  {
+   "src": "berlin-prague-paris/12A06D9A-2477-402F-B68A-86364E5C1B3E.JPG",
+   "n": 38,
+   "kind": "photo",
+   "date": "2025-09-14",
+   "time": "14:49",
+   "dateBasis": "exif",
+   "cc": "FR",
+   "city": "Paris",
+   "placeBasis": "neighbors",
+   "taken": "2025-09-14T14:49:41+02:00",
+   "offset": "+02:00",
+   "caption": "A flat white in a blue cup."
+  },
+  {
+   "src": "berlin-prague-paris/IMG_3414.jpeg",
+   "n": 39,
+   "kind": "photo",
+   "date": "2025-09-14",
+   "time": "15:01",
+   "dateBasis": "exif",
+   "cc": "FR",
+   "city": "Paris",
+   "placeBasis": "gps",
+   "taken": "2025-09-14T15:01:16+02:00",
+   "offset": "+02:00",
+   "gps": [
+    48.85632,
+    2.30228
+   ],
+   "caption": "The Paris magnet wall. I took a few too many pictures of it."
+  },
+  {
+   "src": "berlin-prague-paris/5B765238-864B-4476-B5A6-AA84C04C7DA2.JPG",
+   "n": 40,
+   "kind": "photo",
+   "date": "2025-09-14",
+   "time": "15:34",
+   "dateBasis": "exif",
+   "cc": "FR",
+   "city": "Paris",
+   "placeBasis": "neighbors",
+   "taken": "2025-09-14T15:34:26+02:00",
+   "offset": "+02:00",
+   "caption": "Baguette sandwich with a lot of tomato."
+  },
+  {
+   "src": "berlin-prague-paris/9DD0916F-C085-4636-AAD0-E755EE62759C.JPG",
+   "n": 41,
+   "kind": "photo",
+   "date": "2025-09-14",
+   "time": "19:25",
+   "dateBasis": "exif",
+   "cc": "FR",
+   "city": "Paris",
+   "placeBasis": "neighbors",
+   "taken": "2025-09-14T19:25:00+02:00",
+   "offset": "+02:00",
+   "caption": "Back at an airport again."
+  },
+  {
+   "src": "berlin-prague-paris/1347D135-A608-4430-9FE6-A919511383B6.MP4",
+   "n": 42,
+   "kind": "video",
+   "date": "2025-09-14",
+   "time": "22:17",
+   "dateBasis": "quicktime",
+   "cc": "FR",
+   "city": "Paris",
+   "placeBasis": "neighbors",
+   "taken": "2025-09-14T22:17:57+02:00",
+   "offset": "+02:00",
+   "caption": "Fog, lights and the airport window."
+  },
+  {
+   "src": "berlin-prague-paris/IMG_3270.JPG",
+   "n": 43,
+   "kind": "photo",
+   "date": "2025-09-09",
+   "time": "17:26",
+   "dateBasis": "modified",
+   "cc": "CZ",
+   "city": "Prague",
+   "placeBasis": "gps",
+   "gps": [
+    50.08528,
+    14.42132
+   ]
+  },
+  {
+   "src": "berlin-prague-paris/IMG_3274.JPG",
+   "n": 44,
+   "kind": "photo",
+   "date": "2025-09-09",
+   "time": "17:44",
+   "dateBasis": "modified",
+   "cc": "CZ",
+   "city": "Prague",
+   "placeBasis": "gps",
+   "gps": [
+    50.08701,
+    14.4275
+   ],
+   "caption": "The Powder Tower, dark and gothic."
+  },
+  {
+   "src": "berlin-prague-paris/4C9FC60A-40BA-4F58-AE2F-07D54731A647.MP4",
+   "n": 45,
+   "kind": "video",
+   "date": "2025-09-09",
+   "time": "18:49",
+   "dateBasis": "modified",
+   "cc": "CZ",
+   "city": "Prague",
+   "placeBasis": "gps",
+   "gps": [
+    50.0795,
+    14.43
+   ]
+  },
+  {
+   "src": "berlin-prague-paris/IMG_3284.JPG",
+   "n": 46,
+   "kind": "photo",
+   "date": "2025-09-10",
+   "time": "09:38",
+   "dateBasis": "modified",
+   "cc": "CZ",
+   "city": "Prague",
+   "placeBasis": "gps",
+   "gps": [
+    50.08723,
+    14.42588
+   ],
+   "caption": "A vintage car parked on the cobblestones, as if that was normal."
+  },
+  {
+   "src": "berlin-prague-paris/IMG_3286.JPG",
+   "n": 47,
+   "kind": "photo",
+   "date": "2025-09-10",
+   "time": "10:18",
+   "dateBasis": "modified",
+   "cc": "CZ",
+   "city": "Prague",
+   "placeBasis": "gps",
+   "gps": [
+    50.08163,
+    14.42093
+   ],
+   "caption": "A giant head made of metal slices. Franz Kafka, apparently."
+  },
+  {
+   "src": "berlin-prague-paris/C96B0D50-18F6-452E-AF77-B797F2D25D6F.MP4",
+   "n": 48,
+   "kind": "video",
+   "date": "2025-09-10",
+   "time": "19:50",
+   "dateBasis": "modified",
+   "cc": "DE",
+   "city": "Berlin",
+   "placeBasis": "gps",
+   "gps": [
+    52.4975,
+    13.4314
+   ],
+   "merge": "content/2025-09-06--00-1.mp4"
+  },
+  {
+   "src": "berlin-prague-paris/78CB7E30-8A9F-4585-AC96-161ED4422197.MP4",
+   "n": 49,
+   "kind": "video",
+   "date": "2025-09-10",
+   "time": "22:47",
+   "dateBasis": "modified",
+   "cc": "DE",
+   "city": "Berlin",
+   "placeBasis": "gps",
+   "gps": [
+    52.4986,
+    13.4313
+   ],
+   "caption": "Night selfie, a bit of green light and a chain."
+  },
+  {
+   "src": "berlin-prague-paris/0D08FBFD-12AA-45A7-AE81-8CA1C190ECFE.MP4",
+   "n": 50,
+   "kind": "video",
+   "date": "2025-09-11",
+   "time": "03:30",
+   "dateBasis": "modified",
+   "cc": "DE",
+   "city": "Berlin",
+   "placeBasis": "gps",
+   "gps": [
+    52.507,
+    13.4508
+   ]
+  },
+  {
+   "src": "berlin-prague-paris/32c0bf65a9bf47e9b68cb6647d50e395.MOV",
+   "n": 51,
+   "kind": "video",
+   "date": "2025-09-11",
+   "time": "06:05",
+   "dateBasis": "modified",
+   "cc": "DE",
+   "city": "Berlin",
+   "placeBasis": "neighbors",
+   "caption": "Brick arches at 6 in the morning."
+  },
+  {
+   "src": "berlin-prague-paris/IMG_3323.JPG",
+   "n": 52,
+   "kind": "photo",
+   "date": "2025-09-12",
+   "time": "00:06",
+   "dateBasis": "modified",
+   "cc": "DE",
+   "city": "Berlin",
+   "placeBasis": "gps",
+   "gps": [
+    52.51082,
+    13.44262
+   ]
+  },
+  {
+   "src": "berlin-prague-paris/9FC2830C-C819-4C26-9323-C0D416109889.MP4",
+   "n": 53,
+   "kind": "video",
+   "date": "2025-09-12",
+   "time": "00:46",
+   "dateBasis": "modified",
+   "cc": "DE",
+   "city": "Berlin",
+   "placeBasis": "gps",
+   "gps": [
+    52.5077,
+    13.4545
+   ],
+   "caption": "Neon in the club, drawn in yellow."
+  },
+  {
+   "src": "berlin-prague-paris/IMG_3330.JPG",
+   "n": 54,
+   "kind": "photo",
+   "date": "2025-09-12",
+   "time": "17:25",
+   "dateBasis": "modified",
+   "cc": "DE",
+   "city": "Berlin",
+   "placeBasis": "gps",
+   "gps": [
+    52.49779,
+    13.3893
+   ]
+  },
+  {
+   "src": "berlin-prague-paris/IMG_3384.JPG",
+   "n": 55,
+   "kind": "photo",
+   "date": "2025-09-13",
+   "time": "19:54",
+   "dateBasis": "modified",
+   "cc": "DE",
+   "city": "Berlin",
+   "placeBasis": "gps",
+   "gps": [
+    52.5368,
+    13.39238
+   ]
+  },
+  {
+   "src": "berlin-prague-paris/IMG_3388.JPG",
+   "n": 56,
+   "kind": "photo",
+   "date": "2025-09-13",
+   "time": "20:21",
+   "dateBasis": "modified",
+   "cc": "DE",
+   "city": "Berlin",
+   "placeBasis": "gps",
+   "gps": [
+    52.51633,
+    13.37907
+   ],
+   "caption": "The Brandenburg Gate at night."
+  },
+  {
+   "src": "berlin-prague-paris/IMG_3402.JPG",
+   "n": 57,
+   "kind": "photo",
+   "date": "2025-09-14",
+   "time": "14:05",
+   "dateBasis": "modified",
+   "cc": "FR",
+   "city": "Paris",
+   "placeBasis": "gps",
+   "gps": [
+    48.85309,
+    2.29326
+   ]
+  },
+  {
+   "src": "berlin-prague-paris/IMG_3405.JPG",
+   "n": 58,
+   "kind": "photo",
+   "date": "2025-09-14",
+   "time": "14:15",
+   "dateBasis": "modified",
+   "cc": "FR",
+   "city": "Paris",
+   "placeBasis": "gps",
+   "gps": [
+    48.85536,
+    2.29885
+   ]
+  },
+  {
+   "src": "berlin-prague-paris/0235ED12-D8C7-4C8C-A041-17E188176E04.MP4",
+   "n": 59,
+   "kind": "video",
+   "date": "2025-09-14",
+   "time": "14:20",
+   "dateBasis": "modified",
+   "cc": "FR",
+   "city": "Paris",
+   "placeBasis": "gps",
+   "gps": [
+    48.8546,
+    2.2998
+   ]
+  },
+  {
+   "src": "berlin-prague-paris/IMG_3421.JPG",
+   "n": 60,
+   "kind": "photo",
+   "date": "2025-09-14",
+   "time": "15:31",
+   "dateBasis": "modified",
+   "cc": "FR",
+   "city": "Paris",
+   "placeBasis": "gps",
+   "gps": [
+    48.85381,
+    2.30223
+   ],
+   "caption": "Eiffel Tower, croissant. Obviously."
+  },
+  {
+   "src": "berlin-prague-paris/C56E4B25-94DB-4A76-A2F2-AFCE5D08B31F.MP4",
+   "n": 61,
+   "kind": "video",
+   "date": "2025-09-10",
+   "time": "10:40",
+   "dateBasis": "inferred",
+   "cc": "CZ",
+   "city": "Prague",
+   "placeBasis": "gps",
+   "gps": [
+    50.0822,
+    14.4263
+   ],
+   "caption": "Wenceslas Square in the daylight."
+  },
+  {
+   "src": "istanbul/27765A64-2B2E-4AEE-B152-F727E8584CC7.MP4",
+   "n": 62,
+   "kind": "video",
+   "date": "2024-03-02",
+   "time": "20:16",
+   "dateBasis": "quicktime",
+   "cc": "TR",
+   "city": "Istanbul",
+   "placeBasis": "folder",
+   "taken": "2024-03-02T20:16:12+03:00",
+   "offset": "+03:00",
+   "merge": "content/2024-04-10--00.mp4"
+  },
+  {
+   "src": "istanbul/IMG_1343.MOV",
+   "n": 63,
+   "kind": "video",
+   "date": "2024-03-08",
+   "time": "23:09",
+   "dateBasis": "quicktime",
+   "cc": "TR",
+   "city": "Istanbul",
+   "placeBasis": "gps",
+   "taken": "2024-03-08T23:09:00+03:00",
+   "offset": "+03:00",
+   "gps": [
+    40.9867,
+    29.0266
+   ],
+   "caption": "A DJ set under a teal glow."
+  },
+  {
+   "src": "istanbul/IMG_1388.MOV",
+   "n": 64,
+   "kind": "video",
+   "date": "2024-03-17",
+   "time": "19:59",
+   "dateBasis": "quicktime",
+   "cc": "TR",
+   "city": "Istanbul",
+   "placeBasis": "gps",
+   "taken": "2024-03-17T19:59:15+03:00",
+   "offset": "+03:00",
+   "gps": [
+    41.0248,
+    28.9746
+   ],
+   "caption": "The city, all lights, from up high."
+  },
+  {
+   "src": "istanbul/IMG_1393.MOV",
+   "n": 65,
+   "kind": "video",
+   "date": "2024-03-17",
+   "time": "20:49",
+   "dateBasis": "quicktime",
+   "cc": "TR",
+   "city": "Istanbul",
+   "placeBasis": "gps",
+   "taken": "2024-03-17T20:49:48+03:00",
+   "offset": "+03:00",
+   "gps": [
+    41.0242,
+    28.968
+   ],
+   "caption": "Lopi came along for the view."
+  },
+  {
+   "src": "istanbul/IMG_1585.MOV",
+   "n": 66,
+   "kind": "video",
+   "date": "2024-06-04",
+   "time": "17:46",
+   "dateBasis": "quicktime",
+   "cc": "TR",
+   "city": "Istanbul",
+   "placeBasis": "gps",
+   "taken": "2024-06-04T17:46:15+03:00",
+   "offset": "+03:00",
+   "gps": [
+    40.9894,
+    29.0289
+   ],
+   "caption": "Sunglasses that look like they belong in a sci-fi film."
+  },
+  {
+   "src": "istanbul/IMG_5483.jpeg",
+   "n": 67,
+   "kind": "photo",
+   "date": "2026-06-25",
+   "time": "21:37",
+   "dateBasis": "exif",
+   "cc": "TR",
+   "city": "Istanbul",
+   "placeBasis": "gps",
+   "taken": "2026-06-25T21:37:31+03:00",
+   "offset": "+03:00",
+   "gps": [
+    41.04798,
+    29.00217
+   ],
+   "caption": "The whole group squeezed into one picture in a café with a glowing sign."
+  },
+  {
+   "src": "istanbul/IMG_1148.JPG",
+   "n": 68,
+   "kind": "photo",
+   "date": "2024-02-11",
+   "time": "19:06",
+   "dateBasis": "modified",
+   "cc": "TR",
+   "city": "Istanbul",
+   "placeBasis": "folder",
+   "caption": "Fitting-room mirror, checkered shirt. Verdict pending."
+  },
+  {
+   "src": "istanbul/BB489F70-C086-4B5C-AC66-CC8FA094ADBE.MP4",
+   "n": 69,
+   "kind": "video",
+   "date": "2024-02-12",
+   "time": "15:38",
+   "dateBasis": "modified",
+   "cc": "TR",
+   "city": "Istanbul",
+   "placeBasis": "folder",
+   "caption": "Quick walk, quick video."
+  },
+  {
+   "src": "istanbul/cde2d0a07af042dea915b88f44e56e1a.MOV",
+   "n": 70,
+   "kind": "video",
+   "date": "2024-06-08",
+   "time": "21:22",
+   "dateBasis": "modified",
+   "cc": "TR",
+   "city": "Istanbul",
+   "placeBasis": "folder",
+   "caption": "The dance floor, crowded and loud."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/DFD6D5B5-73AB-47C7-AD69-5EB3BF026FD1.JPG",
+   "n": 71,
+   "kind": "photo",
+   "date": "2024-09-16",
+   "time": "07:27",
+   "dateBasis": "exif",
+   "cc": "AT",
+   "city": null,
+   "placeBasis": "neighbors",
+   "taken": "2024-09-16T07:27:58+03:00",
+   "offset": "+03:00",
+   "caption": "Euro notes. I stared at them for a bit."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_1884.MOV",
+   "n": 72,
+   "kind": "video",
+   "date": "2024-09-16",
+   "time": "14:04",
+   "dateBasis": "quicktime",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "gps",
+   "taken": "2024-09-16T14:04:06+02:00",
+   "offset": "+02:00",
+   "gps": [
+    48.1662,
+    16.4155
+   ],
+   "caption": "Lopi, looking out of the train window."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/D5997B10-4CAD-409C-9FC0-32B7C2ED64DE.MP4",
+   "n": 73,
+   "kind": "video",
+   "date": "2024-09-16",
+   "time": "14:16",
+   "dateBasis": "quicktime",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "neighbors",
+   "taken": "2024-09-16T14:16:43+02:00",
+   "offset": "+02:00",
+   "caption": "Red hoodie, rainy street."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_1888.MOV",
+   "n": 74,
+   "kind": "video",
+   "date": "2024-09-16",
+   "time": "14:45",
+   "dateBasis": "quicktime",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "gps",
+   "taken": "2024-09-16T14:45:07+02:00",
+   "offset": "+02:00",
+   "gps": [
+    48.2018,
+    16.3743
+   ],
+   "caption": "Selfie with an umbrella."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/32322632-7E7F-4908-A351-84CC36C1CCE6.JPG",
+   "n": 75,
+   "kind": "photo",
+   "date": "2024-09-16",
+   "time": "18:48",
+   "dateBasis": "exif",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "neighbors",
+   "taken": "2024-09-16T18:48:50+02:00",
+   "offset": "+02:00",
+   "caption": "A croissant and an orange drink for the road."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/0ECFA3C5-E04F-4190-8ECB-625E36636213.JPG",
+   "n": 76,
+   "kind": "photo",
+   "date": "2024-09-16",
+   "time": "18:57",
+   "dateBasis": "exif",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "neighbors",
+   "taken": "2024-09-16T18:57:17+02:00",
+   "offset": "+02:00"
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/16FCCC3D-355C-4909-A564-7B30C0F26DF7.MP4",
+   "n": 77,
+   "kind": "video",
+   "date": "2024-09-16",
+   "time": "19:21",
+   "dateBasis": "quicktime",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "neighbors",
+   "taken": "2024-09-16T19:21:08+02:00",
+   "offset": "+02:00"
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_1897.jpeg",
+   "n": 78,
+   "kind": "photo",
+   "date": "2024-09-16",
+   "time": "19:26",
+   "dateBasis": "exif",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "gps",
+   "taken": "2024-09-16T19:26:07+02:00",
+   "offset": "+02:00",
+   "gps": [
+    48.19775,
+    16.34866
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/56CB80AA-6A2A-4400-88AB-E177956A3625.JPG",
+   "n": 79,
+   "kind": "photo",
+   "date": "2024-09-16",
+   "time": "19:58",
+   "dateBasis": "exif",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "neighbors",
+   "taken": "2024-09-16T19:58:57+02:00",
+   "offset": "+02:00"
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/80BB070F-265C-4352-B085-DED9694DC381.MP4",
+   "n": 80,
+   "kind": "video",
+   "date": "2024-09-16",
+   "time": "20:06",
+   "dateBasis": "quicktime",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "gps",
+   "taken": "2024-09-16T20:06:23+02:00",
+   "offset": "+02:00",
+   "gps": [
+    48.2059,
+    16.3689
+   ],
+   "caption": "Night selfie, red hoodie."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/89C772D2-0C65-4FEA-9ACF-D0990DD7C987.JPG",
+   "n": 81,
+   "kind": "photo",
+   "date": "2024-09-16",
+   "time": "20:24",
+   "dateBasis": "exif",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "neighbors",
+   "taken": "2024-09-16T20:24:19+02:00",
+   "offset": "+02:00",
+   "caption": "The palace lit up at night, sideways in my camera roll."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_1913.jpeg",
+   "n": 82,
+   "kind": "photo",
+   "date": "2024-09-16",
+   "time": "20:41",
+   "dateBasis": "exif",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "gps",
+   "taken": "2024-09-16T20:41:08+02:00",
+   "offset": "+02:00",
+   "gps": [
+    48.20656,
+    16.36398
+   ],
+   "caption": "A selfie in front of the palace."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/CADFECF0-3AD3-4A77-A528-3B36E81AF5D4.JPG",
+   "n": 83,
+   "kind": "photo",
+   "date": "2024-09-16",
+   "time": "20:46",
+   "dateBasis": "exif",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "neighbors",
+   "taken": "2024-09-16T20:46:54+02:00",
+   "offset": "+02:00",
+   "merge": "content/2024-09-17--00.webp"
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/D59C724C-8BA7-4201-84C6-402D5CFF850B.JPG",
+   "n": 84,
+   "kind": "photo",
+   "date": "2024-09-17",
+   "time": "10:33",
+   "dateBasis": "exif",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "neighbors",
+   "taken": "2024-09-17T10:33:48+02:00",
+   "offset": "+02:00",
+   "caption": "Breakfast on a wooden bench."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/e38721bbba294abea9b4c48b102e0634.MOV",
+   "n": 85,
+   "kind": "video",
+   "date": "2024-09-17",
+   "time": "10:57",
+   "dateBasis": "quicktime",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "neighbors",
+   "taken": "2024-09-17T10:57:14+02:00",
+   "offset": "+02:00",
+   "merge": "content/2024-09-17--02.mp4"
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/C148FC1F-D14C-42EA-81D1-94055BF0078D.MP4",
+   "n": 86,
+   "kind": "video",
+   "date": "2024-09-17",
+   "time": "11:02",
+   "dateBasis": "quicktime",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "neighbors",
+   "taken": "2024-09-17T11:02:45+02:00",
+   "offset": "+02:00"
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_1934.MOV",
+   "n": 87,
+   "kind": "video",
+   "date": "2024-09-17",
+   "time": "11:37",
+   "dateBasis": "quicktime",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "gps",
+   "taken": "2024-09-17T11:37:08+02:00",
+   "offset": "+02:00",
+   "gps": [
+    48.2146,
+    16.3572
+   ],
+   "caption": "Checking prices on the supermarket shelves, as one does."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_1936.mov",
+   "n": 88,
+   "kind": "video",
+   "date": "2024-09-17",
+   "time": "12:43",
+   "dateBasis": "quicktime",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "gps",
+   "taken": "2024-09-17T12:43:46+02:00",
+   "offset": "+02:00",
+   "gps": [
+    48.2157,
+    16.3525
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_1941.jpeg",
+   "n": 89,
+   "kind": "photo",
+   "date": "2024-09-17",
+   "time": "14:59",
+   "dateBasis": "exif",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "gps",
+   "taken": "2024-09-17T14:59:16+02:00",
+   "offset": "+02:00",
+   "gps": [
+    48.21528,
+    16.35988
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_1944.jpeg",
+   "n": 90,
+   "kind": "photo",
+   "date": "2024-09-17",
+   "time": "15:00",
+   "dateBasis": "exif",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "gps",
+   "taken": "2024-09-17T15:00:36+02:00",
+   "offset": "+02:00",
+   "gps": [
+    48.21542,
+    16.35914
+   ],
+   "caption": "Inside: so tall it hurts."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_1956.jpeg",
+   "n": 91,
+   "kind": "photo",
+   "date": "2024-09-17",
+   "time": "15:29",
+   "dateBasis": "exif",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "gps",
+   "taken": "2024-09-17T15:29:25+02:00",
+   "offset": "+02:00",
+   "gps": [
+    48.20858,
+    16.37308
+   ],
+   "caption": "The altarpiece, all gold and tiny figures."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/13F11544-771E-4C61-895E-4700E1049B6D.MOV",
+   "n": 92,
+   "kind": "video",
+   "date": "2024-09-17",
+   "time": "15:36",
+   "dateBasis": "quicktime",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "gps",
+   "taken": "2024-09-17T15:36:03+02:00",
+   "offset": "+02:00",
+   "gps": [
+    48.2084,
+    16.372
+   ],
+   "caption": "The cathedral from the square."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_1978.jpeg",
+   "n": 93,
+   "kind": "photo",
+   "date": "2024-09-17",
+   "time": "16:39",
+   "dateBasis": "exif",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "gps",
+   "taken": "2024-09-17T16:39:53+02:00",
+   "offset": "+02:00",
+   "gps": [
+    48.21519,
+    16.40049
+   ],
+   "caption": "A building that looks like it came out of a children’s book."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_1979.jpeg",
+   "n": 94,
+   "kind": "photo",
+   "date": "2024-09-17",
+   "time": "16:56",
+   "dateBasis": "exif",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "gps",
+   "taken": "2024-09-17T16:56:37+02:00",
+   "offset": "+02:00",
+   "gps": [
+    48.21406,
+    16.40147
+   ],
+   "caption": "A schnitzel as big as the plate, with a beer."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_1982.jpeg",
+   "n": 95,
+   "kind": "photo",
+   "date": "2024-09-17",
+   "time": "19:09",
+   "dateBasis": "exif",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "gps",
+   "taken": "2024-09-17T19:09:24+02:00",
+   "offset": "+02:00",
+   "gps": [
+    48.21224,
+    16.36891
+   ],
+   "caption": "A cosy bar with a wall of books."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_1984.jpeg",
+   "n": 96,
+   "kind": "photo",
+   "date": "2024-09-17",
+   "time": "19:41",
+   "dateBasis": "exif",
+   "cc": "AT",
+   "city": "Vienna",
+   "placeBasis": "gps",
+   "taken": "2024-09-17T19:41:00+02:00",
+   "offset": "+02:00",
+   "gps": [
+    48.21225,
+    16.36891
+   ],
+   "caption": "Dim, candlelit and very Vienna."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_1996.jpeg",
+   "n": 97,
+   "kind": "photo",
+   "date": "2024-09-18",
+   "time": "10:37",
+   "dateBasis": "exif",
+   "cc": "AL",
+   "city": "Tirana",
+   "placeBasis": "gps",
+   "taken": "2024-09-18T10:37:30+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.33022,
+    19.82448
+   ],
+   "caption": "Souvenir stalls under the glass roof, with flags all over."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2003.jpeg",
+   "n": 98,
+   "kind": "photo",
+   "date": "2024-09-18",
+   "time": "10:53",
+   "dateBasis": "exif",
+   "cc": "AL",
+   "city": "Tirana",
+   "placeBasis": "gps",
+   "taken": "2024-09-18T10:53:05+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.32788,
+    19.81876
+   ],
+   "caption": "Skanderbeg on his horse."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2007.jpeg",
+   "n": 99,
+   "kind": "photo",
+   "date": "2024-09-18",
+   "time": "10:55",
+   "dateBasis": "exif",
+   "cc": "AL",
+   "city": "Tirana",
+   "placeBasis": "gps",
+   "taken": "2024-09-18T10:55:23+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.32875,
+    19.81756
+   ],
+   "caption": "The big mosaic on the museum, with beanbags scattered below."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2008.mov",
+   "n": 100,
+   "kind": "video",
+   "date": "2024-09-18",
+   "time": "12:33",
+   "dateBasis": "quicktime",
+   "cc": "AL",
+   "city": "Tirana",
+   "placeBasis": "gps",
+   "taken": "2024-09-18T12:33:58+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.3304,
+    19.8141
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2011.jpeg",
+   "n": 101,
+   "kind": "photo",
+   "date": "2024-09-18",
+   "time": "17:36",
+   "dateBasis": "exif",
+   "cc": "AL",
+   "city": "Tirana",
+   "placeBasis": "gps",
+   "taken": "2024-09-18T17:36:26+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.32802,
+    19.81063
+   ],
+   "caption": "A hot bowl of something delicious, with bread on the side."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2012.mov",
+   "n": 102,
+   "kind": "video",
+   "date": "2024-09-18",
+   "time": "17:43",
+   "dateBasis": "quicktime",
+   "cc": "AL",
+   "city": "Tirana",
+   "placeBasis": "gps",
+   "taken": "2024-09-18T17:43:47+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.3281,
+    19.811
+   ],
+   "caption": "A very white, very close-up napkin."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2013.jpeg",
+   "n": 103,
+   "kind": "photo",
+   "date": "2024-09-18",
+   "time": "18:21",
+   "dateBasis": "exif",
+   "cc": "AL",
+   "city": "Tirana",
+   "placeBasis": "gps",
+   "taken": "2024-09-18T18:21:03+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.32752,
+    19.82169
+   ],
+   "caption": "The casino, in all its glowing purple."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2018.mov",
+   "n": 104,
+   "kind": "video",
+   "date": "2024-09-18",
+   "time": "18:39",
+   "dateBasis": "quicktime",
+   "cc": "AL",
+   "city": "Tirana",
+   "placeBasis": "gps",
+   "taken": "2024-09-18T18:39:33+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.3276,
+    19.8214
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/B308D1CA-6ED3-4408-A6D0-E3A9CB5BE424.JPG",
+   "n": 105,
+   "kind": "photo",
+   "date": "2024-09-20",
+   "time": "07:33",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Bari",
+   "placeBasis": "neighbors",
+   "taken": "2024-09-20T07:33:41+02:00",
+   "offset": "+02:00"
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2041.jpeg",
+   "n": 106,
+   "kind": "photo",
+   "date": "2024-09-20",
+   "time": "09:47",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Bari",
+   "placeBasis": "gps",
+   "taken": "2024-09-20T09:47:46+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.11859,
+    16.8702
+   ],
+   "caption": "A fountain, palm trees and a selfie."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2042.jpeg",
+   "n": 107,
+   "kind": "photo",
+   "date": "2024-09-20",
+   "time": "09:51",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Bari",
+   "placeBasis": "gps",
+   "taken": "2024-09-20T09:51:32+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.1199,
+    16.86915
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2049.jpeg",
+   "n": 108,
+   "kind": "photo",
+   "date": "2024-09-20",
+   "time": "10:17",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Bari",
+   "placeBasis": "gps",
+   "taken": "2024-09-20T10:17:32+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.12135,
+    16.87068
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2051.jpeg",
+   "n": 109,
+   "kind": "photo",
+   "date": "2024-09-20",
+   "time": "10:23",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Bari",
+   "placeBasis": "gps",
+   "taken": "2024-09-20T10:23:54+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.12281,
+    16.86961
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2056.jpeg",
+   "n": 110,
+   "kind": "photo",
+   "date": "2024-09-20",
+   "time": "12:43",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Bari",
+   "placeBasis": "gps",
+   "taken": "2024-09-20T12:43:27+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.12568,
+    16.86315
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2064.mov",
+   "n": 111,
+   "kind": "video",
+   "date": "2024-09-20",
+   "time": "18:49",
+   "dateBasis": "quicktime",
+   "cc": "IT",
+   "city": "Naples",
+   "placeBasis": "gps",
+   "taken": "2024-09-20T18:49:40+02:00",
+   "offset": "+02:00",
+   "gps": [
+    40.8498,
+    14.2634
+   ],
+   "caption": "The Pizzeria da Michele sign, and a very cheerful man at the edge of the frame."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2066.mov",
+   "n": 112,
+   "kind": "video",
+   "date": "2024-09-20",
+   "time": "19:02",
+   "dateBasis": "quicktime",
+   "cc": "IT",
+   "city": "Naples",
+   "placeBasis": "gps",
+   "taken": "2024-09-20T19:02:16+02:00",
+   "offset": "+02:00",
+   "gps": [
+    40.8499,
+    14.2633
+   ],
+   "caption": "The queue."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2070.mov",
+   "n": 113,
+   "kind": "video",
+   "date": "2024-09-20",
+   "time": "21:30",
+   "dateBasis": "quicktime",
+   "cc": "IT",
+   "city": "Naples",
+   "placeBasis": "gps",
+   "taken": "2024-09-20T21:30:34+02:00",
+   "offset": "+02:00",
+   "gps": [
+    40.8448,
+    14.2546
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2075.jpeg",
+   "n": 114,
+   "kind": "photo",
+   "date": "2024-09-21",
+   "time": "11:48",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Naples",
+   "placeBasis": "gps",
+   "taken": "2024-09-21T11:48:43+02:00",
+   "offset": "+02:00",
+   "gps": [
+    40.84683,
+    14.2675
+   ],
+   "caption": "A huge crucifix in a church niche."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2076.mov",
+   "n": 115,
+   "kind": "video",
+   "date": "2024-09-21",
+   "time": "11:50",
+   "dateBasis": "quicktime",
+   "cc": "IT",
+   "city": "Naples",
+   "placeBasis": "gps",
+   "taken": "2024-09-21T11:50:03+02:00",
+   "offset": "+02:00",
+   "gps": [
+    40.8469,
+    14.2677
+   ],
+   "caption": "A mass in a church with a red carpet."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/21955263-FED1-4B1B-8C00-9AB15A23F807.JPG",
+   "n": 116,
+   "kind": "photo",
+   "date": "2024-09-21",
+   "time": "12:22",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Naples",
+   "placeBasis": "visual",
+   "taken": "2024-09-21T12:22:32+02:00",
+   "offset": "+02:00"
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/53C416BD-4FCF-4F7A-8A44-F78550896D19.JPG",
+   "n": 117,
+   "kind": "photo",
+   "date": "2024-09-21",
+   "time": "12:59",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Naples",
+   "placeBasis": "visual",
+   "taken": "2024-09-21T12:59:21+02:00",
+   "offset": "+02:00",
+   "caption": "The glass dome of the Galleria Umberto."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2088.jpeg",
+   "n": 118,
+   "kind": "photo",
+   "date": "2024-09-21",
+   "time": "12:59",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Naples",
+   "placeBasis": "gps",
+   "taken": "2024-09-21T12:59:49+02:00",
+   "offset": "+02:00",
+   "gps": [
+    40.83823,
+    14.2493
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2091.jpeg",
+   "n": 119,
+   "kind": "photo",
+   "date": "2024-09-21",
+   "time": "13:34",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Naples",
+   "placeBasis": "gps",
+   "taken": "2024-09-21T13:34:16+02:00",
+   "offset": "+02:00",
+   "gps": [
+    40.83556,
+    14.24179
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2094.mov",
+   "n": 120,
+   "kind": "video",
+   "date": "2024-09-21",
+   "time": "16:44",
+   "dateBasis": "quicktime",
+   "cc": "IT",
+   "city": "Naples",
+   "placeBasis": "gps",
+   "taken": "2024-09-21T16:44:08+02:00",
+   "offset": "+02:00",
+   "gps": [
+    40.8499,
+    14.2635
+   ],
+   "caption": "The opening hours of another pizzeria."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2095.mov",
+   "n": 121,
+   "kind": "video",
+   "date": "2024-09-21",
+   "time": "16:54",
+   "dateBasis": "quicktime",
+   "cc": "IT",
+   "city": "Naples",
+   "placeBasis": "gps",
+   "taken": "2024-09-21T16:54:51+02:00",
+   "offset": "+02:00",
+   "gps": [
+    40.8498,
+    14.2633
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2098.jpeg",
+   "n": 122,
+   "kind": "photo",
+   "date": "2024-09-21",
+   "time": "17:51",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Naples",
+   "placeBasis": "gps",
+   "taken": "2024-09-21T17:51:15+02:00",
+   "offset": "+02:00",
+   "gps": [
+    40.8515,
+    14.2711
+   ],
+   "caption": "The drinks shelf. Three euros a can."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/5DFC0104-8499-4AA2-9D54-D009AF63D45A.MP4",
+   "n": 123,
+   "kind": "video",
+   "date": "2024-09-21",
+   "time": "21:55",
+   "dateBasis": "quicktime",
+   "cc": "IT",
+   "city": "Naples",
+   "placeBasis": "gps",
+   "taken": "2024-09-21T21:55:05+02:00",
+   "offset": "+02:00",
+   "gps": [
+    40.8524,
+    14.2696
+   ],
+   "caption": "Night selfie, drink in hand."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2117.mov",
+   "n": 124,
+   "kind": "video",
+   "date": "2024-09-22",
+   "time": "02:27",
+   "dateBasis": "quicktime",
+   "cc": "IT",
+   "city": "Naples",
+   "placeBasis": "gps",
+   "taken": "2024-09-22T02:27:15+02:00",
+   "offset": "+02:00",
+   "gps": [
+    40.8577,
+    14.2839
+   ],
+   "caption": "Red lights and arms in the air."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2121.mov",
+   "n": 125,
+   "kind": "video",
+   "date": "2024-09-22",
+   "time": "05:20",
+   "dateBasis": "quicktime",
+   "cc": "IT",
+   "city": "Naples",
+   "placeBasis": "gps",
+   "taken": "2024-09-22T05:20:21+02:00",
+   "offset": "+02:00",
+   "gps": [
+    40.8578,
+    14.2838
+   ],
+   "caption": "Beams cutting through the dark."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2126.jpeg",
+   "n": 126,
+   "kind": "photo",
+   "date": "2024-09-22",
+   "time": "12:33",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Rome",
+   "placeBasis": "gps",
+   "taken": "2024-09-22T12:33:52+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.89482,
+    12.50381
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2130.jpeg",
+   "n": 127,
+   "kind": "photo",
+   "date": "2024-09-22",
+   "time": "14:18",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Rome",
+   "placeBasis": "gps",
+   "taken": "2024-09-22T14:18:13+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.89374,
+    12.50261
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2137.jpeg",
+   "n": 128,
+   "kind": "photo",
+   "date": "2024-09-22",
+   "time": "21:38",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Rome",
+   "placeBasis": "gps",
+   "taken": "2024-09-22T21:38:07+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.9119,
+    12.47587
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2141.jpeg",
+   "n": 129,
+   "kind": "photo",
+   "date": "2024-09-22",
+   "time": "22:44",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Rome",
+   "placeBasis": "gps",
+   "taken": "2024-09-22T22:44:22+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.88936,
+    12.49213
+   ],
+   "caption": "The Colosseum, glowing."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2151.jpeg",
+   "n": 130,
+   "kind": "photo",
+   "date": "2024-09-22",
+   "time": "22:53",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Rome",
+   "placeBasis": "gps",
+   "taken": "2024-09-22T22:53:13+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.89076,
+    12.4939
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2155.jpeg",
+   "n": 131,
+   "kind": "photo",
+   "date": "2024-09-22",
+   "time": "23:00",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Rome",
+   "placeBasis": "gps",
+   "taken": "2024-09-22T23:00:28+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.89151,
+    12.49247
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2157.jpeg",
+   "n": 132,
+   "kind": "photo",
+   "date": "2024-09-23",
+   "time": "11:19",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Rome",
+   "placeBasis": "gps",
+   "taken": "2024-09-23T11:19:00+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.89728,
+    12.49938
+   ],
+   "caption": "A basilica with a very tall tower."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2192.jpeg",
+   "n": 133,
+   "kind": "photo",
+   "date": "2024-09-23",
+   "time": "18:27",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Rome",
+   "placeBasis": "gps",
+   "taken": "2024-09-23T18:27:33+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.9018,
+    12.49097
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2195.jpeg",
+   "n": 134,
+   "kind": "photo",
+   "date": "2024-09-23",
+   "time": "18:28",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Rome",
+   "placeBasis": "gps",
+   "taken": "2024-09-23T18:28:38+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.90196,
+    12.49074
+   ],
+   "caption": "One of the Four Fountains, a river god leaning back."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2196.jpeg",
+   "n": 135,
+   "kind": "photo",
+   "date": "2024-09-23",
+   "time": "18:28",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Rome",
+   "placeBasis": "gps",
+   "taken": "2024-09-23T18:28:57+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.90197,
+    12.4907
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2206.jpeg",
+   "n": 136,
+   "kind": "photo",
+   "date": "2024-09-23",
+   "time": "18:42",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Rome",
+   "placeBasis": "gps",
+   "taken": "2024-09-23T18:42:50+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.90084,
+    12.48337
+   ]
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/f355ea15cc974382ad64e218a1ffb8f8.MOV",
+   "n": 137,
+   "kind": "video",
+   "date": "2024-09-23",
+   "time": "18:47",
+   "dateBasis": "quicktime",
+   "cc": "IT",
+   "city": "Rome",
+   "placeBasis": "visual",
+   "taken": "2024-09-23T18:47:55+02:00",
+   "offset": "+02:00",
+   "caption": "The same fountain, now with a turquoise pool."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2227.jpeg",
+   "n": 138,
+   "kind": "photo",
+   "date": "2024-09-23",
+   "time": "20:52",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Rome",
+   "placeBasis": "gps",
+   "taken": "2024-09-23T20:52:01+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.90578,
+    12.48241
+   ],
+   "caption": "The Spanish Steps at night."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/IMG_2235.jpeg",
+   "n": 139,
+   "kind": "photo",
+   "date": "2024-09-23",
+   "time": "23:43",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Rome",
+   "placeBasis": "gps",
+   "taken": "2024-09-23T23:43:34+02:00",
+   "offset": "+02:00",
+   "gps": [
+    41.7945,
+    12.25158
+   ],
+   "caption": "Airport bench, backpack pillow."
+  },
+  {
+   "src": "italy(naples-bari-rome)-viana-tirana/5F289012-4BBD-473C-AA53-C2AB46032593.JPG",
+   "n": 140,
+   "kind": "photo",
+   "date": "2024-09-24",
+   "time": "11:48",
+   "dateBasis": "exif",
+   "cc": "IT",
+   "city": "Rome",
+   "placeBasis": "visual",
+   "taken": "2024-09-24T11:48:25+02:00",
+   "offset": "+02:00",
+   "caption": "A window seat and one last look at Italy."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4186.jpeg",
+   "n": 141,
+   "kind": "photo",
+   "date": "2026-02-07",
+   "time": "14:57",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "gps",
+   "taken": "2026-02-07T14:57:31+01:00",
+   "offset": "+01:00",
+   "gps": [
+    55.6802,
+    12.5848
+   ],
+   "caption": "Souvenir shops with their pins and bags."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/648C510E-B30F-448F-93EB-AC2CF2007D89.JPG",
+   "n": 142,
+   "kind": "photo",
+   "date": "2026-02-07",
+   "time": "14:59",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "neighbors",
+   "taken": "2026-02-07T14:59:01+01:00",
+   "offset": "+01:00",
+   "caption": "A life-size gentleman in a suit standing guard at a shop door."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4199.jpeg",
+   "n": 143,
+   "kind": "photo",
+   "date": "2026-02-07",
+   "time": "15:23",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "gps",
+   "taken": "2026-02-07T15:23:28+01:00",
+   "offset": "+01:00",
+   "gps": [
+    55.68061,
+    12.58828
+   ]
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/9BA42937-D61F-429E-B7C1-51589FE1D123.JPG",
+   "n": 144,
+   "kind": "photo",
+   "date": "2026-02-08",
+   "time": "12:52",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "neighbors",
+   "taken": "2026-02-08T12:52:08+01:00",
+   "offset": "+01:00",
+   "caption": "A latte macchiato and a bag of pastries. Breakfast of champions."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4213.jpeg",
+   "n": 145,
+   "kind": "photo",
+   "date": "2026-02-08",
+   "time": "13:33",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "gps",
+   "taken": "2026-02-08T13:33:18+01:00",
+   "offset": "+01:00",
+   "gps": [
+    55.67602,
+    12.5689
+   ]
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4227.jpeg",
+   "n": 146,
+   "kind": "photo",
+   "date": "2026-02-08",
+   "time": "14:18",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "gps",
+   "taken": "2026-02-08T14:18:09+01:00",
+   "offset": "+01:00",
+   "gps": [
+    55.67736,
+    12.57313
+   ]
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4228.jpeg",
+   "n": 147,
+   "kind": "photo",
+   "date": "2026-02-08",
+   "time": "14:28",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "gps",
+   "taken": "2026-02-08T14:28:25+01:00",
+   "offset": "+01:00",
+   "gps": [
+    55.67658,
+    12.57593
+   ]
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4232.jpeg",
+   "n": 148,
+   "kind": "photo",
+   "date": "2026-02-08",
+   "time": "14:38",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "gps",
+   "taken": "2026-02-08T14:38:37+01:00",
+   "offset": "+01:00",
+   "gps": [
+    55.67576,
+    12.57557
+   ]
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4242.jpeg",
+   "n": 149,
+   "kind": "photo",
+   "date": "2026-02-08",
+   "time": "14:42",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "gps",
+   "taken": "2026-02-08T14:42:36+01:00",
+   "offset": "+01:00",
+   "gps": [
+    55.67491,
+    12.57684
+   ]
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4255.jpeg",
+   "n": 150,
+   "kind": "photo",
+   "date": "2026-02-08",
+   "time": "15:00",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "gps",
+   "taken": "2026-02-08T15:00:17+01:00",
+   "offset": "+01:00",
+   "gps": [
+    55.67636,
+    12.57887
+   ]
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4261.jpeg",
+   "n": 151,
+   "kind": "photo",
+   "date": "2026-02-08",
+   "time": "16:14",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "gps",
+   "taken": "2026-02-08T16:14:34+01:00",
+   "offset": "+01:00",
+   "gps": [
+    55.67975,
+    12.59134
+   ],
+   "caption": "Nyhavn, standing in front of it."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4263.jpeg",
+   "n": 152,
+   "kind": "photo",
+   "date": "2026-02-08",
+   "time": "16:15",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "gps",
+   "taken": "2026-02-08T16:15:14+01:00",
+   "offset": "+01:00",
+   "gps": [
+    55.67976,
+    12.59132
+   ],
+   "caption": "The ships in Nyhavn, frozen in."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4268.jpeg",
+   "n": 153,
+   "kind": "photo",
+   "date": "2026-02-09",
+   "time": "11:26",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "gps",
+   "taken": "2026-02-09T11:26:52+01:00",
+   "offset": "+01:00",
+   "gps": [
+    55.67369,
+    12.57384
+   ]
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/957164CD-763F-45BD-B111-81BFF6408078.JPG",
+   "n": 154,
+   "kind": "photo",
+   "date": "2026-02-09",
+   "time": "14:19",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "neighbors",
+   "taken": "2026-02-09T14:19:33+01:00",
+   "offset": "+01:00",
+   "caption": "Danish keychains, a Viking among them."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4289.jpeg",
+   "n": 155,
+   "kind": "photo",
+   "date": "2026-02-09",
+   "time": "15:07",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "gps",
+   "taken": "2026-02-09T15:07:15+01:00",
+   "offset": "+01:00",
+   "gps": [
+    55.67289,
+    12.59346
+   ]
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4293.jpeg",
+   "n": 156,
+   "kind": "photo",
+   "date": "2026-02-09",
+   "time": "15:16",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "gps",
+   "taken": "2026-02-09T15:16:13+01:00",
+   "offset": "+01:00",
+   "gps": [
+    55.67388,
+    12.59836
+   ],
+   "caption": "A cartoon mural with a mirror in it. I was in it."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4302.jpeg",
+   "n": 157,
+   "kind": "photo",
+   "date": "2026-02-09",
+   "time": "18:09",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "gps",
+   "taken": "2026-02-09T18:09:14+01:00",
+   "offset": "+01:00",
+   "gps": [
+    55.67797,
+    12.57981
+   ]
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_3425.JPG",
+   "n": 158,
+   "kind": "photo",
+   "date": "2026-02-09",
+   "time": "18:25",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "neighbors",
+   "taken": "2026-02-09T18:25:29+01:00",
+   "offset": "+01:00"
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_3429.JPG",
+   "n": 159,
+   "kind": "photo",
+   "date": "2026-02-09",
+   "time": "18:25",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "neighbors",
+   "taken": "2026-02-09T18:25:51+01:00",
+   "offset": "+01:00",
+   "caption": "A group selfie in the cold."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_3433.JPG",
+   "n": 160,
+   "kind": "photo",
+   "date": "2026-02-09",
+   "time": "18:26",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "neighbors",
+   "taken": "2026-02-09T18:26:16+01:00",
+   "offset": "+01:00",
+   "caption": "Everyone, lined up, near the gløgg kiosk."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4396.jpeg",
+   "n": 161,
+   "kind": "photo",
+   "date": "2026-02-09",
+   "time": "21:37",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "gps",
+   "taken": "2026-02-09T21:37:26+01:00",
+   "offset": "+01:00",
+   "gps": [
+    55.67606,
+    12.57409
+   ],
+   "caption": "Outside the bar with the neon sign."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/317B155D-D4CE-48AF-9D93-A42ED1C1E6E6.JPG",
+   "n": 162,
+   "kind": "photo",
+   "date": "2026-02-09",
+   "time": "22:38",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "neighbors",
+   "taken": "2026-02-09T22:38:42+01:00",
+   "offset": "+01:00",
+   "caption": "A Burger King run."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4408.jpeg",
+   "n": 163,
+   "kind": "photo",
+   "date": "2026-02-10",
+   "time": "09:28",
+   "dateBasis": "exif",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "gps",
+   "taken": "2026-02-10T09:28:22+01:00",
+   "offset": "+01:00",
+   "gps": [
+    55.62758,
+    12.64396
+   ],
+   "caption": "Above the clouds, on the way to Switzerland."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4412.jpeg",
+   "n": 164,
+   "kind": "photo",
+   "date": "2026-02-10",
+   "time": "11:12",
+   "dateBasis": "exif",
+   "cc": "CH",
+   "city": "Zurich",
+   "placeBasis": "gps",
+   "taken": "2026-02-10T11:12:24+01:00",
+   "offset": "+01:00",
+   "gps": [
+    47.37895,
+    8.5382
+   ],
+   "caption": "A fairy-tale castle that is actually a museum."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/CE618A69-0C60-41DC-9B9D-42C635718DE9.JPG",
+   "n": 165,
+   "kind": "photo",
+   "date": "2026-02-10",
+   "time": "11:45",
+   "dateBasis": "exif",
+   "cc": "CH",
+   "city": "Zurich",
+   "placeBasis": "neighbors",
+   "taken": "2026-02-10T11:45:37+01:00",
+   "offset": "+01:00",
+   "caption": "A whole row of Swiss chocolate, laid out on the pavement."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/3F69AF38-8629-461A-B11F-FB1C01A1D539.JPG",
+   "n": 166,
+   "kind": "photo",
+   "date": "2026-02-10",
+   "time": "12:42",
+   "dateBasis": "exif",
+   "cc": "CH",
+   "city": "Zurich",
+   "placeBasis": "neighbors",
+   "taken": "2026-02-10T12:42:18+01:00",
+   "offset": "+01:00"
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4426.jpeg",
+   "n": 167,
+   "kind": "photo",
+   "date": "2026-02-10",
+   "time": "12:49",
+   "dateBasis": "exif",
+   "cc": "CH",
+   "city": "Zurich",
+   "placeBasis": "gps",
+   "taken": "2026-02-10T12:49:45+01:00",
+   "offset": "+01:00",
+   "gps": [
+    47.37298,
+    8.54134
+   ],
+   "caption": "A tiny stone tower with a bright red door."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/C0A75E56-1158-4323-8CAE-3EB79B82F44F.MP4",
+   "n": 168,
+   "kind": "video",
+   "date": "2026-02-10",
+   "time": "12:50",
+   "dateBasis": "quicktime",
+   "cc": "CH",
+   "city": "Zurich",
+   "placeBasis": "neighbors",
+   "taken": "2026-02-10T12:50:26+01:00",
+   "offset": "+01:00"
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4431.jpeg",
+   "n": 169,
+   "kind": "photo",
+   "date": "2026-02-10",
+   "time": "13:32",
+   "dateBasis": "exif",
+   "cc": "CH",
+   "city": "Zurich",
+   "placeBasis": "gps",
+   "taken": "2026-02-10T13:32:06+01:00",
+   "offset": "+01:00",
+   "gps": [
+    47.37017,
+    8.54054
+   ]
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4435.jpeg",
+   "n": 170,
+   "kind": "photo",
+   "date": "2026-02-10",
+   "time": "15:15",
+   "dateBasis": "exif",
+   "cc": "CH",
+   "city": "Zurich",
+   "placeBasis": "gps",
+   "taken": "2026-02-10T15:15:06+01:00",
+   "offset": "+01:00",
+   "gps": [
+    47.37684,
+    8.54361
+   ],
+   "caption": "Trying to decode the tram zone map. It’s a rainbow of numbers."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4447.jpeg",
+   "n": 171,
+   "kind": "photo",
+   "date": "2026-02-10",
+   "time": "16:36",
+   "dateBasis": "exif",
+   "cc": "CH",
+   "city": "Zurich",
+   "placeBasis": "gps",
+   "taken": "2026-02-10T16:36:52+01:00",
+   "offset": "+01:00",
+   "gps": [
+    47.35877,
+    8.53023
+   ]
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4452.jpeg",
+   "n": 172,
+   "kind": "photo",
+   "date": "2026-02-10",
+   "time": "16:38",
+   "dateBasis": "exif",
+   "cc": "CH",
+   "city": "Zurich",
+   "placeBasis": "gps",
+   "taken": "2026-02-10T16:38:39+01:00",
+   "offset": "+01:00",
+   "gps": [
+    47.35823,
+    8.53017
+   ]
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4457.jpeg",
+   "n": 173,
+   "kind": "photo",
+   "date": "2026-02-10",
+   "time": "17:24",
+   "dateBasis": "exif",
+   "cc": "CH",
+   "city": "Zurich",
+   "placeBasis": "gps",
+   "taken": "2026-02-10T17:24:46+01:00",
+   "offset": "+01:00",
+   "gps": [
+    47.36259,
+    8.53081
+   ]
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4462.jpeg",
+   "n": 174,
+   "kind": "photo",
+   "date": "2026-02-10",
+   "time": "17:48",
+   "dateBasis": "exif",
+   "cc": "CH",
+   "city": "Zurich",
+   "placeBasis": "neighbors",
+   "taken": "2026-02-10T17:48:28+01:00",
+   "offset": "+01:00",
+   "gps": [
+    47.37629,
+    8.54396
+   ]
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4466.jpeg",
+   "n": 175,
+   "kind": "photo",
+   "date": "2026-02-10",
+   "time": "18:11",
+   "dateBasis": "exif",
+   "cc": "CH",
+   "city": "Zurich",
+   "placeBasis": "gps",
+   "taken": "2026-02-10T18:11:11+01:00",
+   "offset": "+01:00",
+   "gps": [
+    47.37257,
+    8.54271
+   ]
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4468.jpeg",
+   "n": 176,
+   "kind": "photo",
+   "date": "2026-02-10",
+   "time": "18:15",
+   "dateBasis": "exif",
+   "cc": "CH",
+   "city": "Zurich",
+   "placeBasis": "gps",
+   "taken": "2026-02-10T18:15:38+01:00",
+   "offset": "+01:00",
+   "gps": [
+    47.37456,
+    8.54189
+   ]
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4475.jpeg",
+   "n": 177,
+   "kind": "photo",
+   "date": "2026-02-10",
+   "time": "19:15",
+   "dateBasis": "exif",
+   "cc": "CH",
+   "city": "Zurich",
+   "placeBasis": "gps",
+   "taken": "2026-02-10T19:15:34+01:00",
+   "offset": "+01:00",
+   "gps": [
+    47.38554,
+    8.51911
+   ],
+   "caption": "Strings of lights over a market."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/663745BF-62D8-41EF-92E4-7D4A0D84C735.JPG",
+   "n": 178,
+   "kind": "photo",
+   "date": "2026-02-10",
+   "time": "19:15",
+   "dateBasis": "exif",
+   "cc": "CH",
+   "city": "Zurich",
+   "placeBasis": "neighbors",
+   "taken": "2026-02-10T19:15:50+01:00",
+   "offset": "+01:00",
+   "caption": "Selfie under the lights."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4477.jpeg",
+   "n": 179,
+   "kind": "photo",
+   "date": "2026-02-10",
+   "time": "19:37",
+   "dateBasis": "exif",
+   "cc": "CH",
+   "city": "Zurich",
+   "placeBasis": "gps",
+   "taken": "2026-02-10T19:37:00+01:00",
+   "offset": "+01:00",
+   "gps": [
+    47.37928,
+    8.53873
+   ]
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4484.jpeg",
+   "n": 180,
+   "kind": "photo",
+   "date": "2026-02-11",
+   "time": "09:09",
+   "dateBasis": "exif",
+   "cc": "CH",
+   "city": "Zurich",
+   "placeBasis": "gps",
+   "taken": "2026-02-11T09:09:57+01:00",
+   "offset": "+01:00",
+   "gps": [
+    47.45129,
+    8.55949
+   ]
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/9A7B9C62-CE13-4CB0-9D84-86BA107CD237.MP4",
+   "n": 181,
+   "kind": "video",
+   "date": "2026-02-08",
+   "time": "13:57",
+   "dateBasis": "modified",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "neighbors",
+   "caption": "A man in a hi-vis vest photographing the snow around the City Hall."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4249.JPG",
+   "n": 182,
+   "kind": "photo",
+   "date": "2026-02-08",
+   "time": "14:54",
+   "dateBasis": "modified",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "gps",
+   "gps": [
+    55.67642,
+    12.57792
+   ],
+   "caption": "A cold selfie."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4326.JPG",
+   "n": 183,
+   "kind": "photo",
+   "date": "2026-02-09",
+   "time": "16:20",
+   "dateBasis": "inferred",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "neighbors",
+   "caption": "Three smiles, a few bikes and a lot of snow."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4347.JPG",
+   "n": 184,
+   "kind": "photo",
+   "date": "2026-02-09",
+   "time": "16:25",
+   "dateBasis": "inferred",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "neighbors",
+   "caption": "Rosenborg in the snow, with a lion on guard."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4353.JPG",
+   "n": 185,
+   "kind": "photo",
+   "date": "2026-02-09",
+   "time": "17:40",
+   "dateBasis": "inferred",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "neighbors"
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4358.JPG",
+   "n": 186,
+   "kind": "photo",
+   "date": "2026-02-09",
+   "time": "16:28",
+   "dateBasis": "inferred",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "neighbors",
+   "merge": "content/2026-02-12--04.webp"
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/IMG_4367.JPG",
+   "n": 187,
+   "kind": "photo",
+   "date": "2026-02-09",
+   "time": "18:20",
+   "dateBasis": "inferred",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "placeBasis": "neighbors",
+   "caption": "Two puffy jackets, one awning, a cold night."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/F66E1C26-6128-46E3-A378-FDEB8F416ED5.MP4",
+   "n": 188,
+   "kind": "video",
+   "date": "2026-02-10",
+   "time": "12:33",
+   "dateBasis": "modified",
+   "cc": "CH",
+   "city": "Zurich",
+   "placeBasis": "neighbors",
+   "caption": "A grey Zurich street with a blue tram."
+  },
+  {
+   "src": "kopenhagen-zurich_6-12feb2026/7E305433-7108-4A3A-B8F2-8606839F5AA2.MP4",
+   "n": 189,
+   "kind": "video",
+   "date": "2026-02-10",
+   "time": "19:13",
+   "dateBasis": "modified",
+   "cc": "CH",
+   "city": "Zurich",
+   "placeBasis": "neighbors",
+   "caption": "A little market hut and strings of lights."
+  }
+ ],
+ "passages": [
+  {
+   "key": "ams-0728",
+   "date": "2023-07-28",
+   "time": "15:53",
+   "cc": "NL",
+   "city": "Amsterdam",
+   "text": "Took a ferry across the water today, mostly because it was there. Somewhere between the pier and the fries I ended up at a snack bar called Pocadio, and decided the day was going well."
+  },
+  {
+   "key": "ams-0729",
+   "date": "2023-07-29",
+   "time": "17:41",
+   "cc": "NL",
+   "city": "Amsterdam",
+   "text": "A day made of canals, bicycles and ducks. I rode around alone for a while, filmed some of it, and stopped to admire a pair of ducks who clearly owned the grass."
+  },
+  {
+   "key": "col-0731",
+   "date": "2023-07-31",
+   "time": "17:48",
+   "cc": "DE",
+   "city": "Cologne",
+   "text": "Cologne day. The river, the cathedral that you can’t stop looking up at, and a street drummer with a bright red djembe somewhere along the way."
+  },
+  {
+   "key": "bel-0716",
+   "date": "2026-07-16",
+   "time": "18:16",
+   "cc": "RS",
+   "city": "Belgrade",
+   "text": "Belgrade, first day. A river view from the bridge, a tram gliding down an empty street and a menu in a language I could only half read. By night I had met a whole crowd of people, and we ended up sprawled all over the grass in the park."
+  },
+  {
+   "key": "bel-0720",
+   "date": "2026-07-20",
+   "time": "14:40",
+   "cc": "RS",
+   "city": "Belgrade",
+   "text": "A long walk around the Kalemegdan fortress: the Victor monument first, then the walls, and then the view over the place where the Sava meets the Danube."
+  },
+  {
+   "key": "pri-0721",
+   "date": "2026-07-21",
+   "time": "19:59",
+   "cc": "XK",
+   "city": "Pristina",
+   "text": "Crossed over to Kosovo. In Pristina I wandered until the cathedral lit up at dusk, then found a gate glowing yellow in the wet night."
+  },
+  {
+   "key": "pra-0909",
+   "date": "2025-09-09",
+   "time": "16:16",
+   "cc": "CZ",
+   "city": "Prague",
+   "text": "Prague, first day. A quick ride in from the airport, a fridge magnet bought almost immediately, and then a lot of walking with my head tilted back to look at carved facades and a very dark, very old Powder Tower."
+  },
+  {
+   "key": "pra-0910",
+   "date": "2025-09-10",
+   "time": "09:37",
+   "cc": "CZ",
+   "city": "Prague",
+   "text": "Second morning in Prague. A vintage car parked as if it were normal, a giant metal Kafka head and Wenceslas Square in the daylight. Then a bus to Berlin."
+  },
+  {
+   "key": "ber-0910",
+   "date": "2025-09-10",
+   "time": "19:49",
+   "cc": "DE",
+   "city": "Berlin",
+   "text": "First night in Berlin: Kreuzberg after dark and a supermarket where I took far too long."
+  },
+  {
+   "key": "ber-0911",
+   "date": "2025-09-11",
+   "time": "03:29",
+   "cc": "DE",
+   "city": "Berlin",
+   "text": "Berlin doesn’t do early bedtimes. The night had turned into morning by the time I filmed a brick arcade at 6 a.m., and the evening started with a trio of cans on the cobblestones."
+  },
+  {
+   "key": "ber-0912n",
+   "date": "2025-09-12",
+   "time": "00:05",
+   "cc": "DE",
+   "city": "Berlin",
+   "text": "Past midnight and the night was still going: a dark street first, then neon."
+  },
+  {
+   "key": "ber-0912",
+   "date": "2025-09-12",
+   "time": "17:24",
+   "cc": "DE",
+   "city": "Berlin",
+   "text": "Daylight Berlin at last: the river, the red-brick buildings and the döner place everybody sends you to."
+  },
+  {
+   "key": "ber-0913",
+   "date": "2025-09-13",
+   "time": "19:08",
+   "cc": "DE",
+   "city": "Berlin",
+   "text": "Last evening in Berlin. The sun went down behind a fence, the Brandenburg Gate was lit up for the night and the fridge collection got one more magnet."
+  },
+  {
+   "key": "par-0914",
+   "date": "2025-09-14",
+   "time": "14:04",
+   "cc": "FR",
+   "city": "Paris",
+   "text": "Paris in a single day: a flat white, a croissant, a baguette sandwich and the Eiffel Tower from every angle that didn’t need a ticket. Then back to the airport."
+  },
+  {
+   "key": "ist-0317",
+   "date": "2024-03-17",
+   "time": "19:58",
+   "cc": "TR",
+   "city": "Istanbul",
+   "text": "A night above the city. The lights go on forever from up here, and Lopi came along for the view."
+  },
+  {
+   "key": "vie-0916",
+   "date": "2024-09-16",
+   "time": "07:26",
+   "cc": "AT",
+   "city": null,
+   "text": "Vienna, first day: rain, a plush monkey riding along on the train, a handful of euros I kept staring at, and then a night walk past palaces and statues once it got dark."
+  },
+  {
+   "key": "vie-0917",
+   "date": "2024-09-17",
+   "time": "10:32",
+   "cc": "AT",
+   "city": "Vienna",
+   "text": "Second day in Vienna: breakfast on a bench, then two Gothic churches (one of them with an altarpiece worth the stiff neck), a building that looks drawn by a child with a very good imagination, and a proper schnitzel with a beer in the evening."
+  },
+  {
+   "key": "tia-0918",
+   "date": "2024-09-18",
+   "time": "10:36",
+   "cc": "AL",
+   "city": "Tirana",
+   "text": "Albania, finally. The old bazaar was full of flags and magnets, Skanderbeg sat on his horse in the middle of the square and the stew was exactly what I needed. By the evening I had found a casino full of slot machines."
+  },
+  {
+   "key": "bar-0920",
+   "date": "2024-09-20",
+   "time": "07:32",
+   "cc": "IT",
+   "city": "Bari",
+   "text": "Bari in the morning, still half asleep: wide empty streets, palm trees and a fountain I couldn’t walk past without a selfie."
+  },
+  {
+   "key": "nap-0920",
+   "date": "2024-09-20",
+   "time": "18:48",
+   "cc": "IT",
+   "city": "Naples",
+   "text": "Then Naples by the evening. The queue outside Pizzeria da Michele was already long enough to feel like a plot twist."
+  },
+  {
+   "key": "nap-0921",
+   "date": "2024-09-21",
+   "time": "11:47",
+   "cc": "IT",
+   "city": "Naples",
+   "text": "A whole day in Naples: churches with enormous crucifixes, the glass dome of the Galleria Umberto, streets in sunset colours and, of course, another pizzeria queue. It ended with a bottle and the night."
+  },
+  {
+   "key": "rom-0922",
+   "date": "2024-09-22",
+   "time": "12:32",
+   "cc": "IT",
+   "city": "Rome",
+   "text": "Rome by lunchtime, the Colosseum lit gold by night. Pasta in between."
+  },
+  {
+   "key": "rom-0923",
+   "date": "2024-09-23",
+   "time": "11:18",
+   "cc": "IT",
+   "city": "Rome",
+   "text": "More Rome: a basilica, a quiet arched passage into a garden, the Four Fountains, the crowds at Trevi and the Spanish Steps at night. The day ended on an airport bench with my backpack as a pillow."
+  },
+  {
+   "key": "cph-0207",
+   "date": "2026-02-07",
+   "time": "14:56",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "text": "Copenhagen, the cold kind of winter. Souvenir shops, a life-size gentleman standing guard in a doorway, and harbour buildings flying Danish flags."
+  },
+  {
+   "key": "cph-0208",
+   "date": "2026-02-08",
+   "time": "12:51",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "text": "A snow day: City Hall, the palace gates, a frozen canal and Nyhavn with the ships frozen in. A very cold, very beautiful walk."
+  },
+  {
+   "key": "cph-0209",
+   "date": "2026-02-09",
+   "time": "11:25",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "text": "Rosenborg in the snow with the lion on guard, keychains with a Viking on them, a church spire in the fog and, once it got dark, the gløgg kiosk and the bar with the neon sign."
+  },
+  {
+   "key": "zur-0210",
+   "date": "2026-02-10",
+   "time": "09:27",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "text": "Switzerland: an early flight above the clouds, then a whole day on foot in Zurich. A castle that turned out to be a museum, a tiny tower with a red door, the lake, a lot of chocolate and, at night, strings of lights over a market."
+  }
+ ],
+ "merges": {},
+ "old": [
+  {
+   "file": "content/2023-07-10--00.mp4",
+   "date": "2023-07-10",
+   "time": null,
+   "cc": "NL",
+   "city": "Amsterdam",
+   "basis": "text"
+  },
+  {
+   "file": "content/2023-07-19--00.mp4",
+   "date": "2023-07-10",
+   "time": "15:00",
+   "cc": "NL",
+   "city": "Amsterdam",
+   "basis": "text",
+   "note": "the video file says it was made on 10 July"
+  },
+  {
+   "file": "content/2023-07-20--00.mp4",
+   "date": "2023-07-12",
+   "time": "22:00",
+   "cc": "NL",
+   "city": "Amsterdam",
+   "basis": "text",
+   "note": "the video file says it was made on 12 July"
+  },
+  {
+   "file": "content/2023-07-15--00.webp",
+   "date": "2023-07-11",
+   "time": "20:50",
+   "cc": "NL",
+   "city": "Amsterdam",
+   "basis": "gps",
+   "note": "EXIF: 11 July 20:50, Amsterdam"
+  },
+  {
+   "file": "content/2023-07-14--00.mp4",
+   "date": "2023-07-29",
+   "time": "16:30",
+   "cc": "NL",
+   "city": "Amsterdam",
+   "basis": "text",
+   "note": "the video file says it was made on 29 July"
+  },
+  {
+   "file": "content/2023-07-17--00.webp",
+   "date": "2023-07-17",
+   "time": null,
+   "cc": "NL",
+   "city": null,
+   "basis": "text"
+  },
+  {
+   "file": "content/2023-07-18--02.webp",
+   "date": "2023-07-28",
+   "time": "16:05",
+   "cc": "NL",
+   "city": "Amsterdam",
+   "basis": "neighbors",
+   "note": "filed with the street video of the same entry, which was filmed on 28 July"
+  },
+  {
+   "file": "content/2023-07-18--00.webp",
+   "date": "2023-07-28",
+   "time": "16:25",
+   "cc": "NL",
+   "city": "Amsterdam",
+   "basis": "neighbors",
+   "note": "filed with the street video of the same entry, which was filmed on 28 July"
+  },
+  {
+   "file": "content/2023-07-18--00-1.mp4",
+   "date": "2023-07-28",
+   "time": "20:34",
+   "cc": "NL",
+   "city": "Amsterdam",
+   "basis": "gps",
+   "note": "QuickTime: 28 July 20:34, Amsterdam"
+  },
+  {
+   "file": "content/2023-07-30--00.webp",
+   "date": "2023-07-31",
+   "time": "17:52",
+   "cc": "DE",
+   "city": "Cologne",
+   "basis": "gps",
+   "note": "EXIF: 31 July 17:52, Cologne"
+  },
+  {
+   "file": "content/2023-07-30--02.mp4",
+   "date": "2023-07-31",
+   "time": "19:47",
+   "cc": "DE",
+   "city": "Cologne",
+   "basis": "gps",
+   "note": "QuickTime: 31 July 19:47, Cologne"
+  },
+  {
+   "file": "content/2023-07-31--00.webp",
+   "date": "2023-07-31",
+   "time": "18:21",
+   "cc": "DE",
+   "city": "Cologne",
+   "basis": "text",
+   "note": "EXIF: 31 July 18:21"
+  },
+  {
+   "file": "content/2023-08-05--00.mp4",
+   "date": "2023-08-03",
+   "time": "13:23",
+   "cc": "TR",
+   "city": "Istanbul",
+   "basis": "gps",
+   "note": "QuickTime: 3 August 13:23, Istanbul region"
+  },
+  {
+   "file": "content/2024-09-16--00.webp",
+   "date": "2024-09-16",
+   "time": "07:00",
+   "cc": null,
+   "city": null,
+   "basis": "none"
+  },
+  {
+   "file": "content/2024-09-19--00.webp",
+   "date": "2024-09-20",
+   "time": "19:01",
+   "cc": "IT",
+   "city": "Naples",
+   "basis": "text",
+   "note": "EXIF: 20 September 19:01; the new Naples clips are from the same minute"
+  },
+  {
+   "file": "content/2024-09-19--02.mp4",
+   "date": "2024-09-22",
+   "time": "02:27",
+   "cc": "IT",
+   "city": "Naples",
+   "basis": "gps",
+   "note": "QuickTime: 22 September 02:27, Naples"
+  },
+  {
+   "file": "content/2024-09-20--00.mp4",
+   "date": "2024-09-19",
+   "time": "23:23",
+   "cc": "AL",
+   "city": null,
+   "basis": "gps",
+   "note": "QuickTime: 19 September 23:23, near Tirana airport"
+  },
+  {
+   "file": "content/2024-09-21--00.webp",
+   "date": "2024-09-22",
+   "time": "21:03",
+   "cc": "IT",
+   "city": null,
+   "basis": "text",
+   "note": "EXIF: 22 September 21:03; Naples and Rome are both possible, so only the country"
+  },
+  {
+   "file": "content/2024-09-23--00.webp",
+   "date": "2024-09-18",
+   "time": "08:18",
+   "cc": "AL",
+   "city": "Tirana",
+   "basis": "visual",
+   "note": "EXIF: 18 September 08:18; the notes are Albanian lek"
+  },
+  {
+   "file": "content/2024-09-26--02.webp",
+   "date": "2024-09-22",
+   "time": "22:48",
+   "cc": "IT",
+   "city": "Rome",
+   "basis": "gps",
+   "note": "EXIF: 22 September 22:48, Rome"
+  },
+  {
+   "file": "content/2025-09-05--00.webp",
+   "date": "2025-09-09",
+   "time": "15:00",
+   "cc": "CZ",
+   "city": "Prague",
+   "basis": "gps",
+   "note": "GPS: Prague airport; the new files put the arrival on 9 September"
+  },
+  {
+   "file": "content/2025-09-06--00.webp",
+   "date": "2025-09-09",
+   "time": "17:17",
+   "cc": "CZ",
+   "city": "Prague",
+   "basis": "gps",
+   "note": "EXIF: 9 September 17:17, Prague"
+  },
+  {
+   "file": "content/2025-09-07--00.webp",
+   "date": "2025-09-10",
+   "time": "21:04",
+   "cc": "DE",
+   "city": "Berlin",
+   "basis": "neighbors",
+   "note": "EXIF: 10 September 21:04; Berlin from the neighbouring clips"
+  },
+  {
+   "file": "content/2025-09-08--00.webp",
+   "date": "2025-09-11",
+   "time": "23:37",
+   "cc": "DE",
+   "city": "Berlin",
+   "basis": "neighbors",
+   "note": "EXIF: 11 September 23:37; Berlin from the neighbouring clips"
+  },
+  {
+   "file": "content/2025-09-08--02.webp",
+   "date": "2025-09-11",
+   "time": "23:50",
+   "cc": "DE",
+   "city": "Berlin",
+   "basis": "gps",
+   "note": "GPS: Berlin; filed with the picture of the same entry"
+  },
+  {
+   "file": "content/2025-09-10--00.webp",
+   "date": "2025-09-12",
+   "time": "18:23",
+   "cc": "DE",
+   "city": "Berlin",
+   "basis": "neighbors",
+   "note": "EXIF: 12 September 18:23; the new döner-stand picture is from 18:11"
+  },
+  {
+   "file": "content/2025-09-12--00.webp",
+   "date": "2025-09-14",
+   "time": "14:30",
+   "cc": "FR",
+   "city": "Paris",
+   "basis": "gps",
+   "note": "GPS: Paris; Berlin media exist for 12 September, the Paris ones are from 14 September"
+  },
+  {
+   "file": "content/2025-09-14--00.webp",
+   "date": "2025-09-13",
+   "time": "23:45",
+   "cc": "DE",
+   "city": "Berlin",
+   "basis": "neighbors",
+   "note": "EXIF: 13 September 23:45; the new files end Berlin that evening and start Paris at 14:00 the next day"
+  },
+  {
+   "file": "content/2026-02-10--00.webp",
+   "date": "2026-02-10",
+   "time": "07:30",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "basis": "gps"
+  },
+  {
+   "file": "content/2026-02-12--01.webp",
+   "date": "2026-02-09",
+   "time": "17:42",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "basis": "visual",
+   "note": "the same snowy evening street as the new pictures of 9 February"
+  },
+  {
+   "file": "content/2026-02-12--02.webp",
+   "date": "2026-02-09",
+   "time": "18:22",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "basis": "visual",
+   "note": "the same awning and the same two friends as the new picture of 9 February"
+  },
+  {
+   "file": "content/2026-02-12--03.webp",
+   "date": "2026-02-09",
+   "time": "18:24",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "basis": "visual",
+   "note": "the same awning and the same two friends as the new picture of 9 February"
+  },
+  {
+   "file": "content/2026-02-15--00.webp",
+   "date": "2026-02-10",
+   "time": "15:50",
+   "cc": "CH",
+   "city": "Zurich",
+   "basis": "neighbors",
+   "note": "EXIF: 10 February 15:50; Zurich from the neighbouring pictures"
+  },
+  {
+   "file": "content/2026-06-16--00.webp",
+   "date": "2026-07-16",
+   "time": "23:10",
+   "cc": "RS",
+   "city": "Belgrade",
+   "basis": "gps",
+   "note": "GPS: Belgrade, at night; the Belgrade trip is 15-23 July 2026"
+  },
+  {
+   "file": "content/2026-06-17--00.jpg",
+   "date": "2026-07-16",
+   "time": "23:00",
+   "cc": "RS",
+   "city": "Belgrade",
+   "basis": "neighbors",
+   "note": "the same night-time group as the new pictures filed on 16 July"
+  },
+  {
+   "file": "content/2026-06-19--00.webp",
+   "date": "2026-07-18",
+   "time": "22:04",
+   "cc": "RS",
+   "city": "Belgrade",
+   "basis": "gps",
+   "note": "EXIF: 18 July 22:04, Belgrade"
+  },
+  {
+   "file": "content/2026-06-20--00.webp",
+   "date": "2026-07-19",
+   "time": "20:00",
+   "cc": "RS",
+   "city": "Belgrade",
+   "basis": "gps",
+   "note": "GPS: Belgrade; the next evening of the trip"
+  },
+  {
+   "file": "content/2026-06-22--00.mp4",
+   "date": "2026-07-20",
+   "time": "19:00",
+   "cc": "RS",
+   "city": "Belgrade",
+   "basis": "text",
+   "note": "the video file says it was made on 20 July"
+  },
+  {
+   "file": "content/2026-06-25--00.webp",
+   "date": "2026-07-21",
+   "time": "20:00",
+   "cc": "XK",
+   "city": "Pristina",
+   "basis": "gps",
+   "note": "GPS: Pristina; the new Pristina pictures are from 21 July"
+  },
+  {
+   "file": "content/2024-04-10--02.mp4",
+   "date": null,
+   "time": null,
+   "cc": "TR",
+   "city": "Istanbul",
+   "basis": "text"
+  },
+  {
+   "file": "content/2023-08-02--00.mp4",
+   "date": null,
+   "time": null,
+   "cc": "TR",
+   "city": "Istanbul",
+   "basis": "text"
+  }
+ ],
+ "oldNotes": [
+  {
+   "id": "cce31850",
+   "date": "2026-02-09",
+   "time": "17:41",
+   "cc": "DK",
+   "city": "Copenhagen",
+   "basis": "travels with the four pictures it describes"
+  }
+ ]
+}

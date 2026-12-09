@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { requiresLogin } from '../api'
-import { listDayCounts } from '../records'
+import { listDayCounts, type PlaceCounts } from '../records'
 import type { Session } from '../session'
 import { summarizeDays } from './archiveIndex'
 
-export type DayIndex = { status: 'loading' | 'ready' | 'error', days: Record<string, number> }
+/** `places` is how many memories each country holds (and each city in it): the same read that counts the days, so both stay in step. */
+export type DayIndex = { status: 'loading' | 'ready' | 'error', days: Record<string, number>, places: PlaceCounts }
 
 /**
  * The archive index: how many memories each journal day holds, for the whole diary, read in one cheap request that
@@ -12,7 +13,7 @@ export type DayIndex = { status: 'loading' | 'ready' | 'error', days: Record<str
  * so the year, month and day indicators always follow the active session's records.
  */
 export function useArchive(session: Session, online: boolean, active: () => boolean, expire: () => void) {
-  const [index, setIndex] = useState<DayIndex>({ status: 'loading', days: {} })
+  const [index, setIndex] = useState<DayIndex>({ status: 'loading', days: {}, places: {} })
   // Callers pass inline values. Reading them through a ref keeps load and refresh referentially stable.
   const latest = useRef({ session, online, active, expire })
   latest.current = { session, online, active, expire }
@@ -26,15 +27,15 @@ export function useArchive(session: Session, online: boolean, active: () => bool
     const mine = new AbortController()
     controller.current = mine
     // Keep showing the previous counts while a newer read is under way.
-    setIndex(old => old.status === 'ready' ? old : { status: 'loading', days: old.days })
+    setIndex(old => old.status === 'ready' ? old : { status: 'loading', days: old.days, places: old.places })
     listDayCounts(session.csrf, mine.signal).then(result => {
       if (mine.signal.aborted || !latest.current.active()) return
       loaded.current = true
-      setIndex({ status: 'ready', days: result.days })
+      setIndex({ status: 'ready', days: result.days, places: result.places })
     }).catch(cause => {
       if (mine.signal.aborted || !latest.current.active()) return
       if (requiresLogin(cause)) { expire(); return }
-      setIndex(old => ({ status: 'error', days: old.days }))
+      setIndex(old => ({ status: 'error', days: old.days, places: old.places }))
     })
   }, [])
 

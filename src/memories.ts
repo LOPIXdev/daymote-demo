@@ -43,6 +43,13 @@ export type AssetMetadata = {
   state: 'ready'
 }
 
+/**
+ * Where a memory happened, when the owner's archive knows. Only seed memories carry one: a visitor's own entry has no place and is
+ * never assigned to a country. `cc` is an ISO 3166-1 alpha-2 code (XK for Kosovo); `lat`, `lon` and `taken` are the original
+ * capture metadata that came with the picture.
+ */
+export type Place = { cc: string, city?: string, lat?: number, lon?: number, taken?: string }
+
 export type MemoryRecord = {
   id: string
   captured_at: string
@@ -60,6 +67,7 @@ export type MemoryRecord = {
   state: 'ready'
   version: number
   current_revision: Revision | null
+  place?: Place
 }
 
 export type Draft = Pick<MemoryCreate, 'id' | 'captured_at'>

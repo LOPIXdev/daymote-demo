@@ -5,7 +5,8 @@ import { dayLabel, isArchive, journalDay, localTime, methods, sources } from './
 import { itemId, journalContent, memoryOf, type TimelineItem } from './day'
 import { Icon } from './Icon'
 import { PrivateMedia, type PlaybackAccess } from './PrivateMedia'
-import { entryLink, type JournalView } from './navigation'
+import { entryLink, placeLink, type JournalView } from './navigation'
+import { placeLabel, takenLabel } from './places'
 import { RefineEntry } from './Refine'
 import { RevisionEditor, type DraftSeed } from './RevisionEditor'
 import type { Refinements } from './useRefinements'
@@ -87,6 +88,8 @@ export function EntryDetail({ item, zone, access, view, canDelete, refresh, remo
     <Metadata item={item} zone={zone}/>
     {isArchive(item.record) ? <dl className="entry-times">
       <dt>Filed under</dt><dd><time dateTime={journalDay(item.record.captured_at, zone)}>{dayLabel(journalDay(item.record.captured_at, zone))}</time></dd>
+      {placeLabel(item.record.place) && <><dt>Place</dt><dd><a className="hand-link" data-sound="archive" href={placeLink(item.record.place!.cc, view)}>{placeLabel(item.record.place)}</a></dd></>}
+      {takenLabel(item.record.place?.taken) && <><dt>Taken</dt><dd>{takenLabel(item.record.place?.taken)} <small>(local time there)</small></dd></>}
     </dl> : <dl className="entry-times">
       <dt>Captured</dt><dd>{Number.isFinite(Date.parse(memoryOf(item).captured_at)) ? <time dateTime={memoryOf(item).captured_at}>
         {dayLabel(journalDay(memoryOf(item).captured_at, zone))} · {localTime(memoryOf(item).captured_at, zone)} · {zone}

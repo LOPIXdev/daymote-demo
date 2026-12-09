@@ -49,7 +49,7 @@ under whatever licence the owner picks for the repository.
 (README, "Personal archive"). The files are the owner's own and are published with the site, so anyone can open or download them. Nothing was blurred, cropped or stripped;
 location metadata in the photos is preserved. **This repository does not claim that consent or licensing has been verified for the people shown.** Before the repository or site is
 made public, the owner confirms the rights and consent for each file. The source files stay in the ignored `temp/` folder, and a private reconciliation report stays in the
-ignored `.work/` folder; neither is published. About 190 MB of media is committed to Git, so confirm the repository size is acceptable for the host.
+ignored `.work/` folder; neither is published. About 360 MB of media is committed to Git since DEMO.5 (415 files; about 190 MB before the travel collection), so confirm the repository size is acceptable for the host.
 
 ### Later additions (DEMO.4): two voice recordings and one photograph
 
@@ -61,6 +61,23 @@ complementary journal entries, not transcripts. The photograph shows the owner a
 | `29.11.2026.m4a` | `public/demo-media/content/2026-11-29--00.m4a` | AAC, mono, 48 kHz (Apple Voice Memos, `audio/mp4`) | 84.1 s, 712,529 B | 29 Nov 2026, "A little message from the developer." |
 | `09.12.2026.m4a` | `public/demo-media/content/2026-12-09--00.m4a` | AAC, mono, 48 kHz (`audio/mp4`) | 93.1 s, 789,704 B | 9 Dec 2026, "Oh, you found me!" |
 | `09.12.2026.JPG` | `public/demo-media/content/2026-12-09--00.jpg` | JPEG 720x1280, orientation upright | 263,552 B | 9 Dec 2026, "One last little snapshot…" |
+
+### Travel collection (DEMO.5): 189 photographs and videos
+
+Owner-supplied, from six trip folders in the ignored `temp/` (`amsterdam-koln`, `belgrade-pristina_15-23july2026`, `berlin-prague-paris`, `istanbul`, `italy(naples-bari-rome)-viana-tirana`,
+`kopenhagen-zurich_6-12feb2026`): 132 photos and 57 videos, imported by `npm run travel:import` (README, "A world of memories"). Photos become WebP up to 1600 px, videos H.264/AAC up to 1280 px,
+with the same recipe as the rest of the archive; EXIF (including GPS) is kept in the converted photos. 184 files became new memories (about 167 MiB), 5 replaced the converted file of an
+earlier memory that shows the same picture, and 27 short diary passages were added as text memories. The originals are never touched; the five replaced converted files were moved to the
+ignored `.work/travel/replaced/`. Two source videos are cut short in the original and are published as far as they play (see `docs/travel-reconciliation.md`). The pictures show the owner,
+friends and strangers in public places, and are published with the site like the rest of the archive: **the owner confirms consent and rights for them too.**
+
+### Country stamps (DEMO.5)
+
+Twelve round passport stamps in `public/stamps/*.webp` (360x360, transparent, 22-34 KiB each), made by `npm run stamps:make` from `temp/country-stamps/`. They are **third-party sticker artwork**: the
+supplied file names read like listings of an online marketplace ("Seal Sticker Round Flag for Laptop Book Fridge..."), and no licence came with them. **Their licence for public redistribution is
+unresolved; do not deploy publicly until the owner confirms it or replaces the images** (keep the file names `public/stamps/<country>.webp`). Provenance, and what each stamp shows, is in
+`tools/archive/stamps.json`: Netherlands (a file with a numeric name), Austria, Czechia, Denmark, France, **Germany (the file is named "Ireland")**, Italy (its name ends in "Ireland"),
+**Kosovo (lettered Prizren)**, Serbia, Albania, Türkiye (lettered Turkey) and Switzerland (lettered Zürich).
 
 ### Soundscape (DEMO.4): jazz loop and interaction effects
 
@@ -131,3 +148,5 @@ project.
 5. **Redistribution rights for the jazz recording (`bg-music.mp3`) and the eight sound effects are unconfirmed.** Until the owner confirms (or replaces) them, do not deploy publicly. `public/sounds/` can be swapped for
    other files of the same names.
 6. The owner confirms rights and consent for the 29 Nov and 9 Dec voice recordings and the 9 Dec photograph (the same duty as the rest of section 3).
+7. **Redistribution rights for the twelve country stamps (`public/stamps/`) are unconfirmed** (third-party sticker artwork). Confirm, or replace the files of the same names, before any public deployment.
+8. The owner confirms rights and consent for the 189 travel photographs and videos of DEMO.5 (people and public places; GPS is kept in the files).

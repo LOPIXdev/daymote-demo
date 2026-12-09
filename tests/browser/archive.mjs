@@ -118,12 +118,12 @@ try {
   await t('month folders and day dots follow the manifest', async () => {
     const ctx = await context()
     const page = await freshDiary(ctx)
-    await goDay(page, '2023-07-18'); await settle(page)
+    await goDay(page, '2023-07-28'); await settle(page)
     const july = Object.keys(days).filter(date => date.startsWith('2023-07'))
     const folder = page.locator('.folder', { hasText: /^\s*July/i }).first()
     assert.match(await folder.innerText(), new RegExp(`${july.length}\\s*DAYS?`, 'i'))
-    const row = page.getByRole('button', { name: /^Tue 18 July/ })
-    assert.ok((await row.getAttribute('aria-label')).includes(plural(days['2023-07-18'], 'memory', 'memories')), await row.getAttribute('aria-label'))
+    const row = page.getByRole('button', { name: /^Fri 28 July/ })
+    assert.ok((await row.getAttribute('aria-label')).includes(plural(days['2023-07-28'], 'memory', 'memories')), await row.getAttribute('aria-label'))
     await ctx.close()
   })
 
@@ -166,10 +166,10 @@ try {
     const seen = []
     page.on('response', response => { const url = new URL(response.url()); if (url.pathname.includes(media)) seen.push({ file: url.pathname.slice(url.pathname.indexOf(media) + 1), status: response.status() }) })
     await enter(page); await openBook(page)
-    await goDay(page, '2023-07-18'); await settle(page)
+    await goDay(page, '2023-07-28'); await settle(page)
     await page.waitForTimeout(800)
     // The diary opens on Today. When Today holds archive photos (2026-12-09 does) they are the day the visitor really sees first.
-    const expected = [...files('2023-07-18'), ...(days[todayIso] ? files(todayIso) : [])].map(file => 'demo-media/' + file)
+    const expected = [...files('2023-07-28'), ...(days[todayIso] ? files(todayIso) : [])].map(file => 'demo-media/' + file)
     assert.ok(seen.length > 0, 'the day shows its photos')
     assert.ok(seen.every(item => expected.includes(item.file)), 'only this day\'s files were requested: ' + JSON.stringify(seen))
     assert.ok(seen.every(item => item.status === 200 || item.status === 206), JSON.stringify(seen))
@@ -204,7 +204,8 @@ try {
     await page.evaluate(() => { location.hash = '#settings' })
     const panel = page.locator('.loose-sheet[data-kind="settings"]')
     await panel.waitFor()
-    assert.match(await panel.innerText(), /\b0 of 50\b/, 'the archive is not counted: ' + (await panel.innerText()).slice(0, 400))
+    // the usage line is read from the database a moment after the panel opens
+    await waitFor(async () => /\b0 of 50\b/.test(await panel.innerText()), 'the usage line to say 0 of 50: the archive is not counted')
     await page.evaluate(() => { location.hash = '#today' })
     await putRows(page, await Promise.all(Array.from({ length: 50 }, (_, i) => fakeMemory(i + 1, anchor))))
     await saveText(page, 'ONE TOO MANY')
@@ -236,15 +237,16 @@ try {
     await ctx.close()
   })
 
-  await t('the day header names the place the diary text names, never a blanket Istanbul', async () => {
+  await t('the day header names where the day’s own memories were, in order, and never a blanket Istanbul', async () => {
     const ctx = await context()
     const page = await freshDiary(ctx)
     const meta = async date => { await goDay(page, date); await settle(page); return page.locator('.day-head .meta span').first().innerText() }
-    assert.equal(await meta('2026-06-19'), '2026 · Serbia · 1 memory')
-    assert.equal(await meta('2025-09-12'), '2025 · Paris, France · 1 memory')
+    assert.equal(await meta('2026-07-16'), `2026 · Belgrade, Serbia · ${plural(days['2026-07-16'], 'memory', 'memories')}`)
+    assert.equal(await meta('2025-09-14'), `2025 · Paris, France · ${plural(days['2025-09-14'], 'memory', 'memories')}`)
+    assert.equal(await meta('2026-02-10'), `2026 · Copenhagen, Denmark → Zurich, Switzerland · ${plural(days['2026-02-10'], 'memory', 'memories')}`, 'a day that crossed a border names both places')
     assert.equal(await meta('2017-01-17'), '2017 · 1 memory')
-    assert.ok(!(await meta('2023-07-18')).includes('Europe/Istanbul'))
-    await page.evaluate(() => { location.hash = '#archive/2026-06-19' }); await settle(page)
+    assert.ok(!(await meta('2023-07-28')).includes('Europe/Istanbul'))
+    await page.evaluate(() => { location.hash = '#archive/2026-07-16' }); await settle(page)
     await page.screenshot({ path: 'test-results/day-place.png' })
     await ctx.close()
   })

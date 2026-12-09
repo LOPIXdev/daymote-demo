@@ -54,7 +54,26 @@ async function guard<T>(stores: readonly StoreName[], mode: IDBTransactionMode, 
 
 // ----- memories -------------------------------------------------------------------------------------------------
 
+const byTime = (a: MemoryRecord, b: MemoryRecord) => {
+  const x = instant(a.captured_at), y = instant(b.captured_at)
+  return x === y ? (a.id < b.id ? -1 : 1) : x < y ? -1 : 1
+}
+
+/** One country's memories in the order of the diary, for the passport view. Only seed memories carry a place, so a visitor's entry is never listed here. */
+function listCountry(cc: string, params: URLSearchParams): Promise<Result> {
+  const limit = Math.min(100, Math.max(1, Number(params.get('limit') ?? 100)))
+  const offset = Math.max(0, Number(params.get('cursor') ?? 0) || 0)
+  if (!/^[A-Z]{2}$/.test(cc)) return Promise.reject(new ApiError(422, 'invalid_country'))
+  return guard(['memories'], 'readonly', async tx => {
+    const rows = (await allRows(tx)).map(row => row.record).filter(record => record.place?.cc === cc).sort(byTime)
+    const next = offset + limit < rows.length ? String(offset + limit) : null
+    return ok({ journal_zone: DEFAULT_JOURNAL_ZONE, country: cc, items: rows.slice(offset, offset + limit), next_cursor: next })
+  })
+}
+
 function listMemories(params: URLSearchParams): Promise<Result> {
+  const country = params.get('country')
+  if (country) return listCountry(country, params)
   const day = params.get('day')
   const from = day ?? params.get('from_day')
   const to = day ?? params.get('to_day')
@@ -65,10 +84,7 @@ function listMemories(params: URLSearchParams): Promise<Result> {
     const rows = (await allRows(tx)).map(row => row.record).filter(record => {
       const found = journalDay(record.captured_at, DEFAULT_JOURNAL_ZONE)
       return found >= from && found <= to
-    }).sort((a, b) => {
-      const x = instant(a.captured_at), y = instant(b.captured_at)
-      return x === y ? (a.id < b.id ? -1 : 1) : x < y ? -1 : 1
-    })
+    }).sort(byTime)
     const items = rows.slice(offset, offset + limit)
     const next = offset + limit < rows.length ? String(offset + limit) : null
     return ok({ journal_zone: DEFAULT_JOURNAL_ZONE, from_day: from, to_day: to, items, next_cursor: next })
@@ -81,11 +97,17 @@ function listMemories(params: URLSearchParams): Promise<Result> {
  */
 const dayCounts = () => guard(['memories'], 'readonly', async tx => {
   const days: Record<string, number> = {}
+  const places: Record<string, { count: number, cities: Record<string, number> }> = {}
   for (const row of await allRows(tx)) {
     const found = journalDay(row.record.captured_at, DEFAULT_JOURNAL_ZONE)
     days[found] = (days[found] ?? 0) + 1
+    const place = row.record.place
+    if (!place) continue
+    const entry = places[place.cc] ??= { count: 0, cities: {} }
+    entry.count++
+    if (place.city) entry.cities[place.city] = (entry.cities[place.city] ?? 0) + 1
   }
-  return ok({ journal_zone: DEFAULT_JOURNAL_ZONE, days })
+  return ok({ journal_zone: DEFAULT_JOURNAL_ZONE, days, places })
 })
 
 async function createMemory(body: Json): Promise<Result> {

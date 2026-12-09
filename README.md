@@ -47,7 +47,7 @@ public/demo-media/    the bundled sample media and, in content/, the personal ar
 tools/make-media.py   generates the built-in sample media from scratch
 tools/import-archive.mjs  development-time importer for the personal archive (not part of the site); tools/archive/diary.json holds its diary text
 tools/import-content.mjs  older folder importer for prepared sample content (see the warning in "Sample content")
-src/demo/sampleContent.json  the archive manifest written by the importer, plus the owner's later additions (189 days, 242 memories)
+src/demo/sampleContent.json  the archive manifest written by the importer, plus the owner's later additions (198 days, 453 memories)
 src/sound/            the optional soundscape: controller.ts (one controller for music, effects and the journal-media rules), effects.ts (the mapping), SoundToggle.tsx
 public/sounds/        the jazz loop and the interaction effects, built by tools/make-sounds.mjs from the owner's raw files
 src/diary/archiveIndex.ts  the year/month index and the "Through the years" span, derived from one cheap day-count read
@@ -73,7 +73,7 @@ Key properties:
 * **Welcome and entry.** "Enter the demo", "60-minute temporary session", "No account needed. Your changes are temporary." A short
   page-opening transition leads into the closed diary. The welcome states that private workspace sign-in is unavailable in this
   public build; no credential field exists, and nothing is asked, checked or stored.
-* **Personal archive.** The notebook a visitor opens is the demo author's own: 189 days between 2007 and 2026, 242 memories (174 photos, 55 videos, 2 voice recordings and 11 text-only
+* **Personal archive.** The notebook a visitor opens is the demo author's own: 198 days between 2007 and 2026, 453 memories (304 photos, 109 videos, 2 voice recordings and 38 text-only
   days), each with a short English diary note. It is bundled, immutable, never counted against the visitor's limits, and "Reset" restores it exactly. See
   [Personal archive](#personal-archive).
 * **Through the years.** A year selector (the year header in the archive) opens an index of every year from the first memory to now, populated years with
@@ -172,6 +172,7 @@ npm run build
 npm run test:browser     # builds the fixture diary (dist-fixture) and runs the browser suite in headless Chrome (needs Chrome installed)
 npm run test:sound       # browser tests against the production build (dist): soundscape, toggle, effect mapping, media coordination, new memories, layout, path prefix, asset sizes
 npm run test:archive     # browser tests against the real production build (dist): year selector, counts, lazy media, playback, path prefix, limits
+npm run test:places      # browser tests against the production build (dist): passport stamps, country notebook, place labels, counts after edits and reset, phone selector, path prefix
 npm run test:content     # imports a throwaway content folder into a temporary copy of the project and tests that copy; the project itself is never modified
 ```
 
@@ -199,8 +200,8 @@ Python). A private working ledger (`.work/`, ignored) makes re-runs fast.
 * **Dates come from the file names.** EXIF and creation dates are only weak evidence. A name that is not a real calendar date is held back, never "corrected".
 * **Conversions.** Photos become WebP up to 1600 px on the long side (EXIF, location and colour profile kept); videos become H.264/AAC MP4 up to 1280 px (HDR tone-mapped,
   already compatible files only remuxed with fast start). Nothing is blurred, cropped or stripped. Apple timed-metadata data streams in MOV files are dropped by the remux.
-* **Places.** The day header shows where the day happened only when the day's own text names it (`src/demo/places.json`, keyed by date; edit freely). Archive days that name no place show no location, never the journal's time zone. Visitor days and empty dates still show the time zone.
-* **Budget.** At most 22 MiB per asset and 320 MiB in total (currently 231 files, about 189 MiB); each file is also checked against the app's own media contract.
+* **Places.** Every archive memory may carry its own place (`place` in the seed: country code, city, and for new files the original coordinates and capture time). The day header names the places of that day's memories in order ("Copenhagen, Denmark → Zurich, Switzerland"); memories with no known place show none, never the journal's time zone. Visitor entries never get a place. Visitor days and empty dates still show the time zone. See [A world of memories](#a-world-of-memories-demo5).
+* **Budget.** At most 22 MiB per asset and 640 MiB in total (currently 415 files, about 360 MiB; the 320 MiB limit of DEMO.4 was raised for the travel collection, development-time only); each file is also checked against the app's own media contract.
 * **Lazy by design.** The first screen needs only the index (one read of day counts). A page requests only its own photos, a video is fetched when it is opened, and no archive
   byte is ever copied into IndexedDB.
 * **Time is not invented.** Archive memories are filed under a day with no claimed clock time; a synthetic minute only keeps the order within a day.
@@ -218,6 +219,32 @@ are untouched (a unit test pins them by hash). Run it after `archive:import`, wh
 byte for byte (AAC `.m4a` and an upright JPEG already play everywhere), so every tag and EXIF field stays.
 
 `npm run sounds:make` builds `public/sounds/` from `temp/sound-effects` and `temp/background-music`. See [docs/sound.md](docs/sound.md) for how the soundscape works.
+
+## A world of memories (DEMO.5)
+
+The archive grew by the owner's travel pictures: 189 files (132 photos, 57 videos) from six trips, kept in the ignored `temp/` and never modified. Nothing is uploaded or sent to a map or
+geocoding service; every decision is made locally from the files' own metadata and recorded in `tools/archive/travel.json` and `tools/archive/reconciliation.json`.
+
+```powershell
+npm run travel:import -- --dry-run   # checks every source file exists; converts nothing
+npm run travel:import                # converts (resumable), adds the memories, moves/places the earlier ones, rewrites the seed. Run ONCE on the DEMO.4 seed
+npm run stamps:make                  # the twelve country stamps -> public\stamps\*.webp (+ provenance in tools\archive\stamps.json)
+npm run travel:report                # writes docs\travel-reconciliation.md from the data above
+```
+
+* **Reconciliation.** Evidence order: capture metadata (EXIF / QuickTime, with GPS and the time-zone offset), then folder date ranges, the earlier diary text and the pictures themselves.
+  File modification times (never the export stamp) are the fallback. Each decision keeps its basis (`exif`, `quicktime`, `modified`, `gps`, `neighbors`, `visual`, `inferred`). The full report, with
+  every duplicate, correction and unresolved value, is [docs/travel-reconciliation.md](docs/travel-reconciliation.md).
+* **No silent loss.** Five new files are duplicates of earlier memories: the earlier memory keeps its id and text and takes the new original. Near-duplicates (the same moment, another frame) are
+  kept as memories of their own. A unit test pins the 242 earlier memories (ids, texts, notes, media identity) by hash.
+* **Per-memory places, shown by hand.** A small pin names the place beside a memory only where it changes, the day header names the day's places in order, and the entry detail adds the place and
+  the local capture time ("Taken"). Coordinates and capture times stay in the seed.
+* **Places I've been.** Twelve passport stamps (Türkiye, Netherlands, Germany, Italy, Albania, Austria, Czechia, France, Denmark, Switzerland, Serbia, Kosovo) sit in a collapsible block near the top
+  of the archive, each with its real memory count (read in the same request as the day counts, so deletes, resets and corrected dates are reflected). A stamp is a link to `#places/IT`: the
+  **country notebook** shows that country's memories in order, with a date line where the day changes and a pinned city where the city changes, the usual Original / Refined view, page-only
+  navigation and "Back to the diary by date". It is a second way through the same records (nothing is duplicated); an emptied country says so honestly and its stamp fades. On phones a small
+  globe tab on the left edge opens a paper sheet with the stamps and closes after a choice. No map library; hover and press feedback respects reduced motion.
+* **Stamps.** Matched by what they show, not by file name (the "Ireland" file is Germany; the Kosovo stamp is lettered Prizren). They are third-party sticker artwork: see [ASSETS.md](ASSETS.md).
 
 ## Sample content (older folder importer)
 

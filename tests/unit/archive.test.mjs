@@ -122,7 +122,7 @@ test('the public diary text is clean: no reconciliation notes, no instructions, 
   const texts = content.days.flatMap(day => day.items.flatMap(item => [item.text, item.note].filter(Boolean)))
   assert.ok(texts.length >= 150)
   for (const text of texts) {
-    assert.ok(text.length >= 12 && text.length <= 600, text)
+    assert.ok(text.length >= 8 && text.length <= 600, text) // a photo caption can be a few words: "The queue."
     assert.ok(!/VERIFY|Match:|Editorial note|TODO|placeholder|lorem|\bundefined\b|\bnull\b/i.test(text), text)
     assert.ok(!/in this photo|you can see/i.test(text), text)
   }

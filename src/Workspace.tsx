@@ -3,22 +3,26 @@ import { errorMessage, requiresLogin } from './api'
 import { Capture } from './Capture'
 import { dayItems, itemTime, journalContent, type TimelineItem } from './day'
 import { Archive } from './diary/Archive'
+import { Passport } from './diary/Passport'
 import { dayNumber, monthColor, monthKey, shortDate } from './diary/calendar'
 import { chooseMode, fitScale } from './diary/geometry'
 import { aboutAtoms, howToAtoms } from './diary/Intro'
-import { journalAtoms } from './diary/Journal'
+import { countryAtoms, journalAtoms } from './diary/Journal'
 import { useElementSize, useMediaQuery } from './diary/motion'
 import { Notebook, type Retreat } from './diary/Notebook'
 import { useBook, type Atom } from './diary/pages'
 import { sampleAtoms } from './diary/Sample'
 import { Tray } from './diary/Tray'
 import { useArchive } from './diary/useArchive'
+import { useCountry } from './useCountry'
+import { countries, countryOf } from './places'
+import { usesImportedContent } from './demo/seed.ts'
 import { Brand } from './Icon'
 import { HandArrow, HandRefresh } from './Hand'
 import { DemoPanel, SessionSlip, type DemoControls } from './DemoPanel'
 import { journalDay, shiftDay, type MemoryRecord } from './memories'
 import {
-  archiveLink, journalLink, sectionLink, type CaptureTool, type CoverSection, type JournalView, type Route,
+  archiveLink, journalLink, placeLink, sectionLink, type CaptureTool, type CoverSection, type JournalView, type Route,
 } from './navigation'
 import { deleteMemory, listDay } from './records'
 import { RefineDay } from './Refine'
@@ -30,7 +34,7 @@ import { useSaves } from './useSaves'
 import { SoundToggle } from './sound/SoundToggle'
 
 type Props = { route: Route, session: Session, expire: () => void, demo: DemoControls, entering?: boolean }
-type Target = { kind: 'cover' } | { kind: CoverSection } | { kind: 'day', day: string }
+type Target = { kind: 'cover' } | { kind: CoverSection } | { kind: 'day', day: string } | { kind: 'place', cc: string }
 /** A greeting and date for the closed cover, in the journal's time zone. */
 function greeting(zone: string) {
   const now = new Date()
@@ -39,7 +43,7 @@ function greeting(zone: string) {
   return { line: hour < 5 ? 'Still up?' : hour < 12 ? 'Good morning.' : hour < 18 ? 'Good afternoon.' : 'Good evening.', date }
 }
 
-const titles = { cover: 'Daymote diary', about: 'About Daymote', howto: 'How to use Daymote', sample: 'Sample diary', today: 'Today', archive: 'Archive',
+const titles = { places: 'Places I’ve been', cover: 'Daymote diary', about: 'About Daymote', howto: 'How to use Daymote', sample: 'Sample diary', today: 'Today', archive: 'Archive',
   capture: 'Quick capture', entry: 'Entry detail', settings: 'Demo settings' }
 const sectionOrder: Record<CoverSection, number> = { about: -3, howto: -2, sample: -1 }
 const sectionColor: Record<CoverSection, string> = { about: '#e9a23b', howto: '#e0605a', sample: '#7a5aa6' }
@@ -77,23 +81,28 @@ export function Workspace({ route, session, expire, demo, entering }: Props) {
   const online = true
   const [entryError, setEntryError] = useState('')
   const [archiveOpen, setArchiveOpen] = useState(false)
+  const [placesOpen, setPlacesOpen] = useState(false)
   const narrow = useMediaQuery('(max-width: 860px)')
-  const drawerOpen = archiveOpen && narrow
+  const drawerOpen = (archiveOpen || placesOpen) && narrow
+  const sheetOpen = placesOpen && narrow
+  const placesToggle = useRef<HTMLButtonElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
   const restoreFocus = useRef(false)
-  const drawerClose = useCallback(() => { restoreFocus.current = true; setArchiveOpen(false) }, [])
+  const wasSheet = useRef(false)
+  const drawerClose = useCallback(() => { restoreFocus.current = true; setArchiveOpen(false); setPlacesOpen(false) }, [])
   useEffect(() => {
     if (drawerOpen || !restoreFocus.current) return
     restoreFocus.current = false
-    toggle.current?.focus({ preventScroll: true })
+    ;(wasSheet.current ? placesToggle : toggle).current?.focus({ preventScroll: true })
   }, [drawerOpen])
+  useEffect(() => { if (drawerOpen) wasSheet.current = placesOpen }, [drawerOpen, placesOpen])
   useEffect(() => {
     if (!drawerOpen) return
     const key = (event: KeyboardEvent) => { if (event.key === 'Escape') drawerClose() }
     window.addEventListener('keydown', key)
-    const raf = requestAnimationFrame(() => document.querySelector<HTMLElement>('.archive-close')?.focus({ preventScroll: true }))
+    const raf = requestAnimationFrame(() => document.querySelector<HTMLElement>(placesOpen ? '.places-sheet .archive-close' : '.archive-close')?.focus({ preventScroll: true }))
     return () => { window.removeEventListener('keydown', key); cancelAnimationFrame(raf) }
-  }, [drawerOpen, drawerClose])
+  }, [drawerOpen, drawerClose, placesOpen])
   const [nudge, setNudge] = useState(0)
   const [swap, setSwap] = useState('')
   const [fly, setFly] = useState<{ id: number, rect: DOMRect, text: string, color: string } | null>(null)
@@ -113,10 +122,12 @@ export function Workspace({ route, session, expire, demo, entering }: Props) {
 
   const entryId = route.kind === 'entry' ? route.id : undefined
   const panel = route.kind === 'capture' || route.kind === 'settings' || route.kind === 'entry'
+  // A country notebook is a way through the same memories, so a stamp that is opened closes the phone's sheet.
+  useEffect(() => { setPlacesOpen(false) }, [route.kind === 'places' ? route.cc : undefined])
   const lastView = useRef<JournalView>('original')
   // A journal address without a view is the original timeline. Panels and the cover keep the view they came from.
-  const view: JournalView = route.kind === 'today' || route.kind === 'archive' || route.kind === 'entry' ? route.view ?? 'original' : lastView.current
-  if (route.kind === 'today' || route.kind === 'archive' || route.kind === 'entry') lastView.current = view
+  const view: JournalView = route.kind === 'today' || route.kind === 'archive' || route.kind === 'entry' || route.kind === 'places' ? route.view ?? 'original' : lastView.current
+  if (route.kind === 'today' || route.kind === 'archive' || route.kind === 'entry' || route.kind === 'places') lastView.current = view
   const shownView = useRef(view)
   useEffect(() => {
     if (shownView.current === view) return
@@ -144,14 +155,22 @@ export function Workspace({ route, session, expire, demo, entering }: Props) {
   const { today, zone } = journal
   const live: Target | undefined = route.kind === 'cover' ? { kind: 'cover' }
     : route.kind === 'about' || route.kind === 'howto' || route.kind === 'sample' ? { kind: route.kind }
-      : (route.kind === 'today' || route.kind === 'archive') && journal.day ? { kind: 'day', day: journal.day } : undefined
+      : route.kind === 'places' ? { kind: 'place', cc: route.cc }
+        : (route.kind === 'today' || route.kind === 'archive') && journal.day ? { kind: 'day', day: journal.day } : undefined
   const lastTarget = useRef<Target>({ kind: 'cover' })
   if (live) lastTarget.current = live
   const target: Target = live ?? lastTarget.current
   const day = target.kind === 'day' ? target.day : undefined
+  const placeCc = target.kind === 'place' ? target.cc : undefined
+  const country = useCountry(placeCc, session, active, expire)
+  const lastDay = useRef<string | undefined>(undefined)
+  if (target.kind === 'day') lastDay.current = target.day
   const backdrop = useBackdrop(session, online, panel ? day : undefined, active)
   const records = live ? journal.records : backdrop
   const items = day ? dayItems(records ?? [], day, zone) : []
+  const placeItems: TimelineItem[] = placeCc && country.records ? country.records.map(record => ({ kind: 'synced' as const, record })) : []
+  const stamp = countryOf(placeCc)
+  const refreshAll = useCallback(() => { refresh(); country.refresh() }, [refresh, country.refresh])
 
   // Entry detail (the loose sheet) reuses the established detail logic unchanged.
   const entry = journal.entry
@@ -173,17 +192,20 @@ export function Workspace({ route, session, expire, demo, entering }: Props) {
       : target.kind === 'day' ? journalAtoms({
         day: target.day, items, view, zone, access: playback, mode, online, status: live ? journal.status : 'ready', hasRecords: !!records,
         refresh, copy: dayText, provisional: journal.provisionalZone, today, freshFrom,
+      }) : target.kind === 'place' && stamp ? countryAtoms({
+        country: stamp, items: placeItems, view, zone, access: playback, mode, status: country.status, hasRecords: !!country.records, refresh: country.refresh,
+        back: !lastDay.current || lastDay.current === today ? journalLink({ kind: 'today' }, view) : archiveLink(lastDay.current, view), truncated: country.truncated, freshFrom,
       }) : []
   const book = useBook(atoms, mode)
-  const chapter = target.kind === 'day' ? 'day:' + target.day : target.kind
-  const order = target.kind === 'day' ? dayNumber(target.day) : target.kind === 'cover' ? -10 : sectionOrder[target.kind]
+  const chapter = target.kind === 'day' ? 'day:' + target.day : target.kind === 'place' ? 'place:' + target.cc : target.kind
+  const order = target.kind === 'day' ? dayNumber(target.day) : target.kind === 'place' ? 100000 + countries.findIndex(item => item.cc === target.cc) : target.kind === 'cover' ? -10 : sectionOrder[target.kind]
   const perView = mode === 'spread' ? 2 : 1
   const [position, setPosition] = useState({ chapter: '', index: 0 })
   const arrival = useRef<'start' | 'end'>('start')
   const lastIndex = mode === 'spread' ? Math.max(0, book.pageCount - 1) & ~1 : Math.max(0, book.pageCount - 1)
   const rawIndex = position.chapter === chapter ? position.index : 0
   const index = Math.min(mode === 'spread' ? rawIndex & ~1 : rawIndex, lastIndex)
-  const settled = target.kind !== 'day' || (live ? journal.status === 'ready' && !!journal.records : true)
+  const settled = target.kind === 'place' ? country.status !== 'loading' : target.kind !== 'day' || (live ? journal.status === 'ready' && !!journal.records : true)
   useLayoutEffect(() => {
     if (arrival.current === 'end' && book.ready && settled && chapter !== 'cover') {
       arrival.current = 'start'
@@ -229,10 +251,11 @@ export function Workspace({ route, session, expire, demo, entering }: Props) {
 
   const retreat: Retreat = route.kind === 'capture' ? 'capture' : panel ? 'panel' : 'none'
   const pages = book.pages
-  const journalRoute = target.kind === 'day' ? (route.kind === 'archive' || route.kind === 'entry' || target.day !== today
+  const journalRoute = target.kind === 'place' ? { kind: 'places' as const, cc: target.cc } : target.kind === 'day' ? (route.kind === 'archive' || route.kind === 'entry' || target.day !== today
     ? { kind: 'archive' as const, day: target.day } : { kind: 'today' as const }) : undefined
   const bookmark = target.kind === 'day' ? { text: shortDate(target.day), color: monthColor(monthKey(target.day)), token: target.day }
-    : target.kind === 'cover' ? null : { text: sectionLabel[target.kind], color: sectionColor[target.kind], token: target.kind }
+    : target.kind === 'place' ? { text: stamp?.name ?? target.cc, color: '#2f8f83', token: 'place:' + target.cc }
+      : target.kind === 'cover' ? null : { text: sectionLabel[target.kind], color: sectionColor[target.kind], token: target.kind }
 
   function openToday() { location.hash = journalLink({ kind: 'today' }, view) }
   function pick(picked: string, origin: HTMLElement) {
@@ -248,7 +271,7 @@ export function Workspace({ route, session, expire, demo, entering }: Props) {
     arrival.current = 'end'
     location.hash = journalLink({ kind: 'today' }, 'original')
   }, [])
-  const closeHref = target.kind === 'day' ? dayLink(target.day) : target.kind === 'cover' ? '#cover' : sectionLink(target.kind)
+  const closeHref = target.kind === 'place' ? placeLink(target.cc, view) : target.kind === 'day' ? dayLink(target.day) : target.kind === 'cover' ? '#cover' : sectionLink(target.kind)
   const captureTool: CaptureTool = route.kind === 'capture' ? route.tool ?? 'write' : 'write'
   const captureShown = useLinger(route.kind === 'capture', 520)
   const sheetShown = useLinger(route.kind === 'settings' || route.kind === 'entry', 420)
@@ -261,6 +284,8 @@ export function Workspace({ route, session, expire, demo, entering }: Props) {
   const recordsStamp = journal.records?.length ?? -1
   const isLive = live !== undefined
   useEffect(() => { if (day && isLive && journal.status === 'ready') refreshIndex() }, [recordsStamp, day, isLive, journal.status, refreshIndex])
+  const placeStamp = country.records?.length ?? -1
+  useEffect(() => { if (placeCc && country.status === 'ready') refreshIndex() }, [placeStamp, placeCc, country.status, refreshIndex])
 
   const delivery = () => 'Saved in this demo.'
   async function remove(id: string) {
@@ -269,7 +294,8 @@ export function Workspace({ route, session, expire, demo, entering }: Props) {
     if (!active()) return
     setEntryError('')
     journal.removeRecord(id)
-    refresh()
+    country.removeRecord(id)
+    refreshAll()
     // The entry sheet is not a day route, so the effect above would only run once the sheet closes.
     refreshIndex()
   }
@@ -305,7 +331,16 @@ export function Workspace({ route, session, expire, demo, entering }: Props) {
     <button ref={toggle} className="archive-toggle" data-sound="archive" aria-expanded={archiveOpen} inert={drawerOpen} onClick={() => setArchiveOpen(value => !value)}>
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Archive</span></button>
     <Archive className={archiveOpen ? 'open' : ''} drawer={narrow} onClose={drawerClose} today={today} selected={target.kind === 'day' ? target.day : undefined} zone={zone}
-      index={archive.index} summary={archive.summary} retry={archive.retry} online={online} onPick={pick}/>
+      index={archive.index} summary={archive.summary} retry={archive.retry} online={online} onPick={pick}
+      passport={usesImportedContent && !narrow ? <Passport places={archive.index.places} selected={placeCc}/> : undefined}/>
+    {usesImportedContent && <button ref={placesToggle} className="places-toggle" data-sound="archive" aria-expanded={sheetOpen} inert={drawerOpen} aria-label="Places I’ve been" onClick={() => { setArchiveOpen(false); setPlacesOpen(value => !value) }}>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.200 3 14.800 0 18M12 3c-3 3.200-3 14.800 0 18"/></svg></button>}
+    {usesImportedContent && <section className="places-sheet" data-open={sheetOpen || undefined} inert={!sheetOpen} aria-label="Places I’ve been">
+      <header className="archive-head"><span className="archive-title">Places I’ve been</span>
+        <button className="archive-close" data-sound="archive" onClick={drawerClose} aria-label="Close the places">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" aria-hidden="true"><path d="M5 5c5 4 9 9 14 14M19 5C14 9 10 14 5 19"/></svg></button></header>
+      {narrow && <Passport sheet places={archive.index.places} selected={placeCc} onChoose={drawerClose}/>}
+    </section>}
     <button className="archive-scrim" data-sound="archive" data-open={drawerOpen || undefined} tabIndex={-1} aria-hidden="true" onClick={drawerClose}/>
 
     <section className="stage" aria-label="Diary desk" inert={drawerOpen}>
@@ -333,14 +368,14 @@ export function Workspace({ route, session, expire, demo, entering }: Props) {
         aria-label={lastSheet.current === 'entry' ? 'Entry detail' : 'Demo settings'}>
         {lastSheet.current === 'entry' && <>
           <div className="sheet-bar">
-            <a ref={back} className="sheet-close hand-link" href={detailDay === today ? journalLink({ kind: 'today' }, view) : archiveLink(detailDay, view)}><HandArrow/><span>Back to journal</span></a>
+            <a ref={back} className="sheet-close hand-link" href={target.kind === 'place' ? placeLink(target.cc, view) : detailDay === today ? journalLink({ kind: 'today' }, view) : archiveLink(detailDay, view)}><HandArrow/><span>Back to journal</span></a>
             <button className="mini-link hand-link" disabled={!online} onClick={refresh}><HandRefresh/><span>Refresh</span></button>
           </div>
           {journal.status === 'loading' && !entry && <p role="status">Loading entry…</p>}
           {journal.status === 'error' && <p role="alert">Could not load this entry.{entry ? ' Showing the last loaded copy.' : ' Select Refresh to try again.'}</p>}
           {entryMissing && <p role="status">This entry is no longer in the diary.</p>}
           {entryError && <p role="alert">{entryError}</p>}
-          {detail && entryId && <EntryDetail key={entryId} item={detail} zone={zone} access={playback} view={view} refresh={refresh}
+          {detail && entryId && <EntryDetail key={entryId} item={detail} zone={zone} access={playback} view={view} refresh={refreshAll}
             canDelete={journal.status === 'ready'} remove={remove} refinements={refinements} onError={cause => {
             if (!active()) return
             if (requiresLogin(cause)) expire()

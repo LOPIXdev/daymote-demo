@@ -1,9 +1,10 @@
 import { UUID } from './memories.ts'
+import { countryOf } from './places.ts'
 
 export type JournalView = 'original' | 'refined'
 export type CaptureTool = 'write' | 'record' | 'photo' | 'video' | 'dictate'
 export type CoverSection = 'about' | 'howto' | 'sample'
-type JournalLocation = { kind: 'today' } | { kind: 'archive', day?: string } | { kind: 'entry', id: string }
+type JournalLocation = { kind: 'today' } | { kind: 'archive', day?: string } | { kind: 'entry', id: string } | { kind: 'places', cc: string }
 export type Route =
   | { kind: 'cover' | 'settings' | CoverSection }
   | { kind: 'capture', tool?: CaptureTool }
@@ -32,16 +33,19 @@ export function readRoute(hash = location.hash): Route {
   if (section === 'sample' && value === undefined) return { kind: 'sample' }
   if (section === 'today' && value === undefined) return { kind: 'today', ...view }
   if (section === 'archive' && (value === undefined || calendarDay(value))) return { kind: 'archive', day: value, ...view }
+  // The passport: `#places/IT` opens the notebook of one country (ISO 3166-1 alpha-2; XK is Kosovo).
+  if (section === 'places' && value !== undefined && countryOf(value.toUpperCase())) return { kind: 'places', cc: value.toUpperCase(), ...view }
   if (section === 'entry' && UUID.test(value ?? '')) return { kind: 'entry', id: value.toLowerCase(), ...view }
   return { kind: 'cover' }
 }
 
 export function journalLink(route: JournalLocation, view: JournalView) {
-  const path = route.kind === 'entry' ? `entry/${route.id}` : route.kind === 'archive' && route.day ? `archive/${route.day}` : route.kind
+  const path = route.kind === 'entry' ? `entry/${route.id}` : route.kind === 'places' ? `places/${route.cc}` : route.kind === 'archive' && route.day ? `archive/${route.day}` : route.kind
   return `#${path}${view === 'refined' ? '?view=refined' : ''}`
 }
 
 export const archiveLink = (day: string, view: JournalView = 'original') => journalLink({ kind: 'archive', day }, view)
+export const placeLink = (cc: string, view: JournalView = 'original') => journalLink({ kind: 'places', cc }, view)
 export const entryLink = (id: string, view: JournalView = 'original') => journalLink({ kind: 'entry', id }, view)
 export const captureLink = (tool?: CaptureTool) => tool ? `#capture/${tool}` : '#capture'
 export const sectionLink = (section: CoverSection) => `#${sectionHash[section]}`

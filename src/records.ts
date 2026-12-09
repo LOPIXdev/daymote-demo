@@ -48,6 +48,9 @@ export function memoryRecord(value: unknown): MemoryRecord {
     throw new Error('Invalid memory response')
   }
   if (r.current_revision !== null) revision(r.current_revision)
+  if (r.place !== undefined && !(typeof r.place === 'object' && r.place !== null && /^[A-Z]{2}$/.test(r.place.cc) && (r.place.city === undefined || typeof r.place.city === 'string'))) {
+    throw new Error('Invalid memory response')
+  }
   return r as MemoryRecord
 }
 
@@ -130,7 +133,9 @@ export async function listRange(csrf: string, from: string, to: string, signal?:
  * Memory counts for every journal day that has any, in one request. The archive uses it for its year, month and day
  * indicators. It carries no entry text and no media.
  */
-export async function listDayCounts(csrf: string, signal?: AbortSignal): Promise<{ zone: string, days: Record<string, number> }> {
+export type PlaceCounts = Record<string, { count: number, cities: Record<string, number> }>
+
+export async function listDayCounts(csrf: string, signal?: AbortSignal): Promise<{ zone: string, days: Record<string, number>, places: PlaceCounts }> {
   const data = await (await request('/memories/days', 'GET', csrf, undefined, signal)).json()
   if (!data || typeof data.journal_zone !== 'string' || !data.days || typeof data.days !== 'object' || Array.isArray(data.days)) throw new Error('Invalid journal response')
   journalDay(new Date(), data.journal_zone)
@@ -139,7 +144,35 @@ export async function listDayCounts(csrf: string, signal?: AbortSignal): Promise
     if (!/^\d{4}-\d\d-\d\d$/.test(day) || !Number.isSafeInteger(count) || (count as number) < 1) throw new Error('Invalid journal response')
     days[day] = count as number
   }
-  return { zone: data.journal_zone as string, days }
+  // How many memories each country holds, counted where the days are: one read for the calendar and the passport.
+  const places: PlaceCounts = {}
+  if (data.places !== undefined) {
+    if (!data.places || typeof data.places !== 'object' || Array.isArray(data.places)) throw new Error('Invalid journal response')
+    for (const [cc, entry] of Object.entries(data.places as Record<string, { count: unknown, cities: unknown }>)) {
+      if (!/^[A-Z]{2}$/.test(cc) || !entry || !Number.isSafeInteger(entry.count) || (entry.count as number) < 1 || !entry.cities || typeof entry.cities !== 'object') throw new Error('Invalid journal response')
+      places[cc] = { count: entry.count as number, cities: entry.cities as Record<string, number> }
+    }
+  }
+  return { zone: data.journal_zone as string, days, places }
+}
+
+const MAX_COUNTRY_PAGES = 12
+
+/** Every memory the archive places in one country, oldest first, read page by page through `country=CC`. Nothing is copied. */
+export async function listCountry(csrf: string, cc: string, signal?: AbortSignal): Promise<{ items: MemoryRecord[], truncated: boolean }> {
+  const items: MemoryRecord[] = []
+  let cursor: string | null = null
+  for (let page = 0; page < MAX_COUNTRY_PAGES; page++) {
+    const query = new URLSearchParams({ country: cc, limit: '100' })
+    if (cursor) query.set('cursor', cursor)
+    const data = await (await request('/memories?' + query, 'GET', csrf, undefined, signal)).json()
+    if (!data || data.country !== cc || !Array.isArray(data.items) || data.items.length > 100
+      || !(data.next_cursor === null || (typeof data.next_cursor === 'string' && data.next_cursor.length > 0))) throw new Error('Invalid journal response')
+    items.push(...data.items.map(memoryRecord))
+    cursor = data.next_cursor
+    if (!cursor) return { items, truncated: false }
+  }
+  return { items, truncated: true }
 }
 
 export async function readMemory(csrf: string, memoryId: string, signal: AbortSignal) {

@@ -998,3 +998,67 @@ input, textarea { color: var(--ink); }
   .desk-tools .sound-toggle { width: 38px; margin-left: 0; }
   .sound-toggle::after { content: ''; position: absolute; inset: 0 -3px; }
 }
+
+/* ───────────── places: the passport stamps and the country notebook ───────────── */
+.passport { flex: none; margin: 0 10px 0 14px; padding: 2px 4px 4px; border-radius: 10px 4px 12px 5px / 5px 11px 4px 10px; background: rgb(255 250 235 / 55%); box-shadow: inset 0 0 0 1.5px rgb(120 80 40 / 18%), 1px 2px 4px rgb(80 40 15 / 12%); }
+.passport-toggle { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 6px; width: 100%; padding: 6px 6px 4px; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; border-radius: 8px; }
+.passport-title { font: 700 22px/1 var(--hand); color: var(--ink); white-space: nowrap; }
+.passport-toggle small { grid-column: 1; grid-row: 2; margin-top: 2px; font: 600 10.5px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.passport-toggle svg { grid-column: 2; grid-row: 1 / 3; }
+.passport-toggle svg { flex: none; color: var(--ink-soft); transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
+.passport-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.passport-toggle:focus-visible, .passport-stamp:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.passport-note { margin: 0 0 2px 6px; font: 500 18px/1.1 var(--hand); color: var(--ink-soft); }
+.stamp-grid { list-style: none; margin: 0; padding: 8px 4px 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; }
+.passport-stamp { position: relative; display: block; border-radius: 50%; transform: rotate(var(--tilt, 0deg)); transition: transform .22s cubic-bezier(.3,1.5,.5,1), filter .2s; -webkit-tap-highlight-color: transparent; }
+.passport-stamp img { display: block; width: 100%; height: auto; aspect-ratio: 1; filter: drop-shadow(0 1px 1.5px rgb(60 30 10 / 30%)); user-select: none; }
+.passport-stamp b { position: absolute; right: -3px; bottom: -3px; min-width: 19px; padding: 3px 5px 2px; border-radius: 10px; background: var(--ink); color: #fffaf0; font: 700 10.5px/1 var(--sans); text-align: center; box-shadow: 0 1px 2px rgb(40 20 10 / 40%); }
+.passport-stamp:hover { transform: rotate(calc(var(--tilt, 0deg) * -.5)) scale(1.16); z-index: 2; filter: saturate(1.1); }
+.passport-stamp:active { transform: rotate(var(--tilt, 0deg)) scale(.92); filter: brightness(.96) saturate(1.25); transition-duration: .08s; }
+.passport-stamp[aria-current="page"] { box-shadow: 0 0 0 3px #fffaf0, 0 0 0 5px var(--ink); }
+.passport-stamp[data-empty] img { opacity: .4; filter: grayscale(1); }
+.passport-stamp[data-empty] b { background: var(--ink-faint); }
+@media (prefers-reduced-motion: reduce) {
+  .passport-stamp, .passport-toggle svg { transition: none; }
+  .passport-stamp:hover, .passport-stamp:active { transform: rotate(var(--tilt, 0deg)); }
+}
+.places-toggle, .places-sheet { display: none; }
+
+/* A place, written by hand beside a memory, and the country notebook's own page furniture. */
+.pin-mark { flex: none; }
+.head .pin { display: inline-flex; align-items: center; gap: 5px; min-width: 0; color: var(--berry); font: 700 22px/var(--L) var(--hand); letter-spacing: 0; text-transform: none; transform: rotate(-1.2deg); }
+.head .pin > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.place-head { display: flex; align-items: center; gap: 22px; height: 100%; }
+.place-stamp { flex: none; width: auto; height: calc(var(--L) * 3.7); aspect-ratio: 1; transform: rotate(-6deg); filter: drop-shadow(0 2px 2px rgb(60 30 10 / 30%)); }
+.place-head > div { min-width: 0; flex: 1; }
+.place-head .t-caps { height: var(--L); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; letter-spacing: .1em; }
+.place-head h2 { margin: 0; height: calc(var(--L) * 2); overflow: hidden; }
+.place-head .meta { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; margin: 0; font: 500 18px/var(--L) var(--sans); letter-spacing: .03em; color: var(--ink-soft); }
+.place-day { margin: 0; height: var(--L); font: 700 17px/var(--L) var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--berry); }
+.place-city { display: flex; align-items: center; gap: 7px; margin: 0; height: var(--L); font: 700 31px/var(--L) var(--hand); color: #2a7d72; transform: rotate(-1deg); transform-origin: 0 50%; }
+.place-city svg { width: 17px; height: 21px; }
+
+@media (max-width: 860px) {
+  .places-toggle { display: grid; place-items: center; position: fixed; z-index: 14; left: calc(env(safe-area-inset-left) + 190px); top: env(safe-area-inset-top); width: 44px; height: 44px; padding: 4px 0 0; border: 0; border-radius: 0 0 12px 12px;
+    background: linear-gradient(180deg, rgb(0 0 0 / 14%), transparent 30%), linear-gradient(100deg, #3a9a8c, #2a7d72); color: #fffaf0; box-shadow: 0 4px 8px -2px rgb(60 30 10 / 38%), inset 0 -2px 0 rgb(0 0 0 / 14%); transition: transform .25s cubic-bezier(.3,1.5,.5,1); }
+  .places-toggle:active { transform: translateY(2px); }
+  .places-toggle:focus-visible { outline: none; box-shadow: 0 0 0 3px #fffaf0, 0 0 0 6px var(--focus); }
+  /* The stamps open on a loose paper sheet over the desk and close as soon as one is chosen. */
+  .places-sheet { display: flex; flex-direction: column; position: fixed; z-index: 40; left: 50%; top: calc(env(safe-area-inset-top) + 8px); width: min(92vw, 380px); max-height: calc(100dvh - 24px - env(safe-area-inset-top)); overflow: hidden auto;
+    background: linear-gradient(#f9f0dc, #f0e1c4); border-radius: 6px 12px 8px 14px / 12px 6px 14px 8px; box-shadow: 0 14px 34px rgb(60 30 10 / 42%), inset 0 0 0 1.5px rgb(120 80 40 / 20%); padding-bottom: 12px;
+    transform: translate(-50%, -112%) rotate(-2deg); visibility: hidden; transition: transform .3s cubic-bezier(.5,0,.8,.5), visibility 0s .3s; }
+  .places-sheet[data-open] { transform: translate(-50%, 0) rotate(-.6deg); visibility: visible; transition: transform .42s cubic-bezier(.2,.9,.25,1), visibility 0s; }
+  .places-sheet .passport.sheet { margin: 0 16px; padding: 4px 6px 6px; }
+  .places-sheet .passport-note { margin: 2px 0 0 4px; font-size: 21px; }
+  .places-sheet .archive-title { font-size: 28px; }
+  .places-sheet .stamp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; padding: 10px 6px 6px; }
+  .places-sheet .passport-stamp:active { transform: rotate(var(--tilt, 0deg)) scale(.92); }
+  @media (prefers-reduced-motion: reduce) { .places-sheet, .places-sheet[data-open] { transition: none; } }
+}
+@media (max-width: 600px) { .places-toggle { left: calc(env(safe-area-inset-left) + 184px); } }
+/* On a narrow phone the top bar is full, so the globe hangs from the left edge of the desk, like a ribbon between pages. */
+@media (max-width: 520px) {
+  .places-toggle { left: 0; top: calc(env(safe-area-inset-top) + 76px); width: 40px; height: 46px; padding: 0; border-radius: 0 14px 14px 0;
+    background: linear-gradient(90deg, rgb(0 0 0 / 14%), transparent 30%), linear-gradient(100deg, #3a9a8c, #2a7d72); box-shadow: 3px 4px 8px -2px rgb(60 30 10 / 38%), inset -2px 0 0 rgb(0 0 0 / 14%); }
+  .places-toggle:active { transform: translateX(2px); }
+}

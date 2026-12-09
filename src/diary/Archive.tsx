@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import { calendarDay } from '../navigation'
 import { sound } from '../sound/index.ts'
 import { tallyText, yearSpan, type ArchiveSummary } from './archiveIndex'
@@ -17,6 +17,8 @@ type Props = {
   onPick: (day: string, origin: HTMLElement) => void
   /** Whether the diary is open to a day. Today and the selected day stay marked even when empty. */
   className?: string
+  /** The passport stamps, shown near the top on wide screens. Phones open them from their own toggle instead. */
+  passport?: ReactNode
   /** Narrow screens: the archive is a closed drawer until opened. */
   drawer?: boolean
   onClose?: () => void
@@ -30,7 +32,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
 const count = (n: number, one: string, many = one + 's') => `${n} ${n === 1 ? one : many}`
 const longDay = (day: string) => `${weekdayShort(day)} ${dayOfMonth(day)} ${MONTHS[Number(day.slice(5, 7)) - 1]} ${day.slice(0, 4)}`
 
-export function Archive({ today, selected, index, summary, retry, online, onPick, className, drawer, onClose }: Props) {
+export function Archive({ today, selected, index, summary, retry, online, onPick, className, drawer, onClose, passport }: Props) {
   const open_ = (className ?? '').includes('open')
   const focusYear = Number((selected ?? today).slice(0, 4))
   const [year, setYear] = useState(focusYear)
@@ -119,6 +121,8 @@ export function Archive({ today, selected, index, summary, retry, online, onPick
       <span className="today-sun" aria-hidden="true"/>
       <span><b>Today</b><small>{weekdayShort(today)}, {shortDate(today)}</small></span>
     </button>
+
+    {passport}
 
     <div className="years" role="group" aria-label="Year" onKeyDown={event => { if (event.key === 'Escape' && yearsOpen) yearKeys(event) }}>
       <button className="year-step" data-sound="archive" onClick={() => changeYear(year - 1)} disabled={year <= firstYear} aria-label={`Previous year, ${year - 1}`}>‹</button>
