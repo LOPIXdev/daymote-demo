@@ -173,6 +173,7 @@ npm run test:browser     # builds the fixture diary (dist-fixture) and runs the 
 npm run test:sound       # browser tests against the production build (dist): soundscape, toggle, effect mapping, media coordination, new memories, layout, path prefix, asset sizes
 npm run test:archive     # browser tests against the real production build (dist): year selector, counts, lazy media, playback, path prefix, limits
 npm run test:places      # browser tests against the production build (dist): passport stamps, country notebook, place labels, counts after edits and reset, phone selector, path prefix
+npm run test:mobile      # browser tests against the production build (dist): welcome-to-diary hand-over, phone header overlaps (320-430 px), phone geometry, rapid taps, archive and country selector, capture, audio, desktop regression
 npm run test:content     # imports a throwaway content folder into a temporary copy of the project and tests that copy; the project itself is never modified
 ```
 
@@ -302,6 +303,15 @@ not valid, the synthetic sample diary stays as it is. Re-import after any change
 
 When imported content is active, the old curated AI examples are not used: only your `.proposal.txt` files offer a simulated proposal, and every other entry says honestly that it has none.
 The visitor's own memories, edits and deletions are written to IndexedDB only; the bundled data and files are never modified, and *Reset* restores them exactly.
+
+## Phones (DEMO.6)
+
+* **Entering the demo** is one continuous movement: the welcome page's cover is flown (Web Animations, transform and opacity only) onto the diary's own closed cover, which is measured from layout so a hovering pointer cannot offset it, and only then is the welcome layer faded away. The diary behind it is mounted at once (`data-entering`, inert), the flight starts when it has laid out, and a 3.5 s safety timer finishes the hand-over on a very slow device. With reduced motion there is no flight, only a short cross-fade.
+* **Phone header** (`max-width: 860px`): the logo, Archive tab, session slip (a compact "60 min" with the full text as its accessible name), Close-diary icon, settings and sound toggle each have a reserved place in one row, so opening the notebook moves nothing. The Close-diary icon keeps its place and is `visibility: hidden` while the book is closed; below 360 px it folds into the logo. On wide screens the header is as before.
+* **Page turns** on one page use shorter timings and a leaf that is gone edge-on before it could land beside the book; the new page is revealed as the leaf passes upright.
+* **Viewport**: `svh` fallbacks and safe-area insets on the welcome page, header, pager, tray and country tab; landscape phones get their own compact layout.
+* The year drawer on a wide screen keeps its scroll position when a month folder opens or closes (the clicked tab stays where the pointer is).
+* Not covered: real iOS/Android browsers. The suite uses Chromium with touch emulation only.
 
 ## Regenerating the sample media
 

@@ -73,7 +73,7 @@ a { color: inherit; }
 
 /* ───────────── the desk ───────────── */
 .desk, .locked {
-  position: absolute; inset: 0; overflow: hidden;
+  position: absolute; inset: 0; overflow: hidden; overflow: clip;
   background:
     radial-gradient(1400px 820px at 60% 42%, #f8eddb 0%, #f1e3c8 52%, #e4d0ac 100%);
 }
@@ -102,6 +102,8 @@ a.brand:focus-visible .brand-plate { border-radius: 8px; box-shadow: 0 0 0 3px #
 .desk-tools .tool-link::after { left: 10px; right: 10px; opacity: .55; }
 .desk-tools .tool-link:hover, .desk-tools .tool-link[aria-current] { color: var(--ink); }
 .desk-tools .tool-link[aria-current]::after { clip-path: inset(0 0 0 0); opacity: 1; }
+/* The Close-diary link keeps a reserved place on phones (see the phone header); on a wide screen it is simply absent while the book is shut. */
+.desk-tools .close-link[data-away] { display: none; }
 .connection { display: inline-flex; align-items: center; gap: 6px; margin-right: 6px; font: 500 12px/1 var(--sans); color: var(--ink-soft); }
 .connection::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--sage-deep); box-shadow: 0 0 0 3px rgb(77 122 88 / 18%); }
 .connection.offline::before { background: var(--orange); box-shadow: 0 0 0 3px rgb(236 122 59 / 22%); }
@@ -252,7 +254,8 @@ a.brand:focus-visible .brand-plate { border-radius: 8px; box-shadow: 0 0 0 3px #
 .cover-leaf { --cu: var(--u); }
 .cover-leaf[data-state="open"] { --angle: -180deg; transition-duration: .95s; pointer-events: none; }
 .cover-leaf[data-state="closed"]:hover { --angle: -13deg; transition-duration: .42s; transition-timing-function: cubic-bezier(.3,.9,.3,1); }
-.cover-leaf[data-state="open"].single { animation: leaf-away .95s ease-in both; }
+.cover-leaf[data-state="open"].single { animation: leaf-away .72s ease-in both; transition-duration: .72s; }
+.cover-leaf.single { transition-duration: .8s; }
 .cover-leaf .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .cover-leaf .face.back { transform: rotateY(180deg); }
 .cover-leaf .face.front .art { position: absolute; inset: 0; background: url('./diary/art/cover.webp') left center / auto 100% no-repeat; filter: drop-shadow(calc(var(--u) * 8) calc(var(--u) * 14) calc(var(--u) * 20) rgb(50 24 8 / 45%)); }
@@ -343,6 +346,9 @@ a.brand:focus-visible .brand-plate { border-radius: 8px; box-shadow: 0 0 0 3px #
   animation-duration: var(--ms, .7s); animation-delay: var(--delay, 0ms); animation-fill-mode: both; animation-timing-function: cubic-bezier(.5,.02,.25,1); will-change: transform; }
 .leaf[data-dir="fwd"] { animation-name: leaf-fwd; }
 .leaf[data-dir="back"] { animation-name: leaf-back; }
+/* One page: the leaf lifts, passes edge-on and is gone before it could land outside the book, instead of lying down beside it. */
+.leaf.single[data-dir="fwd"] { animation-name: leaf-fwd-s; }
+.leaf.single[data-dir="back"] { animation-name: leaf-back-s; }
 .leaf.single { left: calc(var(--u) * 133); top: calc(var(--u) * 25); width: calc(var(--u) * 910); height: calc(var(--u) * 1362); }
 .leaf .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
 .leaf .face.back { transform: rotateY(180deg); }
@@ -709,7 +715,7 @@ input, textarea { color: var(--ink); }
 .locked .brand { position: static; }
 .login-notice { position: fixed; z-index: 6; left: 50%; top: 64px; transform: translateX(-50%); margin: 0; padding: 8px 16px; background: #fff6cf; box-shadow: 0 6px 12px -6px rgb(70 40 10 / 40%); font: 500 14px var(--sans); }
 .login-scene { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: clamp(16px, 4vw, 56px); width: min(1000px, 100%); height: 100%; }
-.login-cover { flex: none; height: min(82vh, 760px); aspect-ratio: 992 / 1411; filter: drop-shadow(0 26px 24px rgb(60 30 10 / 40%)); animation: rise .9s cubic-bezier(.2,.9,.25,1) both; transform: rotate(-1.5deg); }
+.login-cover { flex: none; height: min(82vh, 760px); height: min(82svh, 760px); aspect-ratio: 992 / 1411; filter: drop-shadow(0 26px 24px rgb(60 30 10 / 40%)); animation: rise .9s cubic-bezier(.2,.9,.25,1) both; transform: rotate(-1.5deg); }
 .login-cover img { display: block; width: 100%; height: 100%; }
 .login-tag { position: relative; flex: 0 1 392px; padding: 38px 32px 20px; background: var(--paper) url('./diary/art/paper-texture.webp') center / cover no-repeat; border-radius: 3px; box-shadow: 0 22px 34px -12px rgb(60 30 10 / 50%), 0 2px 4px rgb(60 30 10 / 24%); transform: rotate(1.2deg); animation: rise .9s .15s cubic-bezier(.2,.9,.25,1) both; }
 .login-tag::before { content: ''; position: absolute; left: -2px; right: -2px; top: -2px; height: 18px; background: linear-gradient(90deg, #f6cf6a, #f4b84a); opacity: .75; clip-path: polygon(0 20%, 3% 0, 6% 18%, 9% 0, 100% 0, 97% 100%, 0 100%); transform: translateY(-6px) rotate(-1deg); mix-blend-mode: multiply; }
@@ -742,13 +748,19 @@ input, textarea { color: var(--ink); }
 .demo-privacy summary { cursor: pointer; font-weight: 700; }
 .demo-privacy p { margin: 6px 0 0; }
 /* Leaving the welcome page: the tag lifts away, the cover leans in. The diary then opens from its closed cover. */
-.login-scene[data-leaving] .login-tag { transition: transform .6s cubic-bezier(.5,0,.8,.4), opacity .5s .08s ease-in; transform: translate(26px, -34px) rotate(5deg); opacity: 0; }
-.login-scene[data-leaving] .login-cover { transition: transform .62s cubic-bezier(.3,.1,.2,1); transform: translateX(8vw) rotate(0deg) scale(1.04); animation: none; }
-.desk[data-entering] .stage { animation: desk-in .7s cubic-bezier(.2,.9,.25,1) both; }
-@keyframes desk-in { from { opacity: 0; transform: translateX(-4vw) scale(.97); } to { opacity: 1; transform: none; } }
+.login-scene[data-leaving] .login-tag { animation: none; transition: transform .6s cubic-bezier(.5,0,.8,.4), opacity .5s .08s ease-in; transform: translate(26px, -34px) rotate(5deg); opacity: 0; }
+/* The cover itself waits where it is: it is flown to the diary's cover by script (Welcome.tsx) once the diary behind it is laid out. */
+.login-scene[data-leaving] .login-cover { animation: none; }
+.login-scene[data-leaving] .login-cover { will-change: transform; }
+.login-scene[data-leaving] .demo-enter { pointer-events: none; }
+.locked[data-handoff] { overflow: hidden; pointer-events: none; }
+/* Behind the flying cover the diary is already mounted: its chrome fades in while the cover is in the air, its own cover appears under the landed one. */
+.desk[data-entering] > :is(.brand, .desk-tools, .archive-toggle, .places-toggle, .archive, .tray) { opacity: 0; }
+.desk[data-entering='fly'] > :is(.brand, .desk-tools, .archive-toggle, .places-toggle, .archive, .tray), .desk[data-entering='land'] > :is(.brand, .desk-tools, .archive-toggle, .places-toggle, .archive, .tray) { opacity: 1; transition: opacity .5s .12s ease-out; }
+.desk[data-entering] .stage { opacity: 0; }
+.desk[data-entering='land'] .stage { opacity: 1; transition: opacity .18s linear; }
 @media (prefers-reduced-motion: reduce) {
-  .login-scene[data-leaving] .login-tag, .login-scene[data-leaving] .login-cover { transition: none; }
-  .desk[data-entering] .stage { animation: none; }
+  .login-scene[data-leaving] .login-tag { transition: none; }
 }
 
 /* ───────────── the temporary session slip and the demo notes ───────────── */
@@ -838,6 +850,8 @@ input, textarea { color: var(--ink); }
 @keyframes nudge-a { 0%, 100% { transform: none; } 35% { transform: translateX(-12px) rotate(-.7deg); } }
 @keyframes nudge-b { 0%, 100% { transform: none; } 35% { transform: translateX(-12px) rotate(.6deg); } }
 @keyframes leaf-away { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes leaf-fwd-s { 0% { transform: rotateY(0deg); opacity: 1; } 50% { transform: rotateY(-72deg) rotateZ(-.3deg); opacity: 1; } 80% { opacity: 0; } 100% { transform: rotateY(-104deg); opacity: 0; } }
+@keyframes leaf-back-s { 0% { transform: rotateY(-104deg); opacity: 0; } 20% { opacity: 0; } 50% { transform: rotateY(-72deg) rotateZ(.3deg); opacity: 1; } 100% { transform: rotateY(0deg); opacity: 1; } }
 @keyframes leaf-fwd { 0% { transform: rotateY(0deg); } 45% { transform: rotateY(-78deg) rotateZ(-.4deg); } 100% { transform: rotateY(-180deg); } }
 @keyframes leaf-back { 0% { transform: rotateY(-180deg); } 55% { transform: rotateY(-102deg) rotateZ(.4deg); } 100% { transform: rotateY(0deg); } }
 @keyframes shade-up { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 1; } }
@@ -852,7 +866,7 @@ input, textarea { color: var(--ink); }
   :root { --archive-w: 0px; }
   .desk { grid-template-columns: minmax(0, 1fr); }
   .stage { grid-column: 1; }
-  .stage-inner { inset: 62px 12px 86px 12px; }
+  .stage-inner { inset: calc(62px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) calc(86px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
   .brand-plate .brandmark { display: none; }
   .brand-plate .emblem { display: block; }
   /* The archive is a modal drawer: it slides in over the desk, everything behind it is inert, and picking a day closes it. */
@@ -871,23 +885,31 @@ input, textarea { color: var(--ink); }
   .years .year-step { width: 44px; height: 44px; }
   .years .year-trigger { height: 44px; min-width: 120px; }
   .year-card { min-height: 56px; }
-  .year-index { max-height: min(68vh, 540px); }
+  .year-index { max-height: min(68vh, 540px); max-height: min(68svh, 540px); }
   .year-meta .link { min-height: 44px; display: inline-flex; align-items: center; }
   .slip { min-height: 40px; align-items: center; }
   .slip:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #fffaf0, inset 0 0 0 4px var(--ink); }
-  .archive-toggle { display: flex; align-items: center; gap: 6px; position: fixed; z-index: 14; left: calc(env(safe-area-inset-left) + 76px); top: env(safe-area-inset-top); height: 44px; padding: 4px 14px 0 12px; border: 0; border-radius: 0 0 12px 12px;
-    background: linear-gradient(180deg, rgb(0 0 0 / 14%), transparent 30%), linear-gradient(100deg, var(--coral), var(--berry)); color: #fffaf0; font: 700 23px/1 var(--hand); box-shadow: 0 4px 8px -2px rgb(60 30 10 / 38%), inset 0 -2px 0 rgb(0 0 0 / 14%); transition: transform .25s cubic-bezier(.3,1.5,.5,1), box-shadow .25s; }
+  .archive-toggle { display: flex; align-items: center; gap: 4px; position: fixed; z-index: 14; left: calc(env(safe-area-inset-left) + 62px); top: env(safe-area-inset-top); height: 44px; padding: 4px 10px 0 8px; border: 0; border-radius: 0 0 12px 12px;
+    background: linear-gradient(180deg, rgb(0 0 0 / 14%), transparent 30%), linear-gradient(100deg, var(--coral), var(--berry)); color: #fffaf0; font: 700 20px/1 var(--hand); box-shadow: 0 4px 8px -2px rgb(60 30 10 / 38%), inset 0 -2px 0 rgb(0 0 0 / 14%); transition: transform .25s cubic-bezier(.3,1.5,.5,1), box-shadow .25s; }
   .archive-toggle:active { transform: translateY(2px); }
   .archive-toggle:focus-visible { outline: none; box-shadow: 0 0 0 3px #fffaf0, 0 0 0 6px var(--focus); }
   .archive-toggle svg { flex: none; }
   .archive-scrim { display: block; position: fixed; z-index: 35; inset: 0; border: 0; padding: 0; background: rgb(42 26 14 / 46%); opacity: 0; pointer-events: none; transition: opacity .3s; }
   .archive-scrim[data-open] { opacity: 1; pointer-events: auto; }
-  .brand, .desk-tools { top: calc(env(safe-area-inset-top) + 8px); }
-  .brand { left: calc(env(safe-area-inset-left) + 12px); }
-  .pager { bottom: auto; top: -22px; left: auto; right: 2px; text-align: right; }
+  /* The header is one deliberate row: logo, Archive tab, then the tools packed to the right. Every width from 320 up has a reserved place for each control (the Close-diary icon keeps its place while the book is closed), so opening the book moves nothing. */
+  .brand { top: calc(env(safe-area-inset-top) + 6px); left: calc(env(safe-area-inset-left) + 10px); }
+  .desk-tools { top: calc(env(safe-area-inset-top) + 2px); right: calc(env(safe-area-inset-right) + 8px); height: 44px; gap: 2px; }
+  .desk-tools .tool-link { box-sizing: border-box; min-width: 40px; height: 44px; justify-content: center; padding: 0 6px; }
+  .desk-tools .tool-link::after { left: 8px; right: 8px; bottom: 9px; }
+  .desk-tools .sound-toggle { width: 40px; height: 44px; margin: 0; }
+  .desk-tools .close-link[data-away] { display: inline-flex; visibility: hidden; pointer-events: none; }
+  .session-slip { position: relative; margin: 0 4px 0 0; padding: 2px 6px 4px; font-size: 19px; }
+  .session-slip::after { content: ''; position: absolute; inset: -8px 0; }
+  .session-slip svg, .session-slip .word { display: none; }
+  .pager { bottom: auto; top: -12px; left: 4px; right: auto; text-align: left; }
   .folder-tab, .folder-tab:hover { width: calc(100% - 4px); }
   .folder[data-open] .folder-tab, .folder[data-open] .folder-tab:hover { width: calc(100% + 10px); }
-  .tray { left: 50%; bottom: 8px; gap: 6px; }
+  .tray { left: 50%; bottom: calc(8px + env(safe-area-inset-bottom)); gap: 6px; }
   .tray-tool { padding: 8px 10px 6px 8px; font-size: 18px; gap: 5px; }
   .tray-tool .tool-icon { width: 22px; height: 22px; }
   .sync-slip { left: 10px; right: 10px; max-width: none; top: 50px; }
@@ -918,37 +940,45 @@ input, textarea { color: var(--ink); }
   .rec-clock output { font-size: 38px; }
   .capture-desk .sheet-close { right: 18px; top: 16px; }
   .book-wrap[data-retreat="capture"], .book-wrap[data-retreat="panel"] { transform: translateY(-4%) scale(.86); filter: saturate(.8) brightness(.8); opacity: .5; }
-  .desk-tools .tool-link { padding-inline: 8px; }
   .compare { grid-template-columns: 1fr; }
   .locked { display: flex; overflow: hidden auto; padding: 60px 16px 28px; overscroll-behavior: contain; }
   .login-scene { flex-direction: column; justify-content: center; gap: 0; height: auto; margin: auto; }
-  .login-cover { height: min(30vh, 280px); }
+  .login-cover { height: min(30vh, 280px); height: min(30svh, 280px); }
   .demo-stub { margin-inline: -6px; }
   .login-tag { flex: none; width: min(100%, 392px); margin-top: -26px; padding-top: 32px; }
-  .refine-slot { right: 14px; top: 50px; }
+  .refine-slot { right: 10px; top: 46px; }
+  .refine-slot .refine-day > button { height: 34px; min-height: 34px; padding-block: 0; }
 }
 @media (hover: none) { .composer .actions > .kbd-hint { display: none; } .composer .actions { justify-content: flex-end; } }
+@media (min-width: 560px) and (max-width: 860px) {
+  .session-slip { font-size: 21px; padding-inline: 11px; }
+  .session-slip svg, .session-slip .word { display: inline; }
+  .archive-toggle { font-size: 23px; }
+}
+@media (min-width: 375px) and (max-width: 860px) {
+  .desk-tools .sound-toggle { width: 44px; }
+}
 @media (max-width: 400px) {
-  .connection { font-size: 0; gap: 0; margin-right: 2px; }
-  .session-slip { margin-right: 2px; padding: 2px 7px 4px; font-size: 18px; }
-  .session-slip .word, .session-slip svg { display: none; }
   .tray { gap: 4px; }
   .tray-tool { padding: 7px 7px 5px 6px; font-size: 16px; gap: 3px; }
   .tray-tool .tool-icon { width: 18px; height: 18px; }
-  .archive-toggle { left: calc(env(safe-area-inset-left) + 70px); padding-inline: 10px 12px; font-size: 21px; }
 }
-@media (max-width: 520px) {
+@media (max-width: 699px) {
   .desk-tools .tool-link { font-size: 0; gap: 0; }
   .desk-tools .tool-link svg { width: 20px; height: 20px; }
 }
 /* Phones held sideways: the notebook needs every pixel of height, so the tray keeps to its icons. */
 @media (max-height: 500px) and (max-width: 860px) {
-  .stage-inner { inset: 46px 10px 50px 10px; }
-  .tray { bottom: 4px; gap: 6px; }
+  .stage-inner { inset: calc(46px + env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) calc(50px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
+  .tray { bottom: calc(4px + env(safe-area-inset-bottom)); gap: 6px; }
   .tray-tool { padding: 4px 10px 3px 8px; font-size: 17px; }
   .tray-tool .tool-icon { width: 18px; height: 18px; }
   .archive-toggle { height: 38px; }
-  .pager { top: -14px; left: 4px; right: auto; text-align: left; }
+  /* Sideways the book is centred with free paper-coloured desk on both sides: the page count and the AI suggestion button live in the left margin. */
+  .pager { position: fixed; z-index: 13; top: calc(env(safe-area-inset-top) + 50px); left: calc(env(safe-area-inset-left) + 12px); bottom: auto; right: auto; text-align: left; }
+  .refine-slot { left: calc(env(safe-area-inset-left) + 12px); right: auto; top: calc(env(safe-area-inset-top) + 72px); align-items: flex-start; }
+  .refine-slot .refine-panel { left: 0; right: auto; width: min(520px, 54vw); }
+  .refine-slot .refine-day > button { font-size: 13px; padding-inline: 10px; }
   .loose-sheet, .capture-sheet { top: 42px; }
   .loose-sheet { bottom: 54px; }
 }
@@ -958,6 +988,27 @@ input, textarea { color: var(--ink); }
   .pager { bottom: -56px; }
   .today-tab { padding-block: 5px; }
   .folder-tab { height: 42px; }
+}
+
+/* The welcome page on short screens (a phone with its browser bars showing, or held sideways): the paper tightens so the Enter stub stays in view. */
+@media (max-width: 860px) and (max-height: 700px) and (orientation: portrait) {
+  .locked { padding-top: 54px; padding-bottom: 20px; }
+  .login-cover { height: min(21svh, 200px); }
+  .login-tag { margin-top: -20px; padding: 26px 24px 16px; }
+  .login-tag .whisper { font-size: 30px; }
+  .login-tag h2 { font-size: 22px; margin-bottom: 6px; }
+  .login-tag .lede { font-size: 19px; margin-bottom: 12px; }
+  .demo-stub { margin-top: 12px; padding-block: 10px; }
+}
+@media (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+  .locked { padding: 48px 20px 14px; }
+  .login-scene { flex-direction: row; align-items: center; justify-content: center; gap: 22px; width: 100%; margin: auto; }
+  .login-cover { height: min(66svh, 260px); }
+  .login-tag { flex: 0 1 430px; width: auto; margin: 0; padding: 26px 26px 16px; }
+  .login-tag .whisper { font-size: 30px; }
+  .login-tag h2 { font-size: 22px; }
+  .login-tag .lede { font-size: 19px; margin-bottom: 10px; }
+  .demo-stub { margin-top: 10px; padding-block: 9px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -995,11 +1046,9 @@ input, textarea { color: var(--ink); }
 @keyframes sound-draw { from { stroke-dashoffset: 40; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
 @keyframes sound-hum { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 .locked-bar .sound-toggle { margin: -6px 0 -6px 0; }
-@media (max-width: 350px) {
-  /* The header is tight: the logo already closes the diary, so the duplicate icon makes way for the sound toggle. Its touch target stays 44 px wide. */
-  .desk-tools .tool-link[href="#cover"] { display: none; }
-  .desk-tools .sound-toggle { width: 38px; margin-left: 0; }
-  .sound-toggle::after { content: ''; position: absolute; inset: 0 -3px; }
+@media (max-width: 359px) {
+  /* Below 360 px the header is full: the logo already closes the diary (same link), so its duplicate icon makes way, in both states. */
+  .desk-tools .close-link, .desk-tools .close-link[data-away] { display: none; }
 }
 
 /* ───────────── places: the passport stamps and the country notebook ───────────── */
@@ -1059,9 +1108,10 @@ input, textarea { color: var(--ink); }
   @media (prefers-reduced-motion: reduce) { .places-sheet, .places-sheet[data-open] { transition: none; } }
 }
 @media (max-width: 600px) { .places-toggle { left: calc(env(safe-area-inset-left) + 184px); } }
-/* On a narrow phone the top bar is full, so the globe hangs from the left edge of the desk, like a ribbon between pages. */
+/* On a narrow phone the top bar is full, so the globe hangs from the left edge of the desk just above the capture tray (where the thumb is), clear of the book. It steps aside while a sheet covers the desk. */
 @media (max-width: 520px) {
-  .places-toggle { left: 0; top: calc(env(safe-area-inset-top) + 76px); width: 40px; height: 46px; padding: 0; border-radius: 0 14px 14px 0;
+  .places-toggle { left: 0; top: auto; bottom: calc(env(safe-area-inset-bottom) + 66px); width: 40px; height: 46px; padding: 0; border-radius: 0 14px 14px 0;
     background: linear-gradient(90deg, rgb(0 0 0 / 14%), transparent 30%), linear-gradient(100deg, #3a9a8c, #2a7d72); box-shadow: 3px 4px 8px -2px rgb(60 30 10 / 38%), inset -2px 0 0 rgb(0 0 0 / 14%); }
   .places-toggle:active { transform: translateX(2px); }
+  .desk:is([data-route='capture'], [data-route='settings'], [data-route='entry']) .places-toggle { visibility: hidden; pointer-events: none; }
 }

@@ -2,6 +2,7 @@ import { SessionGone, STORES, request, transact, type Tx } from './db.ts'
 import { demoLimits } from './limits.ts'
 import { journalDay } from '../memories.ts'
 import { seedRows } from './seed.ts'
+import { uuid } from '../uuid.ts'
 
 /**
  * The temporary demo session. It lives in IndexedDB (store `meta`, key `session`) so that a refresh resumes it and
@@ -91,7 +92,7 @@ export async function enter(): Promise<DemoSession> {
     if (stored && Date.now() < stored.expiresAt) return stored
     await wipe(tx, true)
     const now = Date.now()
-    const fresh: DemoSession = { id: crypto.randomUUID(), startedAt: now, expiresAt: now + demoLimits.sessionMs, epoch: 1, anchorDay: journalDay(new Date(now), ZONE) }
+    const fresh: DemoSession = { id: uuid(), startedAt: now, expiresAt: now + demoLimits.sessionMs, epoch: 1, anchorDay: journalDay(new Date(now), ZONE) }
     await plant(tx, fresh)
     return fresh
   })

@@ -10,6 +10,7 @@ import { placeLabel, takenLabel } from './places'
 import { RefineEntry } from './Refine'
 import { RevisionEditor, type DraftSeed } from './RevisionEditor'
 import type { Refinements } from './useRefinements'
+import { uuid } from './uuid.ts'
 
 export function CopyText({ text, label = 'Copy' }: { text: string, label?: string }) {
   const [feedback, setFeedback] = useState('')
@@ -103,7 +104,7 @@ export function EntryDetail({ item, zone, access, view, canDelete, refresh, remo
     <RevisionEditor record={item.record} visible={view === 'refined'} csrf={access.csrf} canSave={canDelete}
       active={access.active} expire={access.expire} refresh={refresh} seed={seed} onEditing={setEditing} onSaved={saved}/>
     {view === 'refined' && <RefineEntry record={item.record} refinements={refinements} online={canDelete}
-      editing={editing} onEdit={proposal => setSeed({ key: crypto.randomUUID(), text: proposal.text ?? '', note: proposal.note ?? '' })}/>}
+      editing={editing} onEdit={proposal => setSeed({ key: uuid(), text: proposal.text ?? '', note: proposal.note ?? '' })}/>}
     <div className="entry-actions">
       {text && <CopyText text={text} label={revision ? 'Copy refined text' : 'Copy original'}/>}
       <button className="destructive" data-sound="tap" disabled={!canDelete} onClick={() => { setDialogError(''); setConfirm(true) }}>Delete entry</button>

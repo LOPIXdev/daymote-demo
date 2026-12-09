@@ -72,6 +72,8 @@ export const enterButton = page => page.getByRole('button', { name: /Enter the d
 export async function enter(page) {
   await enterButton(page).click()
   await page.locator('.book[data-state="closed"]').waitFor({ timeout: 10000 })
+  // The welcome page hands over to the diary with a short animation; the diary is usable once its layer has gone.
+  await page.locator('.locked').waitFor({ state: 'detached', timeout: 10000 })
 }
 export async function openBook(page) {
   await page.locator('.cover-hit').click()

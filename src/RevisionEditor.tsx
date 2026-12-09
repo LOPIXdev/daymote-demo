@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 're
 import { ApiError, requiresLogin } from './api'
 import { currentNote, originalOf, validText, type MemoryRecord } from './memories'
 import { reviseMemory, type RevisionContent } from './records'
+import { uuid } from './uuid.ts'
 
 type Draft = { base: MemoryRecord, text: string, note: string, fromProposal?: boolean }
 /** Owner-edited AI proposal text. Saving it is a manual revision with owner provenance, never an acceptance. */
@@ -70,7 +71,7 @@ export function RevisionEditor({ record, visible, csrf, canSave, active, expire,
   async function save(event: FormEvent) {
     event.preventDefault()
     if (!draft || blocked || saving.current || !active()) return
-    const current = retry ? prior : { id: crypto.randomUUID(), version: draft.base.version, content }
+    const current = retry ? prior : { id: uuid(), version: draft.base.version, content }
     attempt.current = current
     saving.current = true
     setBusy(true)

@@ -39,7 +39,8 @@ export type NotebookProps = {
 }
 
 let fxId = 0
-const MS = { turn: 700, flurry: 1000, close: 900, open: 1150 }
+/** Phones turn, open and close the book a little faster than the spread does: shorter, with the page revealed sooner. */
+const MS = { spread: { turn: 700, flurry: 1000, close: 900, open: 1150 }, single: { turn: 560, flurry: 800, close: 760, open: 900 } } as const
 
 /**
  * Where inside each animation the sound belongs, in ms from its start: paper as the leaf lifts, and the closing
@@ -56,9 +57,10 @@ function soundFor(fx: Fx) {
 function plan(prev: Snap | undefined, next: Snap, reduced: boolean): Fx | null {
   if (!prev || reduced || prev.layout !== next.layout) return null
   const id = ++fxId
-  if (prev.state === 'closed' && next.state === 'open') return { id, variant: 'open', dir: 1, ms: MS.open }
+  const times = MS[next.layout]
+  if (prev.state === 'closed' && next.state === 'open') return { id, variant: 'open', dir: 1, ms: times.open }
   if (prev.state === 'open' && next.state === 'closed') {
-    return { id, variant: 'close', dir: -1, ms: MS.close, ghostLeft: prev.left, ghostRight: prev.right }
+    return { id, variant: 'close', dir: -1, ms: times.close, ghostLeft: prev.left, ghostRight: prev.right }
   }
   if (prev.state === 'closed') return null
   const sameChapter = prev.chapter === next.chapter
@@ -68,12 +70,14 @@ function plan(prev: Snap | undefined, next: Snap, reduced: boolean): Fx | null {
   const near = sameChapter ? Math.abs(delta) <= 2 : Math.abs(delta) <= 1.01
   const variant: Variant = near ? 'turn' : 'flurry'
   const single = next.layout === 'single'
-  const fx: Fx = { id, variant, dir, ms: variant === 'turn' ? MS.turn : MS.flurry }
+  const fx: Fx = { id, variant, dir, ms: variant === 'turn' ? times.turn : times.flurry }
   if (dir === 1) {
     fx.leafFront = single ? prev.left : prev.right
     if (!single) fx.ghostLeft = prev.left
   } else {
     if (!single) fx.leafBack = prev.left
+    // On one page the leaf swings back carrying the page it lands on, so landing needs no swap.
+    else fx.leafFront = next.left
     fx.ghostRight = single ? prev.left : prev.right
   }
   return fx
@@ -147,7 +151,9 @@ export function Notebook(props: NotebookProps) {
   const turnMs = fx?.ms ?? 0
   const bases = (side: 'left' | 'right') => {
     if (!fx) return 0
-    if (variant === 'open') return side === 'right' ? 760 : 900
+    if (variant === 'open') return single ? 560 : side === 'right' ? 760 : 900
+    // One page: the new page is uncovered as the leaf passes upright (a little before half way), and when the leaf swings back it lands on the page already written.
+    if (single) return fx.dir === 1 ? Math.round(turnMs * 0.38) : 0
     if (fx.dir === 1) return side === 'right' ? Math.round(turnMs * 0.32) : Math.round(turnMs * 0.8)
     return side === 'left' ? Math.round(turnMs * 0.32) : Math.round(turnMs * 0.8)
   }

@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
 import { ApiError, requiresLogin } from './api'
 import type { MemoryRecord } from './memories'
+import { uuid } from './uuid.ts'
 import {
   acceptRefinement, isTerminal, newAttempt, readAiStatus, readRefinement, rejectRefinement, requestProblem, requestRefinement,
   type AiStatus, type Attempt, type Refinement, type RequestProblem,
@@ -100,7 +101,7 @@ export function useRefinements(csrf: string, active: () => boolean, expire: () =
     const result = job?.result
     if (!job || job.decision || result?.state !== 'proposed' || record.version !== result.input_version
       || (record.current_revision?.id ?? null) !== result.source_revision_id) return
-    const acceptId = job.acceptId ?? crypto.randomUUID()
+    const acceptId = job.acceptId ?? uuid()
     const attempt = job.attempt
     update(attempt, old => ({ ...old, decision: 'accepting', decisionError: undefined, acceptId }))
     try {

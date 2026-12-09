@@ -6,6 +6,7 @@ import type { MediaDraft, MediaInput, MediaTransfer } from './mediaTransfer'
 import { assetLabels, beginDraft, validText, type Draft } from './memories'
 import { OriginalPlayer } from './OriginalPlayer'
 import { recordingFormat, useAudioRecorder } from './useAudioRecorder'
+import { uuid } from './uuid.ts'
 
 type Selection = { draft: MediaDraft, input: MediaInput }
 
@@ -42,7 +43,7 @@ export function MediaComposer({ visible, active, transfer, tool, onSaved, onDirt
   const alive = useRef(false)
   const target = useRef<HTMLDivElement>(null)
   useEffect(() => { alive.current = true; return () => { alive.current = false } }, [])
-  const canStage = !!globalThis.indexedDB && !!globalThis.crypto?.randomUUID
+  const canStage = !!globalThis.indexedDB
 
   async function select(kind: MediaKind, blob: Blob, name: string, identity: Draft, source?: 'recording' | 'paste' | 'drop', notice = '') {
     if (locked.current || !active()) return
@@ -54,7 +55,7 @@ export function MediaComposer({ visible, active, transfer, tool, onSaved, onDirt
       const { mime, extension } = await inspectMedia(kind, blob)
       if (!alive.current || !active()) return
       const prefix = source === 'paste' ? 'screenshot' : source === 'recording' ? 'recording' : kind
-      const input = { id: crypto.randomUUID(), kind, filename: safeFilename(name) ? name : `${prefix}.${extension}`, mime, blob }
+      const input = { id: uuid(), kind, filename: safeFilename(name) ? name : `${prefix}.${extension}`, mime, blob }
       const draft: MediaDraft = source === 'recording' ? { ...identity, capture_method: 'audio_recording', original_audio_asset_id: input.id }
         : { ...identity, capture_method: 'media_import' }
       setSelection({ draft, input })

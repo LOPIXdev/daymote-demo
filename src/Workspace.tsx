@@ -17,6 +17,7 @@ import { useArchive } from './diary/useArchive'
 import { useCountry } from './useCountry'
 import { countries, countryOf } from './places'
 import { usesImportedContent } from './demo/seed.ts'
+import type { Entering } from './App'
 import { Brand } from './Icon'
 import { HandArrow, HandRefresh } from './Hand'
 import { DemoPanel, SessionSlip, type DemoControls } from './DemoPanel'
@@ -33,7 +34,7 @@ import { useRefinements } from './useRefinements'
 import { useSaves } from './useSaves'
 import { SoundToggle } from './sound/SoundToggle'
 
-type Props = { route: Route, session: Session, expire: () => void, demo: DemoControls, entering?: boolean }
+type Props = { route: Route, session: Session, expire: () => void, demo: DemoControls, entering?: Entering, onReady?: () => void }
 type Target = { kind: 'cover' } | { kind: CoverSection } | { kind: 'day', day: string } | { kind: 'place', cc: string }
 /** A greeting and date for the closed cover, in the journal's time zone. */
 function greeting(zone: string) {
@@ -76,7 +77,7 @@ function useBackdrop(session: Session, online: boolean, day: string | undefined,
   return state && state.day === day ? state.records : undefined
 }
 
-export function Workspace({ route, session, expire, demo, entering }: Props) {
+export function Workspace({ route, session, expire, demo, entering, onReady }: Props) {
   // Data is local to this browser, so there is no connection state. The diary is always "reachable".
   const online = true
   const [entryError, setEntryError] = useState('')
@@ -185,6 +186,17 @@ export function Workspace({ route, session, expire, demo, entering }: Props) {
   const [setStage, stage] = useElementSize<HTMLDivElement>()
   const measured = stage.w > 0 && stage.h > 0
   const mode = measured ? chooseMode(stage.w, stage.h) : 'spread'
+  // While the welcome page hands over, tell it once the diary is laid out, so its cover can fly to the diary's own cover.
+  useEffect(() => {
+    if (!entering || !measured) return
+    const frame = requestAnimationFrame(() => onReady?.())
+    return () => cancelAnimationFrame(frame)
+  }, [entering === undefined, measured]) // eslint-disable-line react-hooks/exhaustive-deps
+  const wasEntering = useRef(!!entering)
+  useEffect(() => {
+    if (entering) { wasEntering.current = true; return }
+    if (wasEntering.current) { wasEntering.current = false; heading.current?.focus({ preventScroll: true }) }
+  }, [entering])
   const scale = measured ? fitScale(mode, stage.w, stage.h) : 0.5
   const dayText = items.map(item => dayTextOf(item, view)).filter(Boolean).join('\n\n')
   const atoms: Atom[] = target.kind === 'about' ? aboutAtoms(mode) : target.kind === 'howto' ? howToAtoms(mode)
@@ -315,7 +327,7 @@ export function Workspace({ route, session, expire, demo, entering }: Props) {
   </> : null
   const refineItems = items.flatMap(item => item.kind === 'synced' ? [item.record] : [])
 
-  return <main className="desk" data-route={route.kind} data-mode={mode} data-archive={archiveOpen || undefined} data-entering={entering || undefined}>
+  return <main className="desk" data-route={route.kind} data-mode={mode} data-archive={archiveOpen || undefined} data-entering={entering} inert={entering !== undefined}>
     <h1 ref={heading} tabIndex={-1} className="visually-hidden">{titles[route.kind]}</h1>
 
     <a className="brand" href="#cover" inert={drawerOpen} aria-label="Daymote. Close the diary and return to the cover" title="Close the diary">
@@ -323,7 +335,8 @@ export function Workspace({ route, session, expire, demo, entering }: Props) {
     </a>
     <div className="desk-tools" inert={drawerOpen}>
       <SessionSlip expires={session.expires} current={route.kind === 'settings'}/>
-      {target.kind !== 'cover' && !panel && <a className="tool-link hand-link" href="#cover"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 15h12"/></svg>Close diary</a>}
+      <a className="tool-link hand-link close-link" href="#cover" data-away={target.kind === 'cover' || panel ? true : undefined} tabIndex={target.kind === 'cover' || panel ? -1 : undefined}
+        aria-hidden={target.kind === 'cover' || panel ? true : undefined} title="Close the diary"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 15h12"/></svg>Close diary</a>
       <a className="tool-link hand-link" data-sound="tap" href="#settings" aria-current={route.kind === 'settings' ? 'page' : undefined}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Demo settings</a>
       <SoundToggle/>
     </div>

@@ -17,10 +17,14 @@ export class SessionGone extends Error {
 }
 
 let opened: Promise<IDBDatabase> | undefined
+const OPEN_LIMIT_MS = 10000
 
 export function openDatabase(): Promise<IDBDatabase> {
   opened ??= new Promise<IDBDatabase>((resolve, reject) => {
     const open = indexedDB.open(DB_NAME, DB_VERSION)
+    // A storage that never answers must not leave the page waiting for ever: give up, so the next attempt opens it afresh.
+    let gaveUp = false
+    const timer = setTimeout(() => { gaveUp = true; reject(new DOMException('Opening the demo storage timed out.', 'TimeoutError')) }, OPEN_LIMIT_MS)
     open.onupgradeneeded = () => {
       const db = open.result
       db.createObjectStore('meta')
@@ -29,15 +33,17 @@ export function openDatabase(): Promise<IDBDatabase> {
       db.createObjectStore('blobs')
       db.createObjectStore('refinements', { keyPath: 'id' })
     }
-    open.onblocked = () => reject(new DOMException('Another tab holds an older version of the demo storage open.', 'InvalidStateError'))
+    open.onblocked = () => { clearTimeout(timer); reject(new DOMException('Another tab holds an older version of the demo storage open.', 'InvalidStateError')) }
     open.onsuccess = () => {
+      clearTimeout(timer)
       const db = open.result
+      if (gaveUp) { db.close(); return }
       // Never block another tab's upgrade or a deleteDatabase. Reopen lazily afterwards.
       db.onversionchange = () => { db.close(); opened = undefined }
       db.onclose = () => { opened = undefined }
       resolve(db)
     }
-    open.onerror = () => reject(open.error)
+    open.onerror = () => { clearTimeout(timer); reject(open.error) }
   }).catch(error => { opened = undefined; throw error })
   return opened
 }

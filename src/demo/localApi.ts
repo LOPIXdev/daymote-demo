@@ -5,6 +5,7 @@ import { SessionGone, isQuotaError, request, transact, type StoreName, type Tx }
 import { demoLimits } from './limits.ts'
 import { assertCurrent } from './session.ts'
 import { curatedProposal, hasCuratedProposal, type MemoryRow } from './seed.ts'
+import { uuid } from '../uuid.ts'
 
 /**
  * A small in-browser stand-in for the Daymote `/api/v1` routes the interface uses. It speaks the same JSON shapes as the
@@ -209,7 +210,7 @@ function requestRefinement(memoryId: string, body: Json): Promise<Result> {
     if (proposed === undefined) return fail(422, 'sample_unavailable')
     const refinement: Refinement = { id, memory_id: record.id, state: 'proposed', source: 'current', input_version: record.version,
       source_revision_id: record.current_revision?.id ?? null, failure: null,
-      proposal: { id: crypto.randomUUID(), text: proposed, note: record.current_revision ? record.current_revision.note : record.original_note },
+      proposal: { id: uuid(), text: proposed, note: record.current_revision ? record.current_revision.note : record.original_note },
       acceptable: true, accepted_revision_id: null }
     await request(tx.store('refinements').put(refinement))
     return ok(refinement, 201)

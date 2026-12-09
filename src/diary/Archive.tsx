@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import { calendarDay } from '../navigation'
 import { sound } from '../sound/index.ts'
 import { tallyText, yearSpan, type ArchiveSummary } from './archiveIndex'
@@ -54,9 +54,40 @@ export function Archive({ today, selected, index, summary, retry, online, onPick
     }
     lastSelected.current = selected
   }, [selected])
+  // Bring the chosen date into view once per choice. Opening or closing a month folder afterwards must not move the list: before this the Today
+  // tab (also marked selected, and at the very top) pulled the scroll back to the top on every folder click.
+  const shownFor = useRef<string | undefined>(undefined)
+  // The folder tab that was just clicked keeps its place on screen: the folder that closes above it (or opens below) must not carry it away.
+  const anchor = useRef<{ tab: HTMLElement, top: number } | undefined>(undefined)
+  // The folders slide open and shut over about half a second, so the tab is held for that long, frame by frame, unless the visitor scrolls meanwhile.
+  useLayoutEffect(() => {
+    const held = anchor.current
+    anchor.current = undefined
+    const scroller = held?.tab.isConnected ? held.tab.closest<HTMLElement>('.archive') : null
+    if (!held || !scroller) return
+    const hold = () => { scroller.scrollTop += held.tab.getBoundingClientRect().top - held.top }
+    hold()
+    const began = performance.now()
+    let frame = 0
+    const stop = () => { cancelAnimationFrame(frame); for (const name of release) scroller.removeEventListener(name, stop) }
+    const release = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const
+    for (const name of release) scroller.addEventListener(name, stop, { passive: true, once: true })
+    const follow = () => {
+      hold()
+      if (performance.now() - began < 560 && held.tab.isConnected) frame = requestAnimationFrame(follow)
+      else stop()
+    }
+    frame = requestAnimationFrame(follow)
+    return stop
+  }, [openKey])
   useEffect(() => {
-    if (!selected) return
-    document.querySelector('.archive [data-selected="true"]')?.scrollIntoView({ block: 'nearest', behavior: 'auto' })
+    if (!selected || shownFor.current === selected) return
+    const target = document.querySelector('.archive [data-selected="true"]')
+    // Its folder is shut and nothing is about to open it: there is nothing to show, and opening it later by hand must not scroll either.
+    if (!target && monthKey(selected) !== openKey) { shownFor.current = selected; return }
+    if (!target) return
+    shownFor.current = selected
+    target.scrollIntoView({ block: 'nearest', behavior: 'auto' })
   }, [selected, openKey])
 
   const span = useMemo(() => yearSpan(summary, currentYear, year), [summary, currentYear, year])
@@ -177,7 +208,7 @@ export function Archive({ today, selected, index, summary, retry, online, onPick
         const label = MONTHS[Number(key.slice(5, 7)) - 1]
         return <li key={key} className="folder" data-open={open || undefined} data-populated={populated > 0 || undefined} style={{ '--c': monthColor(key), '--n': keys.indexOf(key) } as CSSProperties}>
           <h2>
-            <button className="folder-tab" data-sound="archive" aria-expanded={open} aria-controls={sheetId} onClick={() => setOpenKey(open ? undefined : key)}>
+            <button className="folder-tab" data-sound="archive" aria-expanded={open} aria-controls={sheetId} onClick={event => { anchor.current = { tab: event.currentTarget, top: event.currentTarget.getBoundingClientRect().top }; setOpenKey(open ? undefined : key) }}>
               <span className="month">{label}</span>
               <span className="tally" aria-hidden="true" title={populated ? tally : undefined}>{known && populated ? `${populated} ${populated === 1 ? 'day' : 'days'}` : ''}</span>
               <span className="visually-hidden">{known ? (populated ? `, ${tally}` : ', no memories') : ''}</span>

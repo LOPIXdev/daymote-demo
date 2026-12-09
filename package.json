@@ -26,7 +26,8 @@
     "travel:report": "node tools/make-report.mjs",
     "travel:import": "node --experimental-strip-types tools/import-travel.mjs",
     "additions:import": "node --experimental-strip-types tools/import-additions.mjs",
-    "test:sound": "node tests/browser/sound.mjs"
+    "test:sound": "node tests/browser/sound.mjs",
+    "test:mobile": "node tests/browser/mobile.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

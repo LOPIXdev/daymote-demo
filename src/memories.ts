@@ -1,3 +1,4 @@
+import { uuid } from './uuid.ts'
 export const sources = { web: 'Web', android: 'Android', wear: 'Wear OS', ios_shortcut: 'iOS Shortcut', windows: 'Windows', archive: 'Personal archive' } as const
 export const methods = { text: 'Text', dictation: 'Dictation', media_import: 'Media import', audio_recording: 'Audio recording' } as const
 export type Source = keyof typeof sources
@@ -75,7 +76,7 @@ export const DEFAULT_JOURNAL_ZONE = 'Europe/Istanbul'
 export const UUID = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i
 
 export function beginDraft(): Draft {
-  return { id: crypto.randomUUID(), captured_at: new Date().toISOString() }
+  return { id: uuid(), captured_at: new Date().toISOString() }
 }
 
 export function textMemory(draft: Draft, text: string, note = ''): MemoryCreate {

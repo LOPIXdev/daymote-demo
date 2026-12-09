@@ -1,6 +1,7 @@
 import { ApiError, request, requiresLogin } from './api.ts'
 import { UUID, originalOf, type MemoryRecord, type Revision } from './memories.ts'
 import { readRevision, revision } from './records.ts'
+import { uuid } from './uuid.ts'
 
 /** Mirrors the server's source limit, counted in Unicode code points like the server. */
 export const MAX_SOURCE_CHARS = 12000
@@ -41,7 +42,7 @@ export function eligibility(record: MemoryRecord): Eligibility {
 }
 
 export function newAttempt(record: MemoryRecord): Attempt {
-  return { id: crypto.randomUUID(), memoryId: record.id, version: record.version,
+  return { id: uuid(), memoryId: record.id, version: record.version,
     headId: record.current_revision?.id ?? null, text: refinementSource(record) }
 }
 
