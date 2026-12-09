@@ -19,9 +19,10 @@ The code only refers to the file names, so a replacement of the same size drops 
 | `src/diary/art/spread-right.webp` | 102 KiB | 738x1025 | Right page | Open notebook |
 | `src/diary/art/paper.webp` | 89 KiB | 1024x1536 | Paper surface | Pages, sheets |
 | `src/diary/art/paper-texture.webp` | 67 KiB | 768x512 | Paper grain | Dialogs, sheets |
-| `public/icon-192.png` | 10 KiB | 192x192 | Browser tab icon (linked in `index.html`) | Tab |
-| `public/apple-touch-icon.png` | 9 KiB | 180x180 | Home-screen icon (linked in `index.html`) | iOS |
-| `public/icon-512.png` | 39 KiB | 512x512 | Large icon (not linked by the page) | Not shown; remove if unwanted |
+| `public/icon-32.png` | 3 KiB | 32x32 | Browser tab icon: the product emblem (linked in `index.html`) | Tab |
+| `public/icon-192.png` | 39 KiB | 192x192 | Browser tab / large icon: the product emblem (linked in `index.html`) | Tab |
+| `public/apple-touch-icon.png` | 21 KiB | 180x180 | Home-screen icon: the product emblem on the paper colour (linked in `index.html`) | iOS |
+| `public/icon-512.png` | 153 KiB | 512x512 | Large icon: the product emblem (not linked by the page) | Not shown; remove if unwanted |
 
 Branding that stays as it is: the name "Daymote" and the emblem. Decide whether the public demo should carry them; the demo keeps them as asked.
 
