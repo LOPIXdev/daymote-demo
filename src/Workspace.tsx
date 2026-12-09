@@ -27,6 +27,7 @@ import { EntryDetail } from './Timeline'
 import { useJournal } from './useJournal'
 import { useRefinements } from './useRefinements'
 import { useSaves } from './useSaves'
+import { SoundToggle } from './sound/SoundToggle'
 
 type Props = { route: Route, session: Session, expire: () => void, demo: DemoControls, entering?: boolean }
 type Target = { kind: 'cover' } | { kind: CoverSection } | { kind: 'day', day: string }
@@ -283,8 +284,8 @@ export function Workspace({ route, session, expire, demo, entering }: Props) {
     <svg viewBox="0 0 120 60" width="110" height="55" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M112 8C86 4 52 12 26 40"/><path d="M24 26c0 8 1 12 2 16 6-1 12-3 17-5"/></svg></div>
 
   const sideTabs = journalRoute ? <>
-    <a className="ribbon original" href={journalLink(journalRoute, 'original')} aria-current={view === 'original' ? 'page' : undefined} aria-label="Original Timeline"><span>Original</span></a>
-    <a className="ribbon refined" href={journalLink(journalRoute, 'refined')} aria-current={view === 'refined' ? 'page' : undefined} aria-label="Refined Journal"><span>Refined</span></a>
+    <a className="ribbon original" data-sound="tap" href={journalLink(journalRoute, 'original')} aria-current={view === 'original' ? 'page' : undefined} aria-label="Original Timeline"><span>Original</span></a>
+    <a className="ribbon refined" data-sound="tap" href={journalLink(journalRoute, 'refined')} aria-current={view === 'refined' ? 'page' : undefined} aria-label="Refined Journal"><span>Refined</span></a>
   </> : null
   const refineItems = items.flatMap(item => item.kind === 'synced' ? [item.record] : [])
 
@@ -297,14 +298,15 @@ export function Workspace({ route, session, expire, demo, entering }: Props) {
     <div className="desk-tools" inert={drawerOpen}>
       <SessionSlip expires={session.expires} current={route.kind === 'settings'}/>
       {target.kind !== 'cover' && !panel && <a className="tool-link hand-link" href="#cover"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 15h12"/></svg>Close diary</a>}
-      <a className="tool-link hand-link" href="#settings" aria-current={route.kind === 'settings' ? 'page' : undefined}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Demo settings</a>
+      <a className="tool-link hand-link" data-sound="tap" href="#settings" aria-current={route.kind === 'settings' ? 'page' : undefined}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Demo settings</a>
+      <SoundToggle/>
     </div>
 
-    <button ref={toggle} className="archive-toggle" aria-expanded={archiveOpen} inert={drawerOpen} onClick={() => setArchiveOpen(value => !value)}>
+    <button ref={toggle} className="archive-toggle" data-sound="archive" aria-expanded={archiveOpen} inert={drawerOpen} onClick={() => setArchiveOpen(value => !value)}>
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Archive</span></button>
     <Archive className={archiveOpen ? 'open' : ''} drawer={narrow} onClose={drawerClose} today={today} selected={target.kind === 'day' ? target.day : undefined} zone={zone}
       index={archive.index} summary={archive.summary} retry={archive.retry} online={online} onPick={pick}/>
-    <button className="archive-scrim" data-open={drawerOpen || undefined} tabIndex={-1} aria-hidden="true" onClick={drawerClose}/>
+    <button className="archive-scrim" data-sound="archive" data-open={drawerOpen || undefined} tabIndex={-1} aria-hidden="true" onClick={drawerClose}/>
 
     <section className="stage" aria-label="Diary desk" inert={drawerOpen}>
       <div className="stage-inner" ref={setStage}>

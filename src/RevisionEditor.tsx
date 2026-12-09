@@ -116,8 +116,8 @@ export function RevisionEditor({ record, visible, csrf, canSave, active, expire,
       {!canSave && <p role="status">Connect and load the entry to save. Your draft stays open.</p>}
       {(conflict || changed) && <div role="alert">
         <p>A revision changed elsewhere. Your draft is still here. Compare it with the saved entry before using the latest version as the base.</p>
-        <button type="button" disabled={busy} onClick={refresh}>Reload latest</button>
-        {changed && <button type="button" disabled={busy || !canSave} onClick={() => {
+        <button data-sound="tap" type="button" disabled={busy} onClick={refresh}>Reload latest</button>
+        {changed && <button data-sound="tap" type="button" disabled={busy || !canSave} onClick={() => {
           attempt.current = undefined
           setDraft({ ...draft, base: record })
           setConflict(false)
@@ -127,12 +127,12 @@ export function RevisionEditor({ record, visible, csrf, canSave, active, expire,
       </div>}
       {error && <p role="alert">{error}</p>}
       <div className="entry-actions">
-        <button className="primary" disabled={busy || blocked}>{busy ? 'Saving revision…' : 'Save revision'}</button>
-        <button type="button" disabled={busy} onClick={close}>Cancel edit</button>
+        <button data-sound="tap" className="primary" disabled={busy || blocked}>{busy ? 'Saving revision…' : 'Save revision'}</button>
+        <button data-sound="tap" type="button" disabled={busy} onClick={close}>Cancel edit</button>
       </div>
     </form> : <div className="entry-actions">
-      <button ref={trigger} onClick={() => begin()}>Edit revision</button>
-      {canRestore && <button onClick={() => begin(true)}>Restore original</button>}
+      <button data-sound="tap" ref={trigger} onClick={() => begin()}>Edit revision</button>
+      {canRestore && <button data-sound="tap" onClick={() => begin(true)}>Restore original</button>}
     </div>}
     <span role="status">{feedback}</span>
   </section>

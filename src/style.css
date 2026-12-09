@@ -966,3 +966,35 @@ input, textarea { color: var(--ink); }
 .cover-hint[data-mode="single"] .open-me span { justify-items: center; }
 .cover-hint[data-mode="single"] .open-me b { font-size: 32px; }
 .cover-hint[data-mode="single"] .open-me small { font-size: 22px; }
+
+/* ---- Sound toggle: a small ink drawing of a speaker (see src/sound/SoundToggle.tsx) ---- */
+.sound-toggle { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; margin: -6px 0 -6px 2px; padding: 0;
+  border: 0; border-radius: 12px; background: none; color: var(--ink-soft); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sound-toggle svg { display: block; overflow: visible; transform-origin: 40% 55%; filter: drop-shadow(0 1px 0 rgb(255 250 235 / 70%)); transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.sound-toggle:hover { color: var(--ink); }
+.sound-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
+.sound-toggle .cross { opacity: 1; }
+.sound-toggle .waves { opacity: 0; }
+.sound-toggle[data-enabled] .cross { opacity: 0; }
+.sound-toggle[data-enabled] .waves { opacity: 1; }
+.sound-toggle[data-enabled] { color: var(--berry); }
+.sound-toggle[data-enabled]:hover { color: #8d2554; }
+.sound-toggle[data-suppressed] .waves, .sound-toggle[data-music="blocked"] .waves, .sound-toggle[data-music="error"] .waves { opacity: .35; }
+.sound-toggle:active svg { transform: scale(.84) rotate(-5deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .sound-toggle:hover svg { animation: sound-wiggle .55s ease-in-out; }
+  .sound-toggle .cross, .sound-toggle .waves { transition: opacity .2s; }
+  .sound-toggle[data-enabled] .wave { stroke-dasharray: 40; stroke-dashoffset: 0; animation: sound-draw .5s ease-out both; }
+  .sound-toggle[data-enabled] .w2 { animation-delay: .12s; }
+  .sound-toggle[data-music="playing"] .w2 { animation: sound-hum 2.8s ease-in-out .6s infinite; }
+}
+@keyframes sound-wiggle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-9deg) scale(1.08); } 45% { transform: rotate(7deg) scale(1.08); } 70% { transform: rotate(-4deg); } }
+@keyframes sound-draw { from { stroke-dashoffset: 40; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes sound-hum { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.locked-bar .sound-toggle { margin: -6px 0 -6px 0; }
+@media (max-width: 350px) {
+  /* The header is tight: the logo already closes the diary, so the duplicate icon makes way for the sound toggle. Its touch target stays 44 px wide. */
+  .desk-tools .tool-link[href="#cover"] { display: none; }
+  .desk-tools .sound-toggle { width: 38px; margin-left: 0; }
+  .sound-toggle::after { content: ''; position: absolute; inset: 0 -3px; }
+}

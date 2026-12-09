@@ -19,7 +19,10 @@
     "media": "python tools/make-media.py",
     "archive:import": "node --experimental-strip-types tools/import-archive.mjs",
     "content:import": "node --experimental-strip-types tools/import-content.mjs",
-    "content:clear": "node --experimental-strip-types tools/import-content.mjs --clear"
+    "content:clear": "node --experimental-strip-types tools/import-content.mjs --clear",
+    "sounds:make": "node --experimental-strip-types tools/make-sounds.mjs",
+    "additions:import": "node --experimental-strip-types tools/import-additions.mjs",
+    "test:sound": "node tests/browser/sound.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

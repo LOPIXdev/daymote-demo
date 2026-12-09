@@ -190,8 +190,8 @@ export function MediaComposer({ visible, active, transfer, tool, onSaved, onDirt
       <textarea id="media-note" value={note} readOnly={busy} onChange={event => setNote(event.target.value)}/>
       {note && !validText(note) && <p role="alert">Use a note with up to 10,000 characters or leave it empty.</p>}
       <div className="actions">
-        <button type="button" disabled={busy} onClick={() => { setSelection(undefined); setError(''); setFeedback('') }}>Remove attachment</button>
-        <button className="primary stamp-button" disabled={busy || (!!note && !validText(note))}>{busy ? 'Saving…' : 'Send'} <Icon name="arrow"/></button>
+        <button type="button" data-sound="tap" disabled={busy} onClick={() => { setSelection(undefined); setError(''); setFeedback('') }}>Remove attachment</button>
+        <button className="primary stamp-button" data-sound="tap" disabled={busy || (!!note && !validText(note))}>{busy ? 'Saving…' : 'Send'} <Icon name="arrow"/></button>
       </div>
     </div>}
     {busy && !selection && <p role="status">Checking the attachment…</p>}

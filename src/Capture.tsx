@@ -36,10 +36,10 @@ export function Capture({ tool, visible, save, delivery, transfer, active, onSav
   return <section className="capture-desk" hidden={!visible} aria-label="Quick capture" data-tool={tool}>
     {visible && <>
       <div className="tool-rail" role="group" aria-label="Capture method">
-        {captureTools.map(entry => <a key={entry.tool} className="tool" href={captureLink(entry.tool)} data-tool={entry.tool}
+        {captureTools.map(entry => <a key={entry.tool} className="tool" data-sound="tap" href={captureLink(entry.tool)} data-tool={entry.tool}
           aria-current={active_ === entry.tool ? 'true' : undefined}><ToolIcon tool={entry.tool}/><b>{entry.label}</b><small>{entry.hint}</small></a>)}
       </div>
-      <a className="sheet-close hand-link" href={closeHref}><HandArrow/><span>Back to the diary</span></a>
+      <a className="sheet-close hand-link" data-sound="tap" href={closeHref}><HandArrow/><span>Back to the diary</span></a>
     </>}
     {visible && <p className="demo-capture-note">Demo: saved only in this browser, for up to 60 minutes. Please don’t add sensitive or irreplaceable content.</p>}
     <div className="surface">

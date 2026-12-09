@@ -16,7 +16,7 @@ export function CopyText({ text, label = 'Copy' }: { text: string, label?: strin
     try { await navigator.clipboard.writeText(text); setFeedback('Copied.') }
     catch { setFeedback('Select the text to copy it manually.') }
   }
-  return <span className="copy-action"><button className="hand-link" onClick={copy}><Icon name="copy"/>{label}</button><span role="status">{feedback}</span></span>
+  return <span className="copy-action"><button className="hand-link" data-sound="tap" onClick={copy}><Icon name="copy"/>{label}</button><span role="status">{feedback}</span></span>
 }
 
 function Metadata({ item, zone, includeDay = false }: { item: TimelineItem, zone: string, includeDay?: boolean }) {
@@ -103,7 +103,7 @@ export function EntryDetail({ item, zone, access, view, canDelete, refresh, remo
       editing={editing} onEdit={proposal => setSeed({ key: crypto.randomUUID(), text: proposal.text ?? '', note: proposal.note ?? '' })}/>}
     <div className="entry-actions">
       {text && <CopyText text={text} label={revision ? 'Copy refined text' : 'Copy original'}/>}
-      <button className="destructive" disabled={!canDelete} onClick={() => { setDialogError(''); setConfirm(true) }}>Delete entry</button>
+      <button className="destructive" data-sound="tap" disabled={!canDelete} onClick={() => { setDialogError(''); setConfirm(true) }}>Delete entry</button>
       {confirm && <ConfirmDialog title="Delete this entry?" description="This removes the entry and its originals from this demo session. It cannot be undone."
         confirm="Delete permanently" busy={busy} disabled={!canDelete} error={dialogError} onConfirm={confirmDelete} onCancel={() => setConfirm(false)}/>}
     </div>

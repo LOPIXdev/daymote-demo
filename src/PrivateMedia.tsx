@@ -25,7 +25,7 @@ function Photo({ memoryId, asset, access, skinned }: Props & { skinned: boolean 
   }, [observable])
 
   return <div className="journal-photo" ref={region}>
-    {!near && !observable && <button className="outlined" onClick={() => setNear(true)}>Load photo</button>}
+    {!near && !observable && <button className="outlined" data-sound="tap" onClick={() => setNear(true)}>Load photo</button>}
     {near && <PhotoOriginal memoryId={memoryId} asset={asset} access={access} skinned={skinned}/>}
   </div>
 }
@@ -55,7 +55,7 @@ function PhotoOriginal({ memoryId, asset, access, skinned }: Props & { skinned: 
   }, [active, asset, expire, memoryId, retry])
 
   if (failed) return <><p role="status">Photo unavailable. It may have been removed or this browser may be unable to display it.</p>
-    <button className="outlined" onClick={() => setRetry(value => value + 1)}>Retry photo</button></>
+    <button className="outlined" data-sound="tap" onClick={() => setRetry(value => value + 1)}>Retry photo</button></>
   const [zoom, setZoom] = useState(false)
   const viewer = useRef<HTMLDialogElement>(null)
   useEffect(() => { if (zoom) viewer.current?.showModal() }, [zoom])
@@ -100,13 +100,13 @@ function Stream({ memoryId, asset, access, onPlaying }: Props & { detail: boolea
   const label = assetLabels[asset.kind]
   if (!open || playingState === 'error') return <>
     {playingState === 'error' && <p role="status">Playback unavailable. The original may have been removed or this browser may be unable to play it.</p>}
-    <button className="outlined" onClick={() => { setPlayingState('loading'); setOpen(true) }}>{playingState === 'error' ? `Retry ${label.toLowerCase()} player` : `Open ${label.toLowerCase()} player`}</button>
+    <button className="outlined" data-sound="tap" onClick={() => { setPlayingState('loading'); setOpen(true) }}>{playingState === 'error' ? `Retry ${label.toLowerCase()} player` : `Open ${label.toLowerCase()} player`}</button>
   </>
   return <div className="journal-player">
     {source && <OriginalPlayer kind={asset.kind === 'video' ? 'video' : 'audio'} src={source} label={`${label} original`}
       onReady={() => setPlayingState('ready')} onError={() => setPlayingState('error')} onPlayingChange={onPlaying}/>}
     {playingState === 'loading' && <p role="status">Loading {label.toLowerCase()}…</p>}
-    <button onClick={() => { setOpen(false); setPlayingState('loading'); onPlaying?.(false) }}>Close {label.toLowerCase()} player</button>
+    <button data-sound="tap" onClick={() => { setOpen(false); setPlayingState('loading'); onPlaying?.(false) }}>Close {label.toLowerCase()} player</button>
   </div>
 }
 
@@ -151,7 +151,7 @@ function Download({ memoryId, asset, access }: Props) {
   }
 
   return <div>
-    <button onClick={() => { void download() }} disabled={busy}>{busy ? 'Preparing original…' : 'Download original'}</button>
+    <button data-sound="tap" onClick={() => { void download() }} disabled={busy}>{busy ? 'Preparing original…' : 'Download original'}</button>
     {error && <p role="alert">Could not download this original. Refresh the entry and try again.</p>}
   </div>
 }

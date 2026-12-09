@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { mediaLimits } from './mediaFormats'
 import { beginDraft, type Draft } from './memories'
+import { sound } from './sound/index.ts'
 
 export const recordingLimitMs = 5 * 60 * 1000
 const softByteLimit = 20 * 1024 * 1024
@@ -27,6 +28,14 @@ export function useAudioRecorder(enabled: boolean, active: () => boolean,
   const [elapsed, setElapsed] = useState(0)
   const current = useRef<Attempt | null>(null)
   const visible = useRef(enabled)
+  // The soundtrack and effects stay silent from the moment the microphone is requested until the recording has fully stopped.
+  const hold = useId()
+  const busy = state !== 'idle'
+  useEffect(() => {
+    if (!busy) return
+    sound.hold(hold)
+    return () => sound.release(hold)
+  }, [busy, hold])
   visible.current = enabled
   const clear = useCallback(() => {
     const attempt = current.current

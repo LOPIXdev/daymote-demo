@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import { art } from './art'
 import { LINE, SINGLE, SPREAD, type Mode } from './geometry'
 import { usePrefersReducedMotion } from './motion'
+import { sound } from '../sound/index.ts'
 
 export type Retreat = 'none' | 'capture' | 'panel'
 type Variant = 'none' | 'open' | 'close' | 'turn' | 'flurry'
@@ -39,6 +40,18 @@ export type NotebookProps = {
 
 let fxId = 0
 const MS = { turn: 700, flurry: 1000, close: 900, open: 1150 }
+
+/**
+ * Where inside each animation the sound belongs, in ms from its start: paper as the leaf lifts, and the closing
+ * thud as the cover settles on the book. Called only for an animation that really plays, never for a silent state change.
+ */
+function soundFor(fx: Fx) {
+  if (fx.variant === 'close') return sound.schedule('close', Math.round(fx.ms * 0.8))
+  if (fx.variant === 'open') return sound.schedule('paper', 140)
+  if (fx.variant === 'flurry') return sound.schedule('paper', 70)
+  if (fx.variant === 'turn') return sound.schedule('paper', 110)
+  return () => undefined
+}
 
 function plan(prev: Snap | undefined, next: Snap, reduced: boolean): Fx | null {
   if (!prev || reduced || prev.layout !== next.layout) return null
@@ -126,6 +139,9 @@ export function Notebook(props: NotebookProps) {
     const timer = window.setTimeout(() => setFx(null), fx.ms + 60)
     return () => clearTimeout(timer)
   }, [fx])
+
+  // A newer animation replaces an older one: its sound is cancelled with it, so a rapid run of turns never stacks up.
+  useEffect(() => (fx ? soundFor(fx) : undefined), [fx])
 
   const variant = fx?.variant ?? 'none'
   const turnMs = fx?.ms ?? 0

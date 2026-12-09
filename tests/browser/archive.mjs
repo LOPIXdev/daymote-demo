@@ -21,6 +21,8 @@ for (const [date, n] of Object.entries(days)) {
   byYear.set(year, info)
 }
 const populatedYears = [...byYear.keys()].sort((a, b) => a - b)
+// The journal's own day: when today is a day the archive already holds (2026-12-09 holds the creator's welcome), it routes to #today.
+const todayIso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date())
 const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`
 const tally = info => `${plural(info.days, 'day')} with memories, ${plural(info.memories, 'memory', 'memories')}`
 const media = '/demo-media/content/'
@@ -84,7 +86,7 @@ try {
     await openIndex(page)
     await card(page, 2026).click()
     await page.locator('.year-meta').getByRole('button', { name: 'Latest' }).click()
-    await waitFor(async () => (await hash(page)).includes(byYear.get(2026).last), 'the latest day of 2026')
+    await waitFor(async () => { const h = await hash(page); return h.includes(byYear.get(2026).last) || (byYear.get(2026).last === todayIso && h.startsWith('#today')) }, 'the latest day of 2026')
     // an empty year is reachable and honest, and its folders stay quiet
     await openIndex(page)
     await card(page, 2010).click()
@@ -136,7 +138,8 @@ try {
     await page.waitForFunction(() => location.hash.startsWith('#today'))
     await waitFor(async () => (await triggerLabel(page)) !== before, 'the year index to count the new memory')
     const info = byYear.get(current) ?? { days: 0, memories: 0 }
-    assert.ok((await triggerLabel(page)).includes(`${plural(info.days + 1, 'day')} with memories, ${plural(info.memories + 1, 'memory', 'memories')}`), await triggerLabel(page))
+    const newDay = days[todayIso] ? 0 : 1 // a visitor line on a day the archive already fills adds a memory, not a day
+    assert.ok((await triggerLabel(page)).includes(`${plural(info.days + newDay, 'day')} with memories, ${plural(info.memories + 1, 'memory', 'memories')}`), await triggerLabel(page))
     const id = (await readStore(page, 'memories')).find(row => row.visitor).id
     await page.evaluate(h => { location.hash = h }, `#entry/${id}`)
     await page.getByRole('button', { name: 'Delete entry' }).click()
@@ -165,7 +168,8 @@ try {
     await enter(page); await openBook(page)
     await goDay(page, '2023-07-18'); await settle(page)
     await page.waitForTimeout(800)
-    const expected = files('2023-07-18').map(file => 'demo-media/' + file)
+    // The diary opens on Today. When Today holds archive photos (2026-12-09 does) they are the day the visitor really sees first.
+    const expected = [...files('2023-07-18'), ...(days[todayIso] ? files(todayIso) : [])].map(file => 'demo-media/' + file)
     assert.ok(seen.length > 0, 'the day shows its photos')
     assert.ok(seen.every(item => expected.includes(item.file)), 'only this day\'s files were requested: ' + JSON.stringify(seen))
     assert.ok(seen.every(item => item.status === 200 || item.status === 206), JSON.stringify(seen))

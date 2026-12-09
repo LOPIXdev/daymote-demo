@@ -45,11 +45,42 @@ under whatever licence the owner picks for the repository.
 
 ## 3. Personal archive (owner-supplied)
 
-`public/demo-media/content/` holds the demo author's personal archive: 173 photos and 55 videos, 228 files, about 187 MiB, dated 2007 to 2026, converted by `npm run archive:import`
+`public/demo-media/content/` holds the demo author's personal archive: 173 photos and 55 videos, 228 files, about 187 MiB, dated 2007 to 2026 (plus the later additions below), converted by `npm run archive:import`
 (README, "Personal archive"). The files are the owner's own and are published with the site, so anyone can open or download them. Nothing was blurred, cropped or stripped;
 location metadata in the photos is preserved. **This repository does not claim that consent or licensing has been verified for the people shown.** Before the repository or site is
 made public, the owner confirms the rights and consent for each file. The source files stay in the ignored `temp/` folder, and a private reconciliation report stays in the
 ignored `.work/` folder; neither is published. About 190 MB of media is committed to Git, so confirm the repository size is acceptable for the host.
+
+### Later additions (DEMO.4): two voice recordings and one photograph
+
+Owner-supplied, appended by `npm run additions:import` (`tools/archive/additions.json`), copied **unchanged** (no transcode, so voice-memo tags and JPEG EXIF are intact). The written texts are
+complementary journal entries, not transcripts. The photograph shows the owner and is published with the site like the rest of the archive: the owner confirms consent and rights for it too.
+
+| Original (`temp/add-memories/`) | Published file | Format | Duration / size | Memory |
+|---|---|---|---|---|
+| `29.11.2026.m4a` | `public/demo-media/content/2026-11-29--00.m4a` | AAC, mono, 48 kHz (Apple Voice Memos, `audio/mp4`) | 84.1 s, 712,529 B | 29 Nov 2026, "A little message from the developer." |
+| `09.12.2026.m4a` | `public/demo-media/content/2026-12-09--00.m4a` | AAC, mono, 48 kHz (`audio/mp4`) | 93.1 s, 789,704 B | 9 Dec 2026, "Oh, you found me!" |
+| `09.12.2026.JPG` | `public/demo-media/content/2026-12-09--00.jpg` | JPEG 720x1280, orientation upright | 263,552 B | 9 Dec 2026, "One last little snapshot…" |
+
+### Soundscape (DEMO.4): jazz loop and interaction effects
+
+Built by `npm run sounds:make` (`tools/make-sounds.mjs`) into `public/sounds/`. The raw files stay untouched in the ignored `temp/`. All output is stripped of metadata.
+
+| Original | Published file | Format | Duration | Size | Conversion |
+|---|---|---|---|---|---|
+| `background-music/bg-music.mp3` (MP3 192 kbps, 63:54, 87.8 MiB) | `sounds/jazz-loop.mp3` | MP3 112 kbps CBR, 44.1 kHz stereo | 21 min 57 s (1317.1 s) | 17.59 MiB | five consecutive whole tracks (677.8 s to 2008.5 s of the source), cut inside the silences, 0.3 s margin, each evened to -20 LUFS, joined; integrated -20.4 LUFS, peak -1.1 dBFS |
+| `sound-effects/book-closed-effect.mp3` | `sounds/book-close-1.mp3` | MP3 VBR, 44.1 kHz stereo | 0.50 s | 8.6 KiB | silence trimmed, +4.9 dB |
+| `sound-effects/book-closed-effect-2.mp3` | `sounds/book-close-2.mp3` | MP3 VBR, 48 kHz stereo | 0.33 s | 7.8 KiB | trimmed, -0.1 dB |
+| `sound-effects/button-click.wav` | `sounds/archive-click.mp3` | MP3 VBR, 44.1 kHz stereo | 0.06 s | 2.3 KiB | 0.5 s file, click only kept, -3 dB |
+| `sound-effects/button-tap-click-effect.mp3` | `sounds/button-tap.mp3` | MP3 VBR, 44.1 kHz stereo | 0.33 s | 6.5 KiB | very quiet source (peak -23.6 dBFS), trimmed, +14.6 dB |
+| `sound-effects/paper-1.mp3` | `sounds/paper-1.mp3` | MP3 VBR, 44.1 kHz stereo | 0.39 s | 10.8 KiB | quiet source, trimmed, +19.2 dB |
+| `sound-effects/paper-2.wav` | `sounds/paper-2.mp3` | MP3 VBR, 44.1 kHz stereo | 0.32 s | 8.7 KiB | WAV to MP3, trimmed |
+| `sound-effects/paper-3-most2.wav` | `sounds/paper-3.mp3` | MP3 VBR, 44.1 kHz stereo | 0.47 s | 8.6 KiB | WAV to MP3, trimmed, -2.4 dB |
+| `sound-effects/paper-4-most1.mp3` | `sounds/paper-4.mp3` | MP3 VBR, 48 kHz mono | 0.47 s | 7.1 KiB | trimmed, +11.7 dB |
+
+The recorded music is shortened and looped with the owner's permission. The effects were level-matched (average -22 to -25 dBFS, peaks at most -3 to -4 dBFS) and the long silences cut; the sounds are
+otherwise unchanged. **Provenance and licence of the jazz recording and of the eight effects are unknown to this repository** (no author, source or licence travels with the files): see the
+publication blockers. Metadata limitation: the music and the effects were re-encoded, so any ID3 tags (artist, title) in the originals are not carried over, and the credits cannot be generated from them.
 
 ### Older folder importer
 
@@ -97,3 +128,6 @@ project.
 2. The owner picks a licence for the code and the generated media and adds a `LICENSE` file.
 3. Owner-supplied sample content, once imported, is reviewed and approved as in section 3 (nothing is imported yet).
 4. The owner decides whether the name "Daymote" and the emblem appear in a public demo.
+5. **Redistribution rights for the jazz recording (`bg-music.mp3`) and the eight sound effects are unconfirmed.** Until the owner confirms (or replaces) them, do not deploy publicly. `public/sounds/` can be swapped for
+   other files of the same names.
+6. The owner confirms rights and consent for the 29 Nov and 9 Dec voice recordings and the 9 Dec photograph (the same duty as the rest of section 3).

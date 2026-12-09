@@ -23,7 +23,7 @@ export function SessionSlip({ expires, current }: { expires: number, current?: b
   const left = Math.max(0, expires - now)
   const minutes = Math.ceil(left / 60000)
   const label = left <= 0 ? 'Ending…' : minutes <= 1 ? '<1 min' : `${minutes} min`
-  return <a className="session-slip hand-link" href="#settings" data-low={left <= WARN_MS || undefined} aria-current={current ? 'page' : undefined}
+  return <a className="session-slip hand-link" data-sound="tap" href="#settings" data-low={left <= WARN_MS || undefined} aria-current={current ? 'page' : undefined}
     aria-label={`Temporary demo session, ${left <= 0 ? 'ending' : minutes <= 1 ? 'under one minute' : minutes + ' minutes'} left. Open demo notes.`}>
     <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></svg>
@@ -62,8 +62,8 @@ export function DemoPanel({ session, demo }: { session: Session, demo: DemoContr
       <p role="status">{left > 0 ? `${left} ${left === 1 ? 'minute' : 'minutes'} left` : 'Ending now'}. Started {clock(session.expires - demoLimits.sessionMs)}, ends {clock(session.expires)}.
         The 60 minutes begin when you enter the demo. A refresh, a second tab or a reset never restarts them.</p>
       <div className="demo-actions">
-        <button className="outlined" onClick={() => { setError(''); setAsking('reset') }}>Restore original diary</button>
-        <button className="outlined" onClick={() => { setError(''); setAsking('end') }}>End session now</button>
+        <button data-sound="tap" className="outlined" onClick={() => { setError(''); setAsking('reset') }}>Restore original diary</button>
+        <button data-sound="tap" className="outlined" onClick={() => { setError(''); setAsking('end') }}>End session now</button>
       </div>
       <p className="demo-fine">Restoring brings back the original archive pages and removes everything you added or changed. It keeps the current end time.
         Ending erases this session’s data from this browser now.</p>

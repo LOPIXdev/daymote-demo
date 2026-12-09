@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { calendarDay } from '../navigation'
+import { sound } from '../sound/index.ts'
 import { tallyText, yearSpan, type ArchiveSummary } from './archiveIndex'
 import { dayOfMonth, dayNumber, FOLDER_COLORS, monthColor, monthKey, MONTHS, shortDate, weekdayShort } from './calendar'
 import type { DayIndex } from './useArchive'
@@ -107,11 +108,11 @@ export function Archive({ today, selected, index, summary, retry, online, onPick
   return <nav className={'archive ' + (className ?? '')} aria-label="Journal archive" inert={drawer && !open_}>
     <header className="archive-head">
       <span className="archive-title">Archive</span>
-      <button className="archive-close" onClick={onClose} aria-label="Close the archive">
+      <button className="archive-close" data-sound="archive" onClick={onClose} aria-label="Close the archive">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M5 5c5 4 9 9 14 14M19 5C14 9 10 14 5 19"/></svg>
       </button>
     </header>
-    <button className="today-tab" data-selected={selected === today || undefined} onClick={event => onPick(today, event.currentTarget)}
+    <button className="today-tab" data-sound="archive" data-selected={selected === today || undefined} onClick={event => onPick(today, event.currentTarget)}
       aria-current={selected === today ? 'date' : undefined}
       aria-label={`Today, ${weekdayShort(today)} ${shortDate(today)}${todayCount ? `, ${todayCount} ${todayCount === 1 ? 'memory' : 'memories'}` : ', no memories yet'}`}
       title={todayCount ? `${todayCount} ${todayCount === 1 ? 'memory' : 'memories'} today` : 'No memories yet today'}>
@@ -120,14 +121,14 @@ export function Archive({ today, selected, index, summary, retry, online, onPick
     </button>
 
     <div className="years" role="group" aria-label="Year" onKeyDown={event => { if (event.key === 'Escape' && yearsOpen) yearKeys(event) }}>
-      <button className="year-step" onClick={() => changeYear(year - 1)} disabled={year <= firstYear} aria-label={`Previous year, ${year - 1}`}>‹</button>
-      <button ref={trigger} className="year-trigger" aria-expanded={yearsOpen} aria-controls="year-index"
+      <button className="year-step" data-sound="archive" onClick={() => changeYear(year - 1)} disabled={year <= firstYear} aria-label={`Previous year, ${year - 1}`}>‹</button>
+      <button ref={trigger} className="year-trigger" data-sound="archive" aria-expanded={yearsOpen} aria-controls="year-index"
         aria-label={`${year}, ${known ? yearLabel : 'loading'}. ${yearsOpen ? 'Close' : 'Open'} the year index`}
         title="Through the years" onClick={() => setYearsOpen(open => !open)}>
         <strong aria-live="polite">{year}</strong>
         <svg viewBox="0 0 12 8" width="11" height="8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M1.5 1.5 6 6l4.500-4.500"/></svg>
       </button>
-      <button className="year-step" onClick={() => changeYear(year + 1)} disabled={year >= lastYear} aria-label={`Next year, ${year + 1}`}>›</button>
+      <button className="year-step" data-sound="archive" onClick={() => changeYear(year + 1)} disabled={year >= lastYear} aria-label={`Next year, ${year + 1}`}>›</button>
     </div>
 
     {yearsOpen && <section id="year-index" className="year-index" aria-label="Through the years" onKeyDown={yearKeys}>
@@ -137,7 +138,7 @@ export function Archive({ today, selected, index, summary, retry, online, onPick
           const info = summary.years.get(y)
           const label = `${y}${y === currentYear ? ', this year' : ''}, ${info ? tallyText(info.populated, info.memories) : known ? 'no memories' : 'loading'}`
           return <li key={y}>
-            <button className="year-card" data-populated={info ? '' : undefined} data-current={y === currentYear || undefined}
+            <button className="year-card" data-sound="archive" data-populated={info ? '' : undefined} data-current={y === currentYear || undefined}
               data-selected={y === year} aria-current={y === year ? 'true' : undefined} aria-label={label} title={info ? `${count(info.populated, 'day')} · ${count(info.memories, 'memory', 'memories')}` : 'No memories'}
               style={{ '--c': FOLDER_COLORS[y % FOLDER_COLORS.length] } as CSSProperties} onClick={() => chooseYear(y)}>
               <b>{y}</b>
@@ -152,8 +153,8 @@ export function Archive({ today, selected, index, summary, retry, online, onPick
     {known && <p className="year-meta" data-empty={yearInfo ? undefined : ''}>
       {yearInfo ? <>
         <span title={tallyText(yearInfo.populated, yearInfo.memories)}>{count(yearInfo.populated, 'day')} · {count(yearInfo.memories, 'memory', 'memories')}</span>
-        <button className="link" onClick={event => onPick(yearInfo.first, event.currentTarget)} aria-label={`Open the first day with memories in ${year}, ${longDay(yearInfo.first)}`}>First</button>
-        <button className="link" onClick={event => onPick(yearInfo.last, event.currentTarget)} aria-label={`Open the latest day with memories in ${year}, ${longDay(yearInfo.last)}`}>Latest</button>
+        <button className="link" data-sound="archive" onClick={event => onPick(yearInfo.first, event.currentTarget)} aria-label={`Open the first day with memories in ${year}, ${longDay(yearInfo.first)}`}>First</button>
+        <button className="link" data-sound="archive" onClick={event => onPick(yearInfo.last, event.currentTarget)} aria-label={`Open the latest day with memories in ${year}, ${longDay(yearInfo.last)}`}>Latest</button>
       </> : <span>Nothing filed in {year}.</span>}
     </p>}
 
@@ -172,7 +173,7 @@ export function Archive({ today, selected, index, summary, retry, online, onPick
         const label = MONTHS[Number(key.slice(5, 7)) - 1]
         return <li key={key} className="folder" data-open={open || undefined} data-populated={populated > 0 || undefined} style={{ '--c': monthColor(key), '--n': keys.indexOf(key) } as CSSProperties}>
           <h2>
-            <button className="folder-tab" aria-expanded={open} aria-controls={sheetId} onClick={() => setOpenKey(open ? undefined : key)}>
+            <button className="folder-tab" data-sound="archive" aria-expanded={open} aria-controls={sheetId} onClick={() => setOpenKey(open ? undefined : key)}>
               <span className="month">{label}</span>
               <span className="tally" aria-hidden="true" title={populated ? tally : undefined}>{known && populated ? `${populated} ${populated === 1 ? 'day' : 'days'}` : ''}</span>
               <span className="visually-hidden">{known ? (populated ? `, ${tally}` : ', no memories') : ''}</span>
@@ -189,7 +190,7 @@ export function Archive({ today, selected, index, summary, retry, online, onPick
                   const isSelected = selected === day
                   const countText = `${n} ${n === 1 ? 'memory' : 'memories'}`
                   return <li key={day} style={{ '--i': position } as CSSProperties}>
-                    <button className="slip" data-selected={isSelected} data-today={day === today || undefined} data-empty={n === 0 || undefined} data-populated={n > 0 || undefined} title={n ? countText : 'No memories on this day'}
+                    <button className="slip" data-sound="archive" data-selected={isSelected} data-today={day === today || undefined} data-empty={n === 0 || undefined} data-populated={n > 0 || undefined} title={n ? countText : 'No memories on this day'}
                       aria-current={isSelected ? 'date' : undefined} onClick={event => onPick(day, event.currentTarget)}
                       aria-label={`${weekdayShort(day)} ${dayOfMonth(day)} ${label}${day === today ? ', today' : ''}${n ? `, ${countText}` : ', no memories'}`}>
                       <span className="wd">{weekdayShort(day)}</span>
@@ -210,7 +211,7 @@ export function Archive({ today, selected, index, summary, retry, online, onPick
       <input type="date" min="0001-01-01" max={today} aria-label="Journal day" value={selected ?? ''}
         onChange={event => {
           const value = event.currentTarget.value
-          if (calendarDay(value) && value <= today) onPick(value, event.currentTarget)
+          if (calendarDay(value) && value <= today) { sound.effect('archive'); onPick(value, event.currentTarget) }
         }}/>
     </label>
   </nav>

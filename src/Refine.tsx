@@ -104,7 +104,7 @@ export function ReviewDialog({ record, refinements, online, onClose, onEdit, edi
 
   const blocked = eligible === 'no_text' ? problemMessages.no_text
     : eligible === 'too_long' ? problemMessages.too_long : !sample && !job ? problemMessages.no_sample : otherRunning ? problemMessages.busy : ''
-  const sendButton = (label: string, replay = false) => <button className="primary" disabled={!!blocked || !enabled}
+  const sendButton = (label: string, replay = false) => <button data-sound="tap" className="primary" disabled={!!blocked || !enabled}
     onClick={() => send(replay)}>{label}</button>
   return <dialog className="confirm-dialog review-dialog panel" ref={dialog} aria-labelledby={titleId}
     aria-busy={running(job) || deciding} onCancel={event => { event.preventDefault(); close() }}>
@@ -129,14 +129,14 @@ export function ReviewDialog({ record, refinements, online, onClose, onEdit, edi
         && sendButton('Try again')}
       {job?.phase === 'done' && (result?.state === 'failed' || result?.state === 'interrupted') && sendButton('Try again')}
       {result?.state === 'proposed' && (acceptable ? <>
-        <button className="primary" disabled={deciding || !online} onClick={() => void refinements.accept(record)}>
+        <button data-sound="tap" className="primary" disabled={deciding || !online} onClick={() => void refinements.accept(record)}>
           {job?.decision === 'accepting' ? 'Accepting…' : job?.acceptId ? 'Retry accept' : 'Accept proposal'}</button>
-        <button className="outlined" disabled={deciding || !online} onClick={() => void refinements.reject(record.id)}>
+        <button data-sound="tap" className="outlined" disabled={deciding || !online} onClick={() => void refinements.reject(record.id)}>
           {job?.decision === 'rejecting' ? 'Keeping current text…' : 'Keep current text'}</button>
-        {onEdit ? <button className="outlined" disabled={deciding || editBlocked} onClick={() => onEdit(result.proposal!)}>Edit proposal</button>
+        {onEdit ? <button data-sound="tap" className="outlined" disabled={deciding || editBlocked} onClick={() => onEdit(result.proposal!)}>Edit proposal</button>
           : <a className="control outlined" href={entryLink(record.id, 'refined')}>Open entry to edit</a>}
       </> : sendButton('Request a new proposal'))}
-      <button className="outlined" disabled={deciding} onClick={close}>Close</button>
+      <button data-sound="tap" className="outlined" disabled={deciding} onClick={close}>Close</button>
     </div>
     {onEdit && editBlocked && result?.state === 'proposed' && <p>Finish or cancel your open manual edit before editing the proposal.</p>}
   </dialog>
@@ -150,7 +150,7 @@ export function RefineEntry({ record, refinements, online, editing, onEdit }: {
   const job = refinements.jobs.get(record.id)
   const label = running(job) ? 'View AI request' : job?.result?.state === 'proposed' ? 'Review AI proposal' : 'Suggest edits with AI (simulated)'
   return <div className="refine-entry">
-    <button className="outlined" onClick={() => { setOpen(true); void refinements.loadStatus() }}>{label}</button>
+    <button data-sound="tap" className="outlined" onClick={() => { setOpen(true); void refinements.loadStatus() }}>{label}</button>
     <span role="status">{!open && <JobStatus job={job} record={record}/>}</span>
     {open && <ReviewDialog record={record} refinements={refinements} online={online} editBlocked={editing}
       onClose={() => setOpen(false)} onEdit={proposal => { setOpen(false); onEdit(proposal) }}/>}
@@ -231,7 +231,7 @@ export function RefineDay({ records, zone, refinements, online, active }: {
     return rows[id] === 'queued' ? 'Waiting to send' : rows[id] === 'not_sent' ? 'Not sent' : rows[id] === 'skipped' ? 'Skipped: no text to refine' : ''
   }
   return <div className="refine-day">
-    <button ref={trigger} className="outlined" aria-expanded={open} aria-controls={listId}
+    <button data-sound="tap" ref={trigger} className="outlined" aria-expanded={open} aria-controls={listId}
       onClick={() => { if (open) close(); else { setOpen(true); void refinements.loadStatus() } }}>Suggest edits for this day</button>
     {open && <section id={listId} className="panel refine-panel" aria-labelledby={listId + '-title'}
       onKeyDown={event => { if (event.key === 'Escape' && !review) { event.stopPropagation(); close() } }}>
@@ -252,19 +252,19 @@ export function RefineDay({ records, zone, refinements, online, active }: {
                 setSelected(old => checked ? [...old, record.id].slice(0, MAX_DAY_BATCH) : old.filter(id => id !== record.id))
               }}/><span>{isArchive(record) ? null : <><time dateTime={record.captured_at}>{localTime(record.captured_at, zone)}</time>{' '}</>}{text.length > 90 ? text.slice(0, 90) + '…' : text}</span></label>
               <span className="row-status" role="status">{rowStatus(record)}</span>
-              {refinements.jobs.get(record.id)?.result?.state === 'proposed' && <button type="button" className="outlined"
+              {refinements.jobs.get(record.id)?.result?.state === 'proposed' && <button data-sound="tap" type="button" className="outlined"
                 onClick={() => setReview(record.id)}>Review</button>}
             </li>
           })}</ul>
         </fieldset>
         <div className="entry-actions">
-          <button className="primary" disabled={!online || !enabled || batchRunning || !selected.length || anyRunning(refinements)}
+          <button data-sound="tap" className="primary" disabled={!online || !enabled || batchRunning || !selected.length || anyRunning(refinements)}
             onClick={() => void run(choosable.filter(record => selected.includes(record.id)).map(record => record.id))}>
             Send {selected.length} selected</button>
-          {batchRunning && <button className="outlined" onClick={() => { stop.current = true }}>Stop after current entry</button>}
-          {!batchRunning && failed.length > 0 && <button className="outlined" disabled={!online || !enabled}
+          {batchRunning && <button data-sound="tap" className="outlined" onClick={() => { stop.current = true }}>Stop after current entry</button>}
+          {!batchRunning && failed.length > 0 && <button data-sound="tap" className="outlined" disabled={!online || !enabled}
             onClick={() => void run(failed)}>Retry {failed.length} not completed</button>}
-          <button className="outlined" onClick={close}>Close</button>
+          <button data-sound="tap" className="outlined" onClick={close}>Close</button>
         </div>
         {batchRunning && <p>Stopping never cancels a request already sent. Its result still appears on that entry.</p>}
       </>}

@@ -5,6 +5,8 @@ import { Welcome, type Notice } from './Welcome'
 import { Workspace } from './Workspace'
 import { boot, enter, end, reset, subscribe, verify, watch, type DemoSession } from './demo/session'
 import { toSession } from './session'
+import { attachControlSounds, sound } from './sound/index.ts'
+import { SoundToggle } from './sound/SoundToggle'
 
 type Slip = { id: number, text: string }
 type Phase = { kind: 'booting' } | { kind: 'welcome', notice?: Notice } | { kind: 'active', session: DemoSession, entering?: boolean }
@@ -17,19 +19,22 @@ export function App() {
   useEffect(() => {
     let live = true
     watch()
+    const detach = attachControlSounds()
     boot().then(result => {
       if (!live) return
       setPhase(result.kind === 'active' ? { kind: 'active', session: result.session }
         : { kind: 'welcome', notice: result.kind === 'expired' ? 'expired' : undefined })
     }, () => { if (live) setPhase({ kind: 'welcome', notice: 'unavailable' }) })
     const stop = subscribe(event => {
-      if (event.type === 'ended') setPhase({ kind: 'welcome', notice: event.reason })
+      // The soundscape belongs to the session: it ends with it, and a new session starts muted.
+      if (event.type === 'ended') { sound.reset(); setPhase({ kind: 'welcome', notice: event.reason }) }
       else {
         setPhase(old => old.kind === 'active' ? { kind: 'active', session: event.session } : old)
+        if (event.reason === 'reset') sound.cancelScheduled()
         if (event.reason === 'reset') setSlip({ id: Date.now(), text: 'The diary was restored to its original pages. Everything you added was removed. The session end time did not change.' })
       }
     })
-    return () => { live = false; stop() }
+    return () => { live = false; stop(); detach(); sound.reset() }
   }, [])
 
   useEffect(() => {
@@ -61,7 +66,7 @@ export function App() {
     {phase.kind === 'active'
       ? <Workspace key={toSession(phase.session).generation} session={toSession(phase.session)} route={route} expire={expire} demo={demo} entering={phase.entering}/>
       : <main className="locked">
-        <div className="locked-bar"><span className="brand" role="img" aria-label="Daymote"><Brand/></span></div>
+        <div className="locked-bar"><span className="brand" role="img" aria-label="Daymote"><Brand/></span><SoundToggle/></div>
         <h1 className="visually-hidden">Daymote public demo</h1>
         {phase.kind === 'welcome' && <Welcome notice={phase.notice} enter={enter} entered={entered}/>}
       </main>}

@@ -25,8 +25,8 @@ export function ConfirmDialog({ title, description, confirm, cancel = 'Cancel', 
     <h2 id={titleId}>{title}</h2><p id={descriptionId}>{description}</p>
     {error && <p role="alert">{error}</p>}
     <div className="entry-actions">
-      <button className="outlined" ref={cancelButton} disabled={busy} onClick={onCancel}>{cancel}</button>
-      <button className="danger" disabled={busy || disabled} onClick={onConfirm}>{confirm}</button>
+      <button data-sound="tap" className="outlined" ref={cancelButton} disabled={busy} onClick={onCancel}>{cancel}</button>
+      <button data-sound="tap" className="danger" disabled={busy || disabled} onClick={onConfirm}>{confirm}</button>
     </div>
   </dialog>
 }

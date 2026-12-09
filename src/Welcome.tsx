@@ -45,7 +45,7 @@ export function Welcome({ notice, enter, entered }: { notice?: Notice, enter: ()
       <h2>A real diary you can add to</h2>
       <p className="lede">Browse the demo author’s own notebook, from 2007 to today, then add memories, photos, voice and video of your own. Public demo of Daymote, a private diary.</p>
       {shown && <p role="status" className="demo-notice">{notices[shown]}</p>}
-      <button type="button" className="demo-stub demo-enter" onClick={() => { void go() }} disabled={leaving}>
+      <button type="button" className="demo-stub demo-enter" data-sound="tap" onClick={() => { void go() }} disabled={leaving}>
         <span className="demo-perf" aria-hidden="true"/>
         <span className="demo-copy">
           <b>Enter the demo</b>

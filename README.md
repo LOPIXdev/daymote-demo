@@ -47,7 +47,9 @@ public/demo-media/    the bundled sample media and, in content/, the personal ar
 tools/make-media.py   generates the built-in sample media from scratch
 tools/import-archive.mjs  development-time importer for the personal archive (not part of the site); tools/archive/diary.json holds its diary text
 tools/import-content.mjs  older folder importer for prepared sample content (see the warning in "Sample content")
-src/demo/sampleContent.json  the archive manifest written by the importer (187 days, 237 memories)
+src/demo/sampleContent.json  the archive manifest written by the importer, plus the owner's later additions (189 days, 242 memories)
+src/sound/            the optional soundscape: controller.ts (one controller for music, effects and the journal-media rules), effects.ts (the mapping), SoundToggle.tsx
+public/sounds/        the jazz loop and the interaction effects, built by tools/make-sounds.mjs from the owner's raw files
 src/diary/archiveIndex.ts  the year/month index and the "Through the years" span, derived from one cheap day-count read
 public/licenses/      font and library licence notices, served with the site
 tests/unit, tests/browser
@@ -71,7 +73,7 @@ Key properties:
 * **Welcome and entry.** "Enter the demo", "60-minute temporary session", "No account needed. Your changes are temporary." A short
   page-opening transition leads into the closed diary. The welcome states that private workspace sign-in is unavailable in this
   public build; no credential field exists, and nothing is asked, checked or stored.
-* **Personal archive.** The notebook a visitor opens is the demo author's own: 187 days between 2007 and 2026, 237 memories (173 photos, 55 videos and 9 text-only
+* **Personal archive.** The notebook a visitor opens is the demo author's own: 189 days between 2007 and 2026, 242 memories (174 photos, 55 videos, 2 voice recordings and 11 text-only
   days), each with a short English diary note. It is bundled, immutable, never counted against the visitor's limits, and "Reset" restores it exactly. See
   [Personal archive](#personal-archive).
 * **Through the years.** A year selector (the year header in the archive) opens an index of every year from the first memory to now, populated years with
@@ -138,7 +140,7 @@ whole, the draft or attachment stays in the form and existing data is untouched.
 * All visitor data stays in the visitor's browser (IndexedDB). It is never sent anywhere: the page has no analytics, telemetry, trackers,
   fonts from a CDN, external scripts or API calls, and a Content-Security-Policy meta tag (`connect-src 'self'`, `worker-src 'none'`,
   `manifest-src 'none'`) enforces that.
-* No cookies, no `localStorage`, no `sessionStorage`. Only IndexedDB, only for the demo session.
+* No cookies, no `localStorage`, no `sessionStorage`. Only IndexedDB, only for the demo session. The sound choice lives in memory only: sound is off on every page load and every new session.
 * Private windows or "clear site data" end the data earlier. Different browsers and devices never share data.
 * Please don't enter anything sensitive.
 
@@ -168,6 +170,7 @@ npm run typecheck
 npm test                 # unit tests: pagination, media validation, simulated refinements, seed data
 npm run build
 npm run test:browser     # builds the fixture diary (dist-fixture) and runs the browser suite in headless Chrome (needs Chrome installed)
+npm run test:sound       # browser tests against the production build (dist): soundscape, toggle, effect mapping, media coordination, new memories, layout, path prefix, asset sizes
 npm run test:archive     # browser tests against the real production build (dist): year selector, counts, lazy media, playback, path prefix, limits
 npm run test:content     # imports a throwaway content folder into a temporary copy of the project and tests that copy; the project itself is never modified
 ```
@@ -196,7 +199,7 @@ Python). A private working ledger (`.work/`, ignored) makes re-runs fast.
 * **Dates come from the file names.** EXIF and creation dates are only weak evidence. A name that is not a real calendar date is held back, never "corrected".
 * **Conversions.** Photos become WebP up to 1600 px on the long side (EXIF, location and colour profile kept); videos become H.264/AAC MP4 up to 1280 px (HDR tone-mapped,
   already compatible files only remuxed with fast start). Nothing is blurred, cropped or stripped. Apple timed-metadata data streams in MOV files are dropped by the remux.
-* **Budget.** At most 22 MiB per asset and 320 MiB in total (currently 228 files, about 187 MiB); each file is also checked against the app's own media contract.
+* **Budget.** At most 22 MiB per asset and 320 MiB in total (currently 231 files, about 189 MiB); each file is also checked against the app's own media contract.
 * **Lazy by design.** The first screen needs only the index (one read of day counts). A page requests only its own photos, a video is fetched when it is opened, and no archive
   byte is ever copied into IndexedDB.
 * **Time is not invented.** Archive memories are filed under a day with no claimed clock time; a synthetic minute only keeps the order within a day.
@@ -206,6 +209,14 @@ Python). A private working ledger (`.work/`, ignored) makes re-runs fast.
 
 Test builds use `npm run build:fixture` (`dist-fixture`, the small fictional diary), so the browser suite never depends on the archive. `npm run test:archive` runs against the real
 build (`dist`).
+
+### Later additions and the soundscape (DEMO.4)
+
+`npm run additions:import` appends the owner's later memories (`tools/archive/additions.json`, files in `temp/add-memories/`) to the seed **without regenerating it**: existing ids, text and order
+are untouched (a unit test pins them by hash). Run it after `archive:import`, which rebuilds `public/demo-media/content/` from the flat folder. The two voice recordings and the photo are copied
+byte for byte (AAC `.m4a` and an upright JPEG already play everywhere), so every tag and EXIF field stays.
+
+`npm run sounds:make` builds `public/sounds/` from `temp/sound-effects` and `temp/background-music`. See [docs/sound.md](docs/sound.md) for how the soundscape works.
 
 ## Sample content (older folder importer)
 

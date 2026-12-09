@@ -60,7 +60,7 @@ test('the archive index is derived from day counts: years, months, first and lat
 })
 
 test('the shipped archive: every record valid, ids unique, nothing in the future, dates match the media', () => {
-  const anchor = '2026-12-08'
+  const anchor = '2026-12-09'
   const { memories } = seedRows(anchor, 'archive')
   assert.ok(memories.length >= 200, 'archive has content: ' + memories.length)
   assert.equal(new Set(memories.map(row => row.id)).size, memories.length)
@@ -109,7 +109,7 @@ test('every bundled archive file exists, matches its recorded size and signature
 })
 
 test('seed media is a lazy reference: archive rows never carry bytes and never count against visitor limits', () => {
-  const { memories } = seedRows('2026-12-08', 'archive')
+  const { memories } = seedRows('2026-12-09', 'archive')
   assert.ok(memories.every(row => row.visitor === false))
   const json = JSON.stringify(memories)
   assert.ok(!json.includes('data:') && !json.includes('Blob'), 'metadata only')
@@ -122,7 +122,7 @@ test('the public diary text is clean: no reconciliation notes, no instructions, 
   const texts = content.days.flatMap(day => day.items.flatMap(item => [item.text, item.note].filter(Boolean)))
   assert.ok(texts.length >= 150)
   for (const text of texts) {
-    assert.ok(text.length >= 20 && text.length <= 600, text)
+    assert.ok(text.length >= 12 && text.length <= 600, text)
     assert.ok(!/VERIFY|Match:|Editorial note|TODO|placeholder|lorem|\bundefined\b|\bnull\b/i.test(text), text)
     assert.ok(!/in this photo|you can see/i.test(text), text)
   }

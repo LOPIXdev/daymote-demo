@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "about": "Owner-supplied additions to the historical archive, appended after the flat-folder import (npm run additions:import). Files live in temp/add-memories (ignored by Git). 'day' is a shared text memory for the date, filed first. 'media' lists the attachments in filing order: 'caption' is the short text shown with that attachment. The written texts are complementary journal entries, not transcripts of the recordings.",
+  "days": [
+    {
+      "date": "2026-11-29",
+      "day": "The backend is finally done! There's still a little work ahead, but if you're listening to this, I guess the demo made it. Somewhere inside this little diary are memories spanning twenty calendar years of my life. Funny how a few lines of code can bring so many moments back together.",
+      "media": [
+        { "file": "29.11.2026.m4a", "caption": "A little message from the developer." }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "day": "So, here we are. Daymote is ready, and somehow you've ended up inside my diary. Feel free to wander through the years, listen to the little moments I've kept, or leave a few memories of your own. You've got an hour to make this diary yours. Have fun exploring!",
+      "media": [
+        { "file": "09.12.2026.m4a", "caption": "Oh, you found me!" },
+        { "file": "09.12.2026.JPG", "caption": "One last little snapshot from the making of Daymote. After spending all this time building a place for memories, I figured the making of it deserved a memory too." }
+      ]
+    }
+  ]
+}
