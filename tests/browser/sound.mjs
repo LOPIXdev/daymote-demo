@@ -32,7 +32,7 @@ const music = page => page.evaluate(() => [...document.querySelectorAll('audio[d
 const soundRequests = () => traffic.requests.filter(r => r.url.includes('/sounds/')).map(r => new URL(r.url).pathname.split('/').pop())
 const isPaper = file => /^paper-[1-4]\.mp3$/.test(file)
 const isClose = file => /^book-close-[12]\.mp3$/.test(file)
-const enableSound = async page => { await toggle(page).click(); await waitFor(async () => { const m = (await music(page))[0]; return m && !m.paused && m.v > 0.1 }, 'music playing at its level', 8000) }
+const enableSound = async page => { await toggle(page).click(); await waitFor(async () => { const m = (await music(page))[0]; return m && !m.paused && m.v > 0.15 }, 'music playing at its level', 8000) }
 const player = page => page.locator('.journal-player audio, .journal-player video').first()
 const mediaState = page => player(page).evaluate(el => ({ paused: el.paused, t: el.currentTime, d: el.duration, muted: el.muted, volume: el.volume }))
 
@@ -63,7 +63,7 @@ try {
     assert.equal(await toggle(page).getAttribute('aria-pressed'), 'true')
     assert.equal(await toggle(page).getAttribute('aria-label'), 'Sound on')
     const [m] = await music(page)
-    assert.equal(m.loop, true); assert.ok(m.v >= 0.1 && m.v <= 0.2, 'volume ' + m.v)
+    assert.equal(m.loop, true); assert.ok(m.v >= 0.15 && m.v <= 0.25, 'volume ' + m.v)
     assert.equal(m.src, 'jazz-loop.mp3')
     await page.waitForTimeout(1500)
     // streamed: the browser asked for a range and did not pull the whole 17 MiB file

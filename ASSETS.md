@@ -72,7 +72,7 @@ Built by `npm run sounds:make` (`tools/make-sounds.mjs`) into `public/sounds/`. 
 | `sound-effects/book-closed-effect.mp3` | `sounds/book-close-1.mp3` | MP3 VBR, 44.1 kHz stereo | 0.50 s | 8.6 KiB | silence trimmed, +4.9 dB |
 | `sound-effects/book-closed-effect-2.mp3` | `sounds/book-close-2.mp3` | MP3 VBR, 48 kHz stereo | 0.33 s | 7.8 KiB | trimmed, -0.1 dB |
 | `sound-effects/button-click.wav` | `sounds/archive-click.mp3` | MP3 VBR, 44.1 kHz stereo | 0.06 s | 2.3 KiB | 0.5 s file, click only kept, -3 dB |
-| `sound-effects/button-tap-click-effect.mp3` | `sounds/button-tap.mp3` | MP3 VBR, 44.1 kHz stereo | 0.33 s | 6.5 KiB | very quiet source (peak -23.6 dBFS), trimmed, +14.6 dB |
+| `new-button-effect.wav` (replaced `button-tap-click-effect.mp3`) | `sounds/button-tap.mp3` | MP3 VBR, 44.1 kHz stereo | 0.11 s | 3.3 KiB | WAV to MP3, silence trimmed, +3.4 dB |
 | `sound-effects/paper-1.mp3` | `sounds/paper-1.mp3` | MP3 VBR, 44.1 kHz stereo | 0.39 s | 10.8 KiB | quiet source, trimmed, +19.2 dB |
 | `sound-effects/paper-2.wav` | `sounds/paper-2.mp3` | MP3 VBR, 44.1 kHz stereo | 0.32 s | 8.7 KiB | WAV to MP3, trimmed |
 | `sound-effects/paper-3-most2.wav` | `sounds/paper-3.mp3` | MP3 VBR, 44.1 kHz stereo | 0.47 s | 8.6 KiB | WAV to MP3, trimmed, -2.4 dB |

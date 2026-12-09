@@ -62,7 +62,7 @@ test('turning sound on starts one looped, streamed, subdued music element; turni
   assert.equal(r.created.filter(a => a.kind === 'music').length, 1)
   const m = r.music()
   assert.equal(m.loop, true); assert.equal(m.preload, 'none'); assert.equal(m.paused, false)
-  assert.ok(Math.abs(m.volume - MUSIC_VOLUME) < 0.01 && MUSIC_VOLUME >= 0.12 && MUSIC_VOLUME <= 0.18, 'subdued: ' + m.volume)
+  assert.ok(Math.abs(m.volume - MUSIC_VOLUME) < 0.01 && MUSIC_VOLUME >= 0.12 && MUSIC_VOLUME <= 0.25, 'subdued: ' + m.volume)
   assert.equal(r.sc.getSnapshot().music, 'playing')
   r.sc.setEnabled(true); r.sc.toggle(); r.sc.toggle()
   await r.advance(1500)

@@ -9,6 +9,7 @@ import type { PlaybackAccess } from '../PrivateMedia'
 import { MONTHS, shortDate, weekdayShort } from './calendar'
 import type { Mode } from './geometry'
 import { measureLines } from './measure'
+import { dayPlace } from './places.ts'
 import type { Atom } from './pages'
 
 export type Tone = 'ok' | 'wait' | 'warn'
@@ -93,15 +94,15 @@ export function toEntry(item: TimelineItem, view: JournalView, zone: string, acc
   }
 }
 
-function DayHeader({ day, zone, view, count, online, refresh, copy, provisional }: {
-  day: string, zone: string, view: JournalView, count: number, online: boolean, refresh: () => void, copy: string, provisional: boolean,
+function DayHeader({ day, place, view, count, online, refresh, copy, provisional }: {
+  day: string, place?: string, view: JournalView, count: number, online: boolean, refresh: () => void, copy: string, provisional: boolean,
 }) {
   const [y, m, d] = day.split('-').map(Number)
   return <header className="day-head">
     <p className="t-caps"><span>{weekdayShort(day)} · {view === 'refined' ? 'Refined' : 'Original'}</span>
       <button className="mini-link hand-link" disabled={!online} onClick={refresh}><HandRefresh/><span>Refresh</span></button></p>
     <h2 className="t-title" id="journal-heading"><time dateTime={day} aria-label={dayLabel(day)}>{d} {MONTHS[m - 1]}</time></h2>
-    <p className="meta"><span>{y} · {zone}{provisional ? ' (provisional)' : ''} · {count} {count === 1 ? 'memory' : 'memories'}</span>
+    <p className="meta"><span>{y}{place ? ` · ${place}` : ''}{provisional && place ? ' (provisional)' : ''} · {count} {count === 1 ? 'memory' : 'memories'}</span>
       {copy && <CopyText text={copy} label="Copy day"/>}</p>
   </header>
 }
@@ -120,7 +121,7 @@ const say = (key: string, text: string, extra: Partial<Atom> = {}): Atom => ({
 export function journalAtoms(input: JournalInput): Atom[] {
   const { day, items, view, zone, access, mode, online, status } = input
   const atoms: Atom[] = [{
-    key: 'day:' + day, lines: mode === 'single' ? 6 : 5, render: () => <DayHeader day={day} zone={zone} view={view} count={items.length} online={online}
+    key: 'day:' + day, lines: mode === 'single' ? 6 : 5, render: () => <DayHeader day={day} place={dayPlace(day, items.map(memoryOf), zone)} view={view} count={items.length} online={online}
       refresh={input.refresh} copy={input.copy} provisional={input.provisional}/>,
   }]
   if (status === 'loading') atoms.push(say('say:loading', 'Loading this day…', { gap: 1 }))

@@ -236,6 +236,19 @@ try {
     await ctx.close()
   })
 
+  await t('the day header names the place the diary text names, never a blanket Istanbul', async () => {
+    const ctx = await context()
+    const page = await freshDiary(ctx)
+    const meta = async date => { await goDay(page, date); await settle(page); return page.locator('.day-head .meta span').first().innerText() }
+    assert.equal(await meta('2026-06-19'), '2026 · Serbia · 1 memory')
+    assert.equal(await meta('2025-09-12'), '2025 · Paris, France · 1 memory')
+    assert.equal(await meta('2017-01-17'), '2017 · 1 memory')
+    assert.ok(!(await meta('2023-07-18')).includes('Europe/Istanbul'))
+    await page.evaluate(() => { location.hash = '#archive/2026-06-19' }); await settle(page)
+    await page.screenshot({ path: 'test-results/day-place.png' })
+    await ctx.close()
+  })
+
   await t('nothing leaves the browser: no backend, no external request, no console error', async () => {
     assert.deepEqual(traffic.external, [], 'external requests')
     const api = traffic.requests.filter(request => /\/api\/|\/v1\//.test(new URL(request.url).pathname) || request.method !== 'GET')

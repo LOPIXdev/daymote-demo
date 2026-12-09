@@ -7,6 +7,7 @@
 // The raw files are only ever read. The output is small enough to commit; the raw folder is ignored by Git.
 // Needs ffmpeg and ffprobe on the PATH. Nothing here is part of the shipped site.
 import { execFile } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { mkdir, mkdtemp, rm, stat } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -25,7 +26,8 @@ export const effects = [
   { source: 'book-closed-effect.mp3', out: 'book-close-1.mp3', target: -22, ceiling: -3 },
   { source: 'book-closed-effect-2.mp3', out: 'book-close-2.mp3', target: -22, ceiling: -3 },
   { source: 'button-click.wav', out: 'archive-click.mp3', target: -22, ceiling: -4 },
-  { source: 'button-tap-click-effect.mp3', out: 'button-tap.mp3', floor: -38, target: -24, ceiling: -4 },
+  // The general button sound: the owner's replacement (new-button-effect.wav, kept loose in temp/), not the earlier button-tap-click-effect.mp3.
+  { source: 'new-button-effect.wav', dir: '.', out: 'button-tap.mp3', floor: -46, target: -23, ceiling: -3 },
   { source: 'paper-1.mp3', out: 'paper-1.mp3', floor: -46, target: -25, ceiling: -3 },
   { source: 'paper-2.wav', out: 'paper-2.mp3', target: -25, ceiling: -3 },
   { source: 'paper-3-most2.wav', out: 'paper-3.mp3', target: -25, ceiling: -3 },
@@ -107,7 +109,9 @@ export async function main(argv = process.argv.slice(2)) {
   await mkdir(out, { recursive: true })
   const report = { effects: [], music: undefined }
   for (const spec of effects) {
-    const input = join(source, 'sound-effects', spec.source)
+    const input = join(source, spec.dir ?? 'sound-effects', spec.source)
+    // The raw files are not kept in the repository. A source that is no longer there leaves its published file as it is.
+    if (!existsSync(input)) { console.log(`${spec.source}: source not found, ${spec.out} left as it is`); continue }
     const output = join(out, spec.out)
     const level = await buildEffect(input, output, spec)
     const info = await probe(output)
@@ -117,6 +121,7 @@ export async function main(argv = process.argv.slice(2)) {
   }
   if (!argv.includes('--effects-only')) {
     const output = join(out, music.out)
+    if (!existsSync(join(source, 'background-music', music.source))) { console.log(`${music.source}: source not found, ${music.out} left as it is`); return report }
     const result = await buildMusic(join(source, 'background-music', music.source), output, music)
     const info = await probe(output)
     const bytes = (await stat(output)).size

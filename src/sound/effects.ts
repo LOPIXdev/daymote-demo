@@ -25,7 +25,7 @@ export const effectFiles: Record<EffectName, Weighted<string>> = {
  * which plays at MUSIC_VOLUME: effects are meant to be clearly felt over it.
  */
 export const effectVolume: Record<EffectName, number> = { archive: 0.9, button: 0.85, close: 0.95, paper: 0.9 }
-export const MUSIC_VOLUME = 0.15
+export const MUSIC_VOLUME = 0.2
 
 export const allEffectFiles = [...new Set(Object.values(effectFiles).flatMap(list => list.map(([file]) => file)))]
 

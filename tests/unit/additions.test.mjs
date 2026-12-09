@@ -83,3 +83,22 @@ test('every file in public/ is under the Cloudflare Pages 25 MiB limit; the musi
   const music = (await stat(pub + 'sounds/jazz-loop.mp3')).size
   assert.ok(music > 10 * 1024 * 1024 && music < 20 * 1024 * 1024, 'music is ' + music)
 })
+
+test('day locations come only from the diary text: known places are shown, unknown days show none, visitor days keep the time zone', async () => {
+  const { dayPlace } = await import('../../src/diary/places.ts')
+  const { default: places } = await import('../../src/demo/places.json', { with: { type: 'json' } })
+  const archiveDates = new Set(content.days.map(day => day.when.date))
+  for (const date of Object.keys(places.places)) assert.ok(archiveDates.has(date), 'a place for a day that is not in the archive: ' + date)
+  const rows = contentRows('2026-12-09').memories.map(row => row.record)
+  const on = date => rows.filter(record => journalDay(record.captured_at, DEFAULT_JOURNAL_ZONE) === date)
+  assert.equal(dayPlace('2026-06-19', on('2026-06-19'), 'Europe/Istanbul'), 'Serbia')
+  assert.equal(dayPlace('2023-07-18', on('2023-07-18'), 'Europe/Istanbul'), 'Amsterdam, Netherlands')
+  assert.equal(dayPlace('2025-09-12', on('2025-09-12'), 'Europe/Istanbul'), 'Paris, France')
+  assert.equal(dayPlace('2017-01-17', on('2017-01-17'), 'Europe/Istanbul'), undefined, 'no place named: no claim')
+  assert.equal(dayPlace('2027-01-01', [], 'Europe/Istanbul'), 'Europe/Istanbul', 'an empty date keeps the zone')
+  // no day claims Istanbul unless its own text says so
+  for (const [date, place] of Object.entries(places.places)) if (/Istanbul/.test(place)) {
+    const text = on(date).map(r => r.original_text ?? '').join(' ')
+    assert.match(text, /Istanbul|Ortaköy|Bosphorus|Taksim|Galata|sister|museum/i, date)
+  }
+})

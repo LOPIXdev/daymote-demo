@@ -7,7 +7,7 @@ One `SoundController` (`controller.ts`, no DOM, unit-tested with a fake clock an
 
 * **Off by default, in memory only.** Nothing is created or requested before the visitor presses the speaker (`SoundToggle.tsx`, top right; also on the welcome page). A reload or a new
   session is muted again. `App` calls `sound.reset()` when the session ends or expires, and when the app unmounts.
-* **Music:** one hidden `<audio data-bg-music loop preload="none">` at 15 % volume, created on the first enable, streamed with range requests (the 17.6 MiB file is never
+* **Music:** one hidden `<audio data-bg-music loop preload="none">` at 20 % volume, created on the first enable, streamed with range requests (the 17.6 MiB file is never
   fetched up front). Pausing keeps `currentTime`; fades are 0.2 s out and 0.6 s in. A browser refusal shows as "could not start" and toggling retries.
 * **Journal media and recording:** `hold(key)` / `release(key)`. `OriginalPlayer` holds on the media element's `playing` event and releases on `pause`, `ended`, `emptied`, `abort`, `error` and
   unmount; `useAudioRecorder` holds from "requesting" until the recorder is idle again. Music pauses while any hold exists, effects are silent and cancelled, and music resumes from the same
@@ -20,7 +20,7 @@ One `SoundController` (`controller.ts`, no DOM, unit-tested with a fake clock an
 * **Anti-storm:** one paper sound at a time (a new one replaces it), at most 3 effects at once, same variant is re-rolled once so you rarely hear it twice in a row (the 10/15/35/40 mix stays
   within a few points of the weights; tested).
 * **Levels:** the effect files are level-matched by `tools/make-sounds.mjs` (average -22 to -25 dBFS, peaks capped at -3 to -4 dBFS, silence trimmed) and played at 85-95 % so they sit
-  clearly above the music (about -20 LUFS at 15 % volume).
+  clearly above the music (about -20 LUFS at 20 % volume).
 
 ## Music file
 

@@ -199,6 +199,7 @@ Python). A private working ledger (`.work/`, ignored) makes re-runs fast.
 * **Dates come from the file names.** EXIF and creation dates are only weak evidence. A name that is not a real calendar date is held back, never "corrected".
 * **Conversions.** Photos become WebP up to 1600 px on the long side (EXIF, location and colour profile kept); videos become H.264/AAC MP4 up to 1280 px (HDR tone-mapped,
   already compatible files only remuxed with fast start). Nothing is blurred, cropped or stripped. Apple timed-metadata data streams in MOV files are dropped by the remux.
+* **Places.** The day header shows where the day happened only when the day's own text names it (`src/demo/places.json`, keyed by date; edit freely). Archive days that name no place show no location, never the journal's time zone. Visitor days and empty dates still show the time zone.
 * **Budget.** At most 22 MiB per asset and 320 MiB in total (currently 231 files, about 189 MiB); each file is also checked against the app's own media contract.
 * **Lazy by design.** The first screen needs only the index (one read of day counts). A page requests only its own photos, a video is fetched when it is opened, and no archive
   byte is ever copied into IndexedDB.
