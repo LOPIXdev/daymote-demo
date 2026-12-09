@@ -108,7 +108,9 @@ a.brand:focus-visible .brand-plate { border-radius: 8px; box-shadow: 0 0 0 3px #
 
 /* ───────────── the archive: month folders and day slips ───────────── */
 .archive { position: relative; z-index: 12; grid-column: 1; height: 100%; overflow: hidden auto; padding: 66px 0 0; display: flex; flex-direction: column; gap: 14px;
-  scrollbar-width: thin; scrollbar-color: rgb(107 63 38 / 35%) transparent; overscroll-behavior: contain; }
+  scrollbar-width: thin; scrollbar-color: rgb(107 63 38 / 35%) transparent; overscroll-behavior: contain;
+  /* The brandmark stays put in the top strip: whatever scrolls up under it fades out before reaching it. */
+  -webkit-mask-image: linear-gradient(transparent 0 46px, #000 66px); mask-image: linear-gradient(transparent 0 46px, #000 66px); }
 .today-tab { flex: none; align-self: flex-start; display: flex; align-items: center; gap: 9px; margin-left: -24px; padding: 8px 18px 8px 46px; border: 0; text-align: left; color: #fffaf0; transform-origin: 0 50%;
   background: linear-gradient(100deg, var(--sun), var(--orange) 55%, var(--coral)); border-radius: 0 5px 5px 0 / 0 16px 14px 0; box-shadow: 1px 3px 8px rgb(110 50 20 / 30%), inset 0 1px 0 rgb(255 255 255 / 40%);
   transition: padding-right .3s cubic-bezier(.3,1.4,.5,1), box-shadow .3s, filter .3s; position: relative; }
@@ -854,6 +856,7 @@ input, textarea { color: var(--ink); }
   .brand-plate .brandmark { display: none; }
   .brand-plate .emblem { display: block; }
   /* The archive is a modal drawer: it slides in over the desk, everything behind it is inert, and picking a day closes it. */
+  .archive { -webkit-mask-image: none; mask-image: none; }
   .archive { position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: min(82vw, 300px); padding: 0 0 env(safe-area-inset-bottom); background: linear-gradient(#f7ecd6, #efdfc2); box-shadow: 10px 0 26px rgb(60 30 10 / 32%);
     transform: translateX(-104%); visibility: hidden; transition: transform .28s cubic-bezier(.5,0,.8,.5), visibility 0s .28s; }
   .archive.open { transform: none; visibility: visible; transition: transform .42s cubic-bezier(.2,.9,.25,1), visibility 0s; }
